@@ -4,6 +4,7 @@ import bank from '../public/questions.json' with { type: 'json' }
 
 const sizes = [
   [960, 540],
+  [1024, 768],
   [1280, 720],
   [1366, 768],
   [1920, 1080],
@@ -16,25 +17,51 @@ const inspect = async (p: Page, n: number) => {
     const pads = Array.from(document.querySelectorAll('.station'), rect)
     const findings: string[] = []
     if (pads.length !== n) findings.push('人数不匹配')
-    for (const b of pads) {
+    if (document.querySelectorAll('.station button').length !== 4 * n) findings.push('按键数量不符')
+    for (const station of document.querySelectorAll('.station')) {
+      const b = rect(station)
       if (Math.abs(b.width - pads[0].width) > 1 || b.height !== pads[0].height)
         findings.push('触区大小不等 ' + JSON.stringify([pads[0], b]))
       if (
-        b.top < innerHeight * 0.7 ||
-        b.height < innerHeight * 0.2 ||
-        b.height > innerHeight * 0.25 ||
+        b.top < innerHeight * 0.55 ||
+        b.height < innerHeight * 0.32 ||
+        b.bottom < innerHeight * 0.96 ||
         b.bottom > innerHeight
       )
-        findings.push('抢答区越界')
-      const target = document.elementFromPoint(b.x + b.width * 0.5, b.y + b.height * 0.5)
-      if (!target?.closest('.station')) findings.push('触区被遮挡')
+        findings.push('控制台越界')
+      const keys = Array.from(station.querySelectorAll('button'))
+      const boxes = keys.map(rect)
+      if (
+        keys.map((k) => k.innerText.trim()).join('') !== 'ABCD' ||
+        boxes[1].left - boxes[0].right < 6 ||
+        boxes[2].top - boxes[0].bottom < 6 ||
+        boxes[0].top !== boxes[1].top ||
+        boxes[2].top !== boxes[3].top ||
+        boxes[0].left !== boxes[2].left ||
+        boxes[1].left !== boxes[3].left
+      )
+        findings.push('2×2 按键排列或间距异常')
+      keys.forEach((key, i) => {
+        const r = boxes[i]
+        if (
+          r.width < 90 ||
+          r.height < 60 ||
+          Math.abs(r.width - boxes[0].width) > 1 ||
+          Math.abs(r.height - boxes[0].height) > 1 ||
+          r.top < b.top ||
+          r.bottom > b.bottom ||
+          r.left < b.left ||
+          r.right > b.right
+        )
+          findings.push('按键尺寸异常 ' + JSON.stringify(r))
+        if (document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('button') !== key)
+          findings.push('按键被遮挡')
+      })
     }
-    for (const el of document.querySelectorAll<HTMLElement>('.options button')) {
-      const b = rect(el)
-      if (b.top < innerHeight * 0.46 || b.bottom > pads[0].top - 3 || b.height < innerHeight * 0.075)
-        findings.push('答案区位置不合适')
-      if (document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)?.closest('button') !== el)
-        findings.push('答案区被遮挡')
+    if (document.querySelector('.options button, .options [data-zone], .options [role=button]'))
+      findings.push('公共选项可交互')
+    for (const el of document.querySelectorAll('.options li,.signal,.signal .monkey,.rollcall')) {
+      if (rect(el).bottom > pads[0].top - 3) findings.push('展示区与控制台重叠')
     }
     const contains = (outer: string, inner: string) => {
       const el = document.querySelector(outer)
@@ -61,12 +88,12 @@ const inspect = async (p: Page, n: number) => {
           )
       }
     }
-    contains('.board', '.qid,.prompt h1,.clock,.dial small')
+    contains('.board', '.qid,.prompt h1,.clock,.options li')
     contains('.signal', '.announce,.reveal-tools')
     contains('.arena', '.board,.signal,.station,.options')
     contains('.registration', '.register,.station,.rollcall')
     for (const e of document.querySelectorAll<HTMLElement>(
-      'main button,.board,.signal,.paper,.options span,.score-strip',
+      'main button,.board,.signal,.paper,.options li,.options span,.score-strip,.station-head',
     )) {
       const b = rect(e)
       if (
@@ -98,8 +125,9 @@ const inspect = async (p: Page, n: number) => {
   }, n)
   expect.soft(errors, String(n) + '人 ' + JSON.stringify(p.viewportSize())).toEqual([])
 }
-test('2～4 人准备区和抢答区等宽对齐，验证最小缩放及四种目标分辨率', async ({ page: p }) => {
+test('2～4 人准备区和答题控制台等宽对齐，验证最小缩放及四种目标分辨率', async ({ page: p }) => {
   await p.clock.install()
+  await p.route('**/questions.json', (r) => r.fulfill({ json: bank.filter((q) => q.type === 'text') }))
   await p.goto('/', { waitUntil: 'networkidle' })
   await tap(p, '开始竞赛')
   await p.evaluate(() => document.fonts.ready)
@@ -117,7 +145,7 @@ test('2～4 人准备区和抢答区等宽对齐，验证最小缩放及四种�
     await tap(p, '跳过规则，直接开赛')
     await p.clock.fastForward(3100)
     await p.clock.fastForward(720)
-    await expect(p.locator('main.BUZZER_OPEN')).toBeVisible()
+    await expect(p.locator('main.ANSWERING_OPEN')).toBeVisible()
     expect(
       await p.locator('.station').evaluateAll((es) => es.map((e) => e.getBoundingClientRect().toJSON())),
     ).toEqual(positions)
@@ -145,14 +173,13 @@ test.describe('系统缩放与极端排版', () => {
     }
     await p.route('**/questions.json', (r) => r.fulfill({ json: [sample] }))
     await p.addInitScript(
-      (c) => localStorage.setItem('vq:settings', JSON.stringify({ version: 2, data: c })),
+      (c) => localStorage.setItem('vq:settings', JSON.stringify({ version: 3, data: c })),
       {
         ...defaults,
         count: 1,
         auto: false,
         shuffle: false,
         seconds: 60,
-        totalSeconds: 120,
         countdown: 1,
       },
     )
@@ -161,11 +188,12 @@ test.describe('系统缩放与极端排版', () => {
     await tap(p, '开始竞赛')
     await tap(p, '全员就绪')
     await tap(p, '跳过规则，直接开赛')
-    await expect(p.locator('main.BUZZER_OPEN')).toBeVisible()
+    await expect(p.locator('main.ANSWERING_OPEN')).toBeVisible()
     await inspect(p, 4)
-    await p.locator('.station').first().tap()
     await p
-      .locator('.options button')
+      .locator('.station')
+      .first()
+      .locator('button')
       .nth(sample.options.findIndex((o) => o.id === sample.correctOptionId))
       .tap()
     await expect(p.locator('main.ANSWER_REVEAL')).toBeVisible()
@@ -204,7 +232,7 @@ test.describe('系统缩放与极端排版', () => {
     await tap(p, '保存设置')
     await tap(p, '工作人员管理')
     await tap(p, '设备检测')
-    await expect(p.locator('.lab-pads button')).toHaveCount(4)
+    await expect(p.locator('.lab-pads button')).toHaveCount(16)
     expect(await p.locator('.touch-lab').evaluate((el) => getComputedStyle(el).touchAction)).toBe('none')
     await tap(p, '关闭管理')
   })

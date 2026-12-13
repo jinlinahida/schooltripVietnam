@@ -11,7 +11,10 @@ const bank = JSON.parse(readFileSync('dist/questions.json', 'utf8'))
 const seen = new Set(),
   types = {},
   errors = []
-const browser = await chromium.launch({ channel: 'chrome', timeout: 120000 })
+const browser = await chromium.launch({
+  channel: process.env.PLAYWRIGHT_BROWSERS_PATH ? undefined : 'chrome',
+  timeout: 120000,
+})
 mkdirSync(out, { recursive: true })
 
 // Check rendered content and physical bounds, including the correct answer after shuffling.
@@ -28,19 +31,39 @@ async function review(page, q, reveal) {
           : !!image
       )
         issues.push('识图素材异常')
-      const texts = Array.from(document.querySelectorAll('.options button span'), (e) => e.textContent)
+      const texts = Array.from(document.querySelectorAll('.options li span'), (e) => e.textContent)
       if (JSON.stringify(texts) !== JSON.stringify(q.options.map((o) => o.text)))
         issues.push('选项与题库不符')
+      if (document.querySelector('.options button,.options [data-zone],.options [role=button]'))
+        issues.push('公共选项含交互入口')
+      const stations = document.querySelectorAll('.station')
+      if (stations.length !== 4) issues.push('控制台人数不符')
+      stations.forEach((station, player) => {
+        const keys = station.querySelectorAll('button')
+        if (keys.length !== q.options.length) issues.push('独立按键数量不符')
+        keys.forEach((key, i) => {
+          if (
+            key.dataset.playerId !== String(player) ||
+            key.dataset.questionId !== q.id ||
+            key.dataset.optionId !== q.options[i]?.id ||
+            key.textContent.trim() !== 'ABCD'[i] ||
+            key.getAttribute('aria-disabled') !== String(reveal)
+          )
+            issues.push('玩家或选项绑定异常 ' + player + '/' + i)
+        })
+      })
+      const marked = document.querySelector('.winner .selected')
+      if (reveal && marked?.dataset.optionId !== q.correctOptionId) issues.push('控制台高亮错误')
       const solved = document.querySelector('.solution span')
-      if (!reveal && solved) issues.push('抢答前显示了答案')
+      if (!reveal && solved) issues.push('揭晓前显示了答案')
       if (reveal && solved?.textContent !== q.options.find((o) => o.id === q.correctOptionId)?.text)
         issues.push('正确选项高亮错误')
       if (reveal && document.querySelector('.announce span')?.textContent !== q.explanation)
         issues.push('解析与原题不符')
       for (const [outer, inner] of [
-        ['.board', '.prompt h1,.dial,.qid'],
+        ['.board', '.prompt h1,.dial,.qid,.options li,.options span'],
         ['.signal', '.announce,.reveal-tools'],
-        ['.arena', '.options button,.station'],
+        ['.arena', '.station,.station-head,.answer-keys button'],
       ]) {
         const el = document.querySelector(outer)
         const rect = el.getBoundingClientRect()
@@ -80,7 +103,7 @@ async function playGroup(group) {
     // Restrict the draw to an unmodified slice so every question appears exactly once.
     await page.route('**/questions.json', (route) => route.fulfill({ json: group }))
     await page.addInitScript(
-      (cfg) => localStorage.setItem('vq:settings', JSON.stringify({ version: 2, data: cfg })),
+      (cfg) => localStorage.setItem('vq:settings', JSON.stringify({ version: 3, data: cfg })),
       {
         ...defaults,
         count: group.length,
@@ -88,8 +111,6 @@ async function playGroup(group) {
         sound: false,
         music: false,
         seconds: 60,
-        answerSeconds: 30,
-        totalSeconds: 120,
         resultSeconds: 45,
       },
     )
@@ -103,7 +124,7 @@ async function playGroup(group) {
     const scores = [0, 0, 0, 0]
     for (let i = 0; i < group.length; i++) {
       await page.clock.fastForward(720)
-      await page.locator('main.BUZZER_OPEN').waitFor()
+      await page.locator('main.ANSWERING_OPEN').waitFor()
       const g = await page.evaluate(() => JSON.parse(sessionStorage.getItem('vq:round')).data)
       const q = g.deck[i]
       const original = group.find((o) => o.id === q.id)
@@ -114,9 +135,10 @@ async function playGroup(group) {
       types[q.type] = (types[q.type] || 0) + 1
       await review(page, q, false)
       const player = i % scores.length
-      await page.locator('.station').nth(player).tap()
       await page
-        .locator('.options button')
+        .locator('.station')
+        .nth(player)
+        .locator('button')
         .nth(q.options.findIndex((o) => o.id === original.correctOptionId))
         .tap()
       scores[player] += defaults.points

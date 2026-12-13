@@ -406,10 +406,6 @@
   color: #ffdc7e;
   font-size: 1.24em;
 }
-.lab-top button {
-  color: #183f34;
-  background: #fbe5ab;
-}
 .lab-top span {
   border: 1px dashed #f1c47d;
   padding: 0.55em;
@@ -417,26 +413,44 @@
 .lab-pads {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.admin .lab-pads button {
-  background: var(--team);
+.lab-pads section {
+  background: var(--team) url(/grain.svg);
   color: var(--on-team);
+  padding: 0.52em;
   border: 0.12em solid #f8deb1;
+  border-radius: 0.45em;
   display: grid;
-  align-content: center;
-  gap: 0.5em;
-  min-height: 17dvh;
-  padding: 0.4em;
-  overflow-wrap: anywhere;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.46em;
+  text-align: center;
+}
+.lab-pads section b {
+  grid-column: 1 / -1;
+  font-size: 1.1em;
+}
+.admin .lab-pads button {
+  position: relative;
+  color: #15372a;
+  background: #fff0c3;
+  border-color: #17392f;
+  padding: 0;
+  min-height: max(48px, 8.5dvh);
+  font: 400 1.55em var(--display);
   transform: none;
 }
-.lab-pads b {
-  font-size: 1.45em;
-}
-.lab-pads button.contact {
+.admin .lab-pads button.contact {
+  background: #ffda67;
   box-shadow:
-    inset 0 0 0 0.2em #ffdf79,
+    inset 0 0 0 0.12em #fcffed,
     0 0 0.52em #ffc250;
-  filter: brightness(1.2);
+}
+.lab-pads svg {
+  position: absolute;
+  top: 0.12em;
+  right: 0.24em;
+  width: 0.7em;
+  height: 0.7em;
+  stroke-width: 3;
 }
 .logs {
   display: grid;
@@ -524,12 +538,4 @@
   max-width: 23em;
   overflow-wrap: anywhere;
   color: #873525;
-}
-
-.admin .lab-pads button.contact {
-  align-content: space-between;
-  padding-block: 0.55em;
-}
-.admin .lab-pads button.contact b {
-  font-size: 1.21em;
 }

@@ -41,7 +41,7 @@
 <body id="top">
 <header><div class="bar"><strong class="brand">VIETNAM QUEST</strong><h1>越南奇旅 · 希沃触屏速查</h1><a class="play" href="http://127.0.0.1:18180/">打开本机游戏 →</a></div></header>
 <main>
-  <nav aria-label="操作流程"><a href="#open">开场准备</a><a href="#device">设备检测</a><a href="#setup">站位登记</a><a href="#play">抢答与作答</a><a href="#staff">场控</a><a href="#task">任务卡</a><a href="#stock">实物登记</a><a href="#close">交班与故障</a></nav>
+  <nav aria-label="操作流程"><a href="#open">开场准备</a><a href="#device">设备检测</a><a href="#setup">站位登记</a><a href="#play">直接答题</a><a href="#staff">场控</a><a href="#task">任务卡</a><a href="#stock">实物登记</a><a href="#close">交班与故障</a></nav>
   <section id="open">
     <h2><span>01</span>先启动本机服务，再打开游戏</h2>
     <div class="spread">
@@ -58,15 +58,15 @@
     </div>
   </section>
   <section id="device">
-    <h2><span>02</span>四人试按，核对触点和锁定顺序</h2>
+    <h2><span>02</span>四人试按，核对 16 键和接收顺序</h2>
     <div class="spread">
-      <figure><a href="screens/device.jpg"><img src="screens/device.jpg" alt="设备检测的四个触区、触点、顺序和锁定反馈"></a><figcaption>图为 Chrome 触摸仿真，实际点数、延迟和驱动表现须在现场验证。</figcaption></figure>
+      <figure><a href="screens/device.jpg"><img src="screens/device.jpg" alt="设备检测的四组按键、触点编号和接收顺序"></a><figcaption>图为 Chrome 触摸仿真，实际点数、延迟和驱动表现须在现场验证。</figcaption></figure>
       <div>
         <p>首页齿轮 → <b>设备检测</b>。全员松手后点“重新检测”。这里只测试输入，不会计分或分配任务。</p>
         <ol>
           <li>只在下方测试区按住，看“当前触摸点”“实测峰值”、触点编号和位置。浏览器声明上限不能代替实测。</li>
-          <li>对照日志序号与唯一锁定者。最新事件在前。每次试抢前点“重新开放”，仍按住的手指不会自动获胜。</li>
-          <li>如出现 pointercancel，检查对应触点已消失并能再次抢答。若没有出现，请记录为未观察到。</li>
+          <li>依次按完 16 键，勾号表示该键收到过触摸。每次试答前点“重新开放”。测试题固定 D 正确，核对日志中的玩家和字母，最新事件在前。</li>
+          <li>如出现 pointercancel，检查对应触点已消失，重新开放后可正常作答。若没有出现，请记录为未观察到。</li>
         </ol>
       </div>
     </div>
@@ -74,15 +74,15 @@
       <summary>展开或收起十项实机检查表 <output aria-live="polite">已核对 0 / 10</output></summary>
       <div class="checks">
         <label><input type="checkbox">1　单人按下、移动、松开，点数从 0 到 1 再回 0，编号一致。</label>
-        <label><input type="checkbox">2　两人各按一区，同时看见 2 个编号，只有一人锁定。</label>
-        <label><input type="checkbox">3　三人各按一区，同时有 3 点，变换按下次序可更换首位。</label>
-        <label><input type="checkbox">4　四区同时按住有 4 点，锁定者与首个有效事件一致。</label>
-        <label><input type="checkbox">5　同一区用两指，只能抢到一次，松开一指仍有接触。</label>
+        <label><input type="checkbox">2　两人分别按 A、B，同时看见 2 个编号，各自答错。</label>
+        <label><input type="checkbox">3　三人分别按 A、B、C，显示 3 点。第四人按 A 后全员答错。</label>
+        <label><input type="checkbox">4　四人同按 D 有 4 点，只有最先送达的有效 D 获胜。</label>
+        <label><input type="checkbox">5　同一区两指按不同键，只收首个，松开一指仍有接触。</label>
         <label><input type="checkbox">6　暂不开放时长按，再由另一人重新开放，原指需松开重按。</label>
-        <label><input type="checkbox">7　快速连续触摸其他区，已锁定玩家保持不变。</label>
-        <label><input type="checkbox">8　从“区外滑入起点”拖入抢答区，不能抢到。</label>
-        <label><input type="checkbox">9　抢到后滑向模拟答案不交卷。抢答指松开后，重新点答案才提交。</label>
-        <label><input type="checkbox">10　锁定后不松手，由另一人重新开放。其他空闲区可抢答，原指不自动锁定。</label>
+        <label><input type="checkbox">7　一人快速连按 A、B、C、D，只收 A。其他人仍能按 D 得分。</label>
+        <label><input type="checkbox">8　从“区外滑入起点”拖入字母键，不提交。</label>
+        <label><input type="checkbox">9　从玩家一的 A 滑向玩家二的 D，只记录玩家一选 A。</label>
+        <label><input type="checkbox">10　按住 D 不松手，由另一人重新开放。其他人可答，原指不自动交卷。</label>
       </div>
       <p>勾选仅供本页彩排参考，不写入游戏，也不自动判定硬件合格。请另行记录未通过的项目。</p>
     </details>
@@ -94,20 +94,20 @@
       <div><ol>
         <li>点“开始竞赛”，选择 2、3 或 4 人。由左到右站到相应编号前，人数改变要重新准备。</li>
         <li>按队伍长度选快速 3 题、标准 5 题或加长 8 题。临时选择只影响本轮。</li>
-        <li>每人点一下自己底部的“触摸准备”，也可以由工作人员点“全员就绪”。看规则或直接开赛。</li>
-      </ol><aside>开赛前提醒大家先松手。看见“开放抢答”才碰自己的区域，抢到后要抬手再答。</aside></div>
+        <li>每人点一下自己控制台上的任意字母准备，也可以由工作人员点“全员就绪”。看规则或直接开赛。</li>
+      </ol><aside>开赛前提醒大家先松手。等“开始答题”后再按自己的字母键。</aside></div>
     </div>
   </section>
   <section id="play">
-    <h2><span>04</span>抢到后松手，再点一次公共答案</h2>
+    <h2><span>04</span>看上方选项，直接按自己控制台上的字母</h2>
     <div class="spread">
-      <figure><a href="screens/buzz.jpg"><img src="screens/buzz.jpg" alt="抢答成功后的玩家标记、作答倒计时和公共选项"></a></figure>
+      <figure><a href="screens/normal-1366.jpg"><img src="screens/normal-1366.jpg" alt="只读题面和四组独立的 A、B、C、D 按键"></a><figcaption>上方是题目和完整选项，只有下方控制台的字母键可以提交答案。</figcaption></figure>
       <div>
-        <p>听音题先听完。系统按浏览器收到有效触摸的顺序锁定一人。提前按住、从旁边拖入、抢到后滑向答案都无效。</p>
+        <p>所有玩家同时阅读题目，在自己的答题区域直接选择 A、B、C 或 D。最先答对的玩家获得积分。每人每题只有一次机会，答错后等待下一题。</p>
         <ol>
-          <li>提醒大家松手。<b>只有屏幕点名的玩家</b>可以重新触摸上方答案，现场人员负责监督。</li>
-          <li>默认抢答共 10 秒，抢到时冻结剩余抢答时间，每次作答最多 5 秒，抢答和作答合计最多 20 秒。</li>
-          <li>答错或作答超时不扣分，该玩家本题禁答，其余人可用剩余时间继续抢。答对默认加 100 分，解析默认 2 秒。</li>
+          <li>听音题先听完。判断题只选 A 或 B。提前按住、从别处拖入无效。按下即提交，滑动不能更改。</li>
+          <li>每题共用 10 秒（默认）。<a href="screens/wrong.jpg">答错</a>不扣分，本人的按键停用，其他人继续答题。</li>
+          <li>首位<a href="screens/right.jpg">答对</a>者默认加 100 分。有人答对、全员答错或时间到即公布答案，解析默认展示 2 秒。</li>
         </ol>
       </div>
     </div>
@@ -115,10 +115,10 @@
   <section id="staff">
     <h2><span>05</span>右上角“场控”随时暂停</h2>
     <div class="spread">
-      <figure><a href="screens/staff.jpg"><img src="screens/staff.jpg" alt="暂停后的场控面板及指定玩家按钮"></a></figure>
+      <figure><a href="screens/staff.jpg"><img src="screens/staff.jpg" alt="暂停后的场控面板和本题操作"></a></figure>
       <div><ul>
         <li>切出画面会暂停。返回后请全员松手，再点“继续比赛”。</li>
-        <li>开放抢答时可手动指定有资格的玩家，随后由该玩家自行选答案。连续出现触摸问题时，在比赛设置启用“人工指定”并保存，下一轮改为举手。</li>
+        <li>暂停时保留剩余时间和提交记录。出现触摸问题时进入管理页检测，请设备管理员排查。</li>
         <li>“结束本题”公布答案并按无人答对记录。“跳过本题”直接换题，不计入正确率。解析时可延长展示或进入下一题。</li>
         <li>“提前结算”只统计已揭晓题。“重置比赛”放弃本轮。两项都需要再次确认。</li>
       </ul></div>
@@ -160,7 +160,7 @@
     </ul>
   </section>
 </main>
-<footer><div><strong>高一18班　·　LỚP 10A18　·　触屏版 1.1.0</strong><a href="#top">回到页首 ↑</a></div></footer>
+<footer><div><strong>高一18班　·　LỚP 10A18　·　触屏版 1.2.0</strong><a href="#top">回到页首 ↑</a></div></footer>
 <script>
   const checklist = document.querySelector('.checks')
   function updateCount() {

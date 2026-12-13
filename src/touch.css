@@ -1,6 +1,7 @@
 /* The setup desk and the stage share a baseline so that players keep their places. */
 main,
 main button,
+.station,
 .touch-lab,
 .touch-lab button {
   touch-action: none;
@@ -12,31 +13,30 @@ main button,
 }
 .registration,
 .arena,
-.arming {
+.countdown {
   position: absolute;
   inset: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows:
-    [top] 12.5% [question] 25% [signal] 11%
-    [options] 14% [rollcall] 10% [gap] 3%
-    [pads] 22% [foot] 2.5%;
+    [top] 11.5% [question] 40.5% [signal] 11%
+    [pads] 35% [foot] 2%;
   justify-items: center;
 }
 .registration-top {
-  grid-row: top / rollcall;
+  grid-row: top / signal;
   align-self: end;
   width: min(97%, 68rem);
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 4.6rem;
+  padding-top: 1.15rem;
   animation: enter 0.28s;
 }
 .registration .register {
   width: 42.6rem;
-  padding: 1.1rem 2.1rem 1.5rem;
+  padding: 0.88rem 2.1rem 1.2rem;
 }
 .registration small {
   color: var(--red);
@@ -123,7 +123,7 @@ main button,
   align-self: center;
 }
 .rollcall {
-  grid-row: rollcall / gap;
+  grid-row: signal / pads;
   gap: 2rem;
   padding: 0.46rem 1.95rem;
   font-size: 1.24rem;
@@ -171,10 +171,10 @@ main button,
 }
 .arena .board {
   grid-row: question / signal;
-  width: 78%;
+  width: 80%;
   padding: 0.78rem 1.5rem 0.98rem;
   grid-template-columns: minmax(0, 1fr) 7.7rem;
-  grid-template-rows: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1.03fr) minmax(0, 1fr);
   column-gap: 0.7rem;
 }
 .question-copy {
@@ -230,11 +230,6 @@ main button,
   font-weight: 900;
   color: #254b37;
 }
-.dial small {
-  font-size: 0.77rem;
-  white-space: nowrap;
-  margin-top: 0.15rem;
-}
 .dial .clock {
   font-size: 2rem;
   width: 2.2em;
@@ -245,18 +240,18 @@ main button,
   margin-top: -0.16em;
 }
 .signal {
-  grid-row: signal / options;
+  grid-row: signal / pads;
   position: relative;
-  width: 78%;
-  height: 82%;
+  width: 80%;
+  height: 78%;
   padding: 0.1rem 0.7rem 0.1rem 2.8rem;
   gap: 1rem;
 }
 .signal .monkey {
   position: absolute;
-  left: -7.45rem;
+  left: -7.35rem;
   bottom: 0;
-  width: 10.2rem;
+  width: 9rem;
   filter: drop-shadow(0.1rem 0.16rem 0.08rem #10231781);
 }
 .announce {
@@ -274,15 +269,8 @@ main button,
 .announce span {
   font-size: 1.1rem;
 }
-.answering .signal {
-  background-color: var(--team);
-  color: var(--on-team);
-  border: 0.18rem solid #ffdf97;
-}
-.answering .announce b {
-  color: inherit;
-}
 .summary-signal {
+  height: 82%;
   gap: 0.65rem;
   justify-content: space-between;
 }
@@ -296,6 +284,7 @@ main button,
   font-size: 0.95rem;
 }
 .summary-signal .announce .verbose {
+  line-height: 1.18;
   font-size: 0.85rem;
 }
 .reveal-tools {
@@ -314,172 +303,155 @@ main button,
   color: #16392f;
   background: #ffdb85;
 }
-.arena .options {
-  grid-row: options / gap;
-  width: 86%;
-  gap: 0.65rem 1rem;
-}
-.arena .options.binary {
-  padding: 0.65rem 0;
-}
-.arena .options button {
-  padding: 0.16em 0.46em;
-  min-height: 0;
-  background-image: url(/grain.svg);
-  font-weight: 900;
-}
-.arena .options button[aria-disabled='true'],
-.station[aria-disabled='true'] {
-  cursor: default;
-}
-.arena .options button:hover,
-.stations .station:hover,
-.stations .station:active,
-.arena .options button[aria-disabled='true']:active {
-  transform: none;
-  filter: none;
-}
-.answering .options button {
-  border-color: var(--team);
-  box-shadow:
-    0 0.26rem var(--team),
-    inset 0 0 0 0.16rem #ffda87;
-}
-.answering .options button b {
-  background: var(--team);
-  color: var(--on-team);
+.countdown .count {
+  position: static;
+  grid-row: top / pads;
+  padding-top: 2rem;
 }
 .stations {
   grid-row: pads / foot;
-  grid-template-rows: minmax(0, 1fr);
   width: 95%;
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: 1rem;
+  gap: 0.86rem;
 }
 .station {
   min-width: 0;
-  height: 100%;
   min-height: 0;
   display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: 32% minmax(0, 1fr);
-  gap: 0.36rem;
+  grid-template-rows: 2.28rem minmax(0, 1fr);
   position: relative;
-  padding: 0.43rem 0.92rem 0.87rem;
+  padding: 0.26rem 0.74rem 0.92rem;
   background: var(--team) url(/grain.svg);
   color: var(--on-team);
-  border: 0.16rem solid #213b34;
+  border: 0.16rem solid #18362c;
   box-shadow:
-    0 0.28rem #142d25,
-    0 0.44rem 0.3rem #24190868,
-    inset 0 0 0 0.16rem #ffe3ab;
-  border-radius: 0.72rem;
+    0 0.26rem #142d25,
+    0 0.42rem 0.3rem #24190868,
+    inset 0 0 0 0.15rem #ffe3ab;
+  border-radius: 0.8rem;
   line-height: 1.15;
-  animation: enter 0.25s;
 }
 .station-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-inline: 0.18rem;
-  font-size: 1.18rem;
+  padding: 0 0.12rem 0.1rem;
+  gap: 0.22rem;
+  font-size: 1.12rem;
+  white-space: nowrap;
 }
-.station-head b {
-  letter-spacing: 0.045em;
+.station-head strong {
+  font-variant-numeric: tabular-nums;
 }
-.station-head span {
-  font-size: 1.06rem;
+.station-status {
+  position: relative;
   font-weight: 900;
+  font-size: 0.9rem;
+  border-radius: 0.3rem;
+  padding: 0.2rem 0.38rem;
+  background: #09251c40;
 }
-.strike {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.55em;
-  width: 100%;
-  height: 100%;
-  border: 0.115rem solid #2e3527;
-  border-radius: 0.52rem;
+.station:nth-child(2) .station-status {
+  background: #fff3c478;
+}
+.answer-keys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0.66rem 0.55rem;
+}
+.answer-keys button {
+  position: relative;
+  padding: 0.08em 0 0;
+  min-height: 0;
+  font: 400 2.26rem/1 var(--display);
+  color: #183d33;
+  background: url(/grain.svg), linear-gradient(#fff9df, #ffdf98);
+  border-radius: 0.53rem;
+  border: 0.12rem solid #342e20;
   box-shadow:
-    0 0.22rem #3328199c,
-    inset 0 0 0 0.1rem #fff9dc,
-    inset 0 0 0 0.17rem #c78f48;
-  background: #ffedbd url(/grain.svg);
-  color: #163d30;
-  font-size: 1.65rem;
-  letter-spacing: 0.066em;
-  font-weight: 900;
+    0 0.17rem #bb803e,
+    0 0.26rem #342e20,
+    inset 0 0 0 0.12rem #fff5d6,
+    inset 0 0 0 0.18rem #d7ad6c;
+  text-shadow: 0 0.06em #fff5d9;
+  transition: none;
 }
-.strike svg {
-  width: 1.14em;
-  height: 1.14em;
+.stations .answer-keys button:hover,
+.stations .answer-keys button:active {
+  transform: none;
+  filter: none;
 }
-.station.ready .strike,
-.station.winner .strike {
-  background: #fff7db;
-  color: #193c2c;
+.answer-keys button[aria-disabled='true'] {
+  background: #122c29bf;
+  color: #e1dbc2;
+  border-color: #fff4cf66;
+  box-shadow: inset 0 0.16rem #14272270;
+  text-shadow: none;
+  cursor: default;
+}
+.station[data-state='INCORRECT'] button:not(.selected) {
+  background: #253631;
+  color: #acae9e;
+}
+.station .answer-keys .selected {
+  background: #a9291c;
+  color: #fff6e1;
+  border-color: #fff3cc;
+  box-shadow: inset 0 0 0 0.12rem #e87959;
+}
+.answer-keys svg {
+  position: absolute;
+  right: 5%;
+  top: 8%;
+  width: 0.63em;
+  height: 0.63em;
+  stroke-width: 3.4;
 }
 .station.winner,
-.station.ready {
+.station.prepared {
   box-shadow:
-    0 0 0 0.2rem #ffda77,
-    0 0 1.35rem #ffb62d,
-    inset 0 0 0 0.15rem #ffebbc;
+    0 0 0 0.21rem #ffcf54,
+    0 0 1.3rem #ffb62d,
+    inset 0 0 0 0.15rem #fff1bf;
 }
-.station.waiting .strike,
-.station.out .strike {
-  background: #153e35ba;
-  color: #fff2d0;
-  box-shadow: none;
-  border-color: #fce2ad80;
-  font-size: 1.42rem;
+.station.winner .selected {
+  color: #133e2c;
+  border-color: #fffadd;
+  background: #ffcf4f url(/grain.svg);
+  box-shadow:
+    0 0 0.7rem #ffcf4f,
+    inset 0 0 0 0.12rem #d78929;
 }
-.station.out {
-  background-color: #434f47;
-  color: #f6efcf;
-}
-.station.out .strike {
-  background: repeating-linear-gradient(
-    135deg,
-    #24362f,
-    #24362f 0.54rem,
-    #303f37 0.54rem,
-    #303f37 1.04rem
-  );
-}
-.station.pressing .strike {
-  transform: translateY(0.14rem);
-  box-shadow: none;
+.stations .answer-keys button.pressing {
+  transform: translateY(0.13rem);
+  box-shadow: inset 0 0 0 0.15rem #ffea97;
 }
 .station em {
   position: absolute;
-  right: 1.25rem;
-  top: -0.5rem;
-  font-size: 1.85rem;
-  color: #ffde60;
-  text-shadow:
-    0 0.16rem 0.12rem #242819,
-    0 0 0.22rem #442510;
+  inset: -0.1rem 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  border-radius: 0.35rem;
+  background: #173f34;
+  color: #ffdf70;
+  box-shadow: 0 0 0 0.08rem #fff1ae;
+  font-size: 1.18rem;
+  font-style: normal;
   animation: points 1.2s both;
 }
-.dialog .assign {
-  margin: 0.8rem auto 1.4rem;
+@media (prefers-reduced-motion: reduce) {
+  .station em {
+    display: none;
+  }
 }
-.assign > div,
 .panel-actions {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-}
-.dialog .assign button:not(.primary) {
-  background: var(--team);
-  color: var(--on-team);
-  border-color: #274b3a;
-}
-.dialog .assign button:disabled {
-  opacity: 0.45;
-  text-decoration: line-through;
 }
 .panel-actions button:only-child {
   grid-column: 1/-1;
@@ -501,9 +473,6 @@ main button,
     width: 8rem;
     left: -5.2rem;
   }
-  .arena .options {
-    width: 91%;
-  }
 }
 @media (orientation: landscape) and (max-height: 600px) {
   .adminTop,
@@ -515,12 +484,6 @@ main button,
   }
 }
 
-.arming {
-  pointer-events: none;
-}
-.arming .stations span {
-  pointer-events: auto;
-}
 .dialog button:disabled,
 .rules .primary:disabled {
   opacity: 0.55;
@@ -533,9 +496,6 @@ main button,
   grid-column: 1/-1;
 }
 
-.assign > div:has(> button:nth-child(3):last-child) {
-  grid-template-columns: repeat(3, 1fr);
-}
 .record-key {
   overflow-wrap: anywhere;
   padding-bottom: 0.6em;

@@ -66,7 +66,7 @@ for edition in ['Windows-x64', 'Static', 'Source']:
         if edition != 'Source':
             tip += ('请使用新版 Chrome 或 Edge 访问 http://127.0.0.1:18180/ ，不要直接打开 index.html。\n'
                     '正式运行请沿用原地址、浏览器和用户配置。不要清除站点数据。\n'
-                    '点首页齿轮 → 设备检测，先做四人同时触摸和松手作答彩排，再核对库存。\n'
+                    '点首页齿轮 → 设备检测，先做四人同按与各自选答案的彩排，再核对库存。\n'
                     '操作指引见 docs/现场速查.html 与 docs/工作人员操作说明.md。\n')
             out.writestr(prefix + '先读我.txt', tip.replace('\n', '\r\n').encode('utf-8-sig'))
     with ZipFile(temp) as check:

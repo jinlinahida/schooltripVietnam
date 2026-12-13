@@ -1,6 +1,7 @@
 import { ArrowRight, Pointer, Hand, Timer, Trophy, Package, Ship, MapPin } from 'lucide-react'
 import { rank, left } from './game'
 import { Mascot, names, playerStyle, Primary, Stars, type Props } from './ui'
+import { Stations } from './arena'
 import { short } from './stock'
 
 function Wordmark() {
@@ -77,7 +78,12 @@ export function Home({ app }: Props) {
       ['VỊNH HẠ LONG', '下龙湾', '越南东北部的海湾，群岛从碧水中拔地而起。', 'wave'],
       ['HỘI AN', '会安古城', '这里曾是繁忙的商港，丝绸灯笼点亮了古城的夜晚。', 'host'],
       ['XIN CHÀO', '欢迎来到越南奇旅', '戴上斗笠，跟我一起去湄公河水上市集！', 'boat'],
-      ['VIETNAM QUEST', '准备抢答', '轻触抢答区，松手后选答案。全员都有货运任务！', 'flag'],
+      [
+        'VIETNAM QUEST',
+        '一起答题',
+        '看题后直接按自己控制台的字母。每人每题一次，最先答对得分！',
+        'flag',
+      ],
     ][i]
     return (
       <section className="attract">
@@ -120,18 +126,16 @@ export function Rules({ app }: Props) {
           {[
             [
               Timer,
-              '共 ' + c.count + ' 题 · 抢答 ' + c.seconds + ' 秒 · 作答 ' + c.answerSeconds + ' 秒',
-              '听音题先听完。每题从开放起最多 ' + c.totalSeconds + ' 秒。',
+              '共 ' + c.count + ' 题 · 每题 ' + c.seconds + ' 秒',
+              '所有玩家同时阅读题目。听音题先听完，倒计时开始后再按。',
             ],
             [
               Pointer,
-              c.manual ? '由工作人员指定抢答者' : '轻触自己的抢答区',
-              c.manual
-                ? '等待工作人员指定，看到自己的编号再作答。'
-                : '先松手，开放后再触摸。最先被识别的人先答。',
+              '在自己的答题区域直接选择 A、B、C 或 D',
+              '对照上方选项，轻触下方自己的字母键。判断题只选 A 或 B。',
             ],
-            [Hand, '松手后，自己轻触答案', '答错或超时不扣分，本题换其他人抢答。'],
-            [Trophy, '答对 +' + c.points + ' 分', '按积分排名，允许并列。全员都能领取货运任务。'],
+            [Hand, '每人每题只有一次机会', '答错不扣分，等待下一题。其他玩家可以继续作答。'],
+            [Trophy, '最先答对 +' + c.points + ' 分', '按积分排名，允许并列。全员都能领取货运任务。'],
           ].map(([I, t, d]) => {
             const Symbol = I as typeof Hand
             return (
@@ -156,21 +160,16 @@ export function Rules({ app }: Props) {
 export function Countdown({ app }: Props) {
   const s = Math.max(1, Math.ceil(left(app.game, performance.now()) / 1000))
   return (
-    <section className="count">
-      <Mascot pose="flag" />
-      {/* Track fingers resting over the future stations while preserving the full-screen countdown. */}
-      <div className="arming" aria-hidden="true">
-        <div className="stations">
-          {names.slice(0, app.game.config.players).map((name, i) => (
-            <span key={name} data-zone="pad" data-slot={i} />
-          ))}
+    <section className="countdown">
+      <div className="count">
+        <Mascot pose="flag" />
+        <div>
+          <Stars />
+          <strong key={s}>{s}</strong>
+          <h2>松开手指，准备在自己的控制台选答案</h2>
         </div>
       </div>
-      <div>
-        <Stars />
-        <strong key={s}>{s}</strong>
-        <h2>松开手指，准备抢答</h2>
-      </div>
+      <Stations app={app} />
     </section>
   )
 }

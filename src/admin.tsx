@@ -123,27 +123,14 @@ function Settings({ app }: Props) {
       <h3>竞赛规则 · 轻触数值打开数字盘</h3>
       <div className="row">
         <Presets value={s.count} change={(count) => set({ ...s, count })} />
-        <button
-          aria-pressed={s.manual}
-          className={s.manual ? 'solid' : ''}
-          onClick={() => set({ ...s, manual: !s.manual })}
-        >
-          {s.manual ? '人工指定 · 已启用' : '人工指定 · 未启用'}
-        </button>
       </div>
-      <p>
-        {s.manual
-          ? '由工作人员点场控指定答题者，玩家仍自行触摸答案。'
-          : '默认由玩家触摸抢答。单题上限从开放开始，抢答和作答都计入。'}
-      </p>
+      <p>所有玩家在自己的控制台直接选答案。每人每题一次，最先答对得分。答错不扣分，公共倒计时继续。</p>
       <div className="fields">
         {(
           [
             ['players', '默认人数'],
             ['count', '每轮题数'],
-            ['seconds', '抢答秒数'],
-            ['answerSeconds', '作答秒数'],
-            ['totalSeconds', '单题上限（秒）'],
+            ['seconds', '公共倒计时（秒）'],
             ['countdown', '开赛倒计时（秒）'],
             ['resultSeconds', '排名展示（秒）'],
             ['points', '答对得分'],

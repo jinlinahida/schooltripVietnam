@@ -27,19 +27,19 @@ test('100 轮浏览器连续运营与自动耗尽库存', async ({ page }) => {
     await tick(3100)
     for (let j = 0; j < 5; j++) {
       await tick(800)
-      await expect(page.locator('main')).toHaveClass(/BUZZER_OPEN/)
+      await expect(page.locator('main')).toHaveClass(/ANSWERING_OPEN/)
       if (j === 0) {
-        await page
-          .locator('.station')
-          .nth(i % 4)
-          .tap()
-        await expect(page.locator('main')).toHaveClass(/ANSWERING/)
         const answer = await page.evaluate(() => {
           const data = JSON.parse(sessionStorage.getItem('vq:round')!).data
           const q = data.deck[data.index]
           return Number(q.options.findIndex((o: { id: string }) => o.id === q.correctOptionId))
         })
-        await page.locator('.options button').nth(answer).tap()
+        await page
+          .locator('.station')
+          .nth(i % 4)
+          .locator('button')
+          .nth(answer)
+          .tap()
       } else await tick(10100)
       await expect(page.locator('main')).toHaveClass(/ANSWER_REVEAL/)
       await tick(3100)

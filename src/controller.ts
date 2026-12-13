@@ -114,11 +114,17 @@ export class Controller {
     const p = contact(e),
       g = this.game
     if (p.zone !== 'outside') capture(e)
-    const fresh = this.gate.begin(p, g.active)
-    if (fresh) {
-      if (p.zone === 'ready') this.send({ type: 'READY', n: p.index }, received)
-      if (p.zone === 'pad') this.send({ type: 'BUZZ', n: p.index }, received)
-      if (p.zone === 'option') this.send({ type: 'ANSWER', n: p.index }, received)
+    if (this.gate.begin(p)) {
+      if (p.zone === 'ready') this.send({ type: 'READY', n: p.playerId })
+      if (p.zone === 'answer' && g.phase === 'ANSWERING_OPEN')
+        this.send({
+          type: 'ANSWER',
+          playerId: p.playerId,
+          optionId: p.optionId,
+          questionId: p.questionId,
+          pointerId: p.id,
+          timestamp: received,
+        })
     }
     if (p.zone !== 'outside' && this.game === g) this.update()
   }
@@ -153,7 +159,7 @@ export class Controller {
       this.previousSecond = second
       if (second > 0 && (second <= 3 || g.phase === 'COUNTDOWN')) {
         if (g.phase === 'COUNTDOWN') this.audio.fx('count')
-        if (g.phase === 'ANSWERING' || g.phase === 'BUZZER_OPEN') this.audio.fx('tick')
+        if (g.phase === 'ANSWERING_OPEN') this.audio.fx('tick')
       }
       this.update()
     }
@@ -272,12 +278,12 @@ export class Controller {
     this.send({ type: 'RESET' })
     if (next) this.setup()
   }
-  send = (event: Event, now = performance.now()) => {
+  send = (event: Event) => {
     if (!this.records.master || this.error || this.records.problems.length || this.admin || this.busy)
       return
     const old = this.game
 
-    const g = reduce(old, event, now)
+    const g = reduce(old, event, event.type === 'ANSWER' ? event.timestamp : performance.now())
     if (g === old) return
     // The reducer and this assignment are synchronous. Any later pointer sees the new phase.
     this.game = g
@@ -296,7 +302,7 @@ export class Controller {
         })
       }
       if (g.ready.length > old.ready.length && g.phase === 'PLAYER_SETUP') this.audio.fx('open')
-      if (g.banned.length > old.banned.length) {
+      if (g.answers.length > old.answers.length && g.winners[g.index] == null) {
         this.audio.fx('wrong')
       }
       if (old.phase !== g.phase) {
@@ -307,14 +313,11 @@ export class Controller {
           case 'COUNTDOWN':
             this.previousSecond = -1
             break
-          case 'BUZZER_OPEN':
-            if (old.phase === 'QUESTION_INTRO') this.audio.fx('open')
-            break
-          case 'ANSWERING':
-            this.audio.fx('buzz')
+          case 'ANSWERING_OPEN':
+            this.audio.fx('open')
             break
           case 'ANSWER_REVEAL':
-            this.audio.fx(g.active === null ? 'reveal' : 'right')
+            this.audio.fx(g.winners[g.index] === null ? 'reveal' : 'right')
             if (q.audio) this.audio.speak(q)
             break
           case 'FINAL_RESULT':

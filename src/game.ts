@@ -12,11 +12,8 @@ export const defaults = {
   seconds: 10,
   points: 100,
   delay: 2,
-  answerSeconds: 5,
-  totalSeconds: 20,
   countdown: 3,
   resultSeconds: 12,
-  manual: false,
   auto: true,
   categories,
   shuffle: true,
@@ -34,8 +31,6 @@ export const ranges = {
   seconds: [3, 90],
   points: [1, 1000],
   delay: [1, 60],
-  answerSeconds: [1, 60],
-  totalSeconds: [1, 180],
   countdown: [1, 10],
   resultSeconds: [1, 90],
   idle: [0, 3600],
@@ -49,9 +44,7 @@ export function validSettings(s: Settings) {
   return (
     !!s &&
     Object.entries(ranges).every(([k, [min, max]]) => whole(s[k as keyof typeof ranges], max, min)) &&
-    ['auto', 'manual', 'shuffle', 'music', 'sound'].every(
-      (k) => typeof s[k as keyof Settings] === 'boolean',
-    ) &&
+    ['auto', 'shuffle', 'music', 'sound'].every((k) => typeof s[k as keyof Settings] === 'boolean') &&
     Array.isArray(s.categories) &&
     s.categories.length > 0 &&
     new Set(s.categories).size === s.categories.length &&
@@ -130,13 +123,25 @@ export const phases = [
   'RULES',
   'COUNTDOWN',
   'QUESTION_INTRO',
-  'BUZZER_OPEN',
-  'ANSWERING',
+  'ANSWERING_OPEN',
   'ANSWER_REVEAL',
   'FINAL_RESULT',
   'MISSION_CARD',
 ] as const
 export type Phase = (typeof phases)[number]
+// Player IDs index the score array. Option IDs come from the shuffled question, not the letter.
+export interface Submission {
+  playerId: number
+  optionId: string
+  questionId: string
+  pointerId: number
+  timestamp: number
+}
+export interface Answer {
+  playerId: number
+  // Older snapshots recorded who missed, but not which option they chose.
+  optionId: string | null
+}
 export interface Game {
   id: string
   phase: Phase
@@ -145,16 +150,9 @@ export interface Game {
   deck: Question[]
   index: number
   scores: number[]
-  banned: number[]
-  active: number | null
+  answers: Answer[]
   // Index stays aligned with the shuffled deck. null is unanswered, 'skip' is excluded from statistics.
   winners: (number | null | 'skip')[]
-  // Absolute deadlines use performance.now(). Only the two frozen budgets survive a pause.
-  totalDeadline: number
-  totalRemaining: number
-  buzzRemaining: number
-  assigned: boolean
-  failure: 'wrong' | 'timeout' | null
   ready: number[]
   deadline: number
   remaining: number
@@ -172,14 +170,8 @@ export function fresh(config = defaults): Game {
     deck: [],
     index: 0,
     scores: [],
-    banned: [],
-    active: null,
+    answers: [],
     winners: [],
-    totalDeadline: 0,
-    totalRemaining: 0,
-    buzzRemaining: 0,
-    assigned: false,
-    failure: null,
     ready: [],
     deadline: 0,
     remaining: 0,
@@ -193,7 +185,8 @@ export type Event =
   | { type: 'SETUP'; config: Settings }
   | { type: 'PLAYERS'; n: number }
   | { type: 'START'; deck: Question[]; id: string }
-  | { type: 'BUZZ' | 'ANSWER' | 'READY' | 'ASSIGN' | 'PRESET'; n: number }
+  | ({ type: 'ANSWER' } & Submission)
+  | { type: 'READY' | 'PRESET'; n: number }
   | {
       type:
         | 'RULES'
@@ -213,12 +206,15 @@ export type Event =
         | 'BACK'
     }
 export const live = (g: Game) =>
-  ['COUNTDOWN', 'QUESTION_INTRO', 'BUZZER_OPEN', 'ANSWERING', 'ANSWER_REVEAL'].includes(g.phase)
+  ['COUNTDOWN', 'QUESTION_INTRO', 'ANSWERING_OPEN', 'ANSWER_REVEAL'].includes(g.phase)
 export const left = (g: Game, now: number) => (g.paused ? g.remaining : Math.max(0, g.deadline - now))
 export const duration = (g: Game, now: number) =>
   g.elapsed + (live(g) && !g.paused ? Math.max(0, now - g.since) : 0)
-export const totalLeft = (g: Game, now: number) =>
-  g.paused ? g.totalRemaining : Math.max(0, g.totalDeadline - now)
+export function playerState(g: Game, playerId: number) {
+  if (g.winners[g.index] === playerId) return 'CORRECT'
+  if (g.answers.some((a) => a.playerId === playerId)) return 'INCORRECT'
+  return g.phase === 'ANSWERING_OPEN' && !g.paused ? 'READY' : 'LOCKED'
+}
 export const readyToStart = (g: Game) => g.ready.length === g.config.players
 export function rank(g: Game) {
   return g.scores
@@ -234,32 +230,25 @@ export function reduce(g: Game, e: Event, now: number): Game {
   const p = g.phase,
     c = g.config,
     q = g.deck[g.index]
-  const answering = p === 'ANSWERING' || p === 'BUZZER_OPEN'
+  const answering = p === 'ANSWERING_OPEN'
   const open = (): Game => ({
     ...g,
-    phase: 'BUZZER_OPEN',
-    deadline: now + Math.min(c.totalSeconds, c.seconds) * 1000,
-    totalDeadline: now + c.totalSeconds * 1000,
+    phase: 'ANSWERING_OPEN',
+    deadline: now + c.seconds * 1000,
   })
   const intro = (index: number): Game => ({
     ...g,
     index,
     phase: 'QUESTION_INTRO',
     deadline: now + (g.deck[index].type === 'audio' ? 15000 : 650),
-    banned: [],
-    active: null,
-    assigned: false,
-    failure: null,
-    buzzRemaining: 0,
-    totalDeadline: 0,
-    totalRemaining: 0,
+    answers: [],
     audioFailed: false,
     heldReveal: false,
   })
-  const reveal = (winner: number | null): Game => ({
+  const reveal = (winner: number | null, answers = g.answers): Game => ({
     ...g,
     phase: 'ANSWER_REVEAL',
-    active: winner,
+    answers,
     scores: g.scores.map((s, i) => (i === winner ? s + c.points : s)),
     winners: [...g.winners, winner],
     deadline: now + c.delay * 1000,
@@ -273,23 +262,10 @@ export function reduce(g: Game, e: Event, now: number): Game {
     deadline: now + c.resultSeconds * 1000,
   })
   const advance = (): Game => (g.index + 1 < g.deck.length ? intro(g.index + 1) : finish())
-  const failed = (reason: 'wrong' | 'timeout', at: number): Game => {
-    const banned = [...g.banned, g.active!]
-    // A delayed timer callback must not donate extra buzzer time after a timeout.
-    const deadline = Math.min(g.totalDeadline, at + g.buzzRemaining)
-    if (banned.length === c.players || now >= deadline)
-      return { ...reveal(null), banned, failure: reason }
-    return { ...g, banned, failure: reason, active: null, phase: 'BUZZER_OPEN', deadline }
-  }
   if (e.type === 'RESET') return fresh(c)
   if (e.type === 'FINISH' && live(g)) return finish()
   if (g.paused) {
-    if (!['RESUME', 'ASSIGN', 'END', 'SKIP', 'NEXT'].includes(e.type)) return g
-    if (
-      e.type === 'ASSIGN' &&
-      (p !== 'BUZZER_OPEN' || g.banned.includes(e.n) || !whole(e.n, c.players - 1))
-    )
-      return g
+    if (!['RESUME', 'END', 'SKIP', 'NEXT'].includes(e.type)) return g
     if (
       ((e.type === 'END' || e.type === 'SKIP') && !answering && p !== 'QUESTION_INTRO') ||
       (e.type === 'NEXT' && p !== 'ANSWER_REVEAL')
@@ -299,7 +275,6 @@ export function reduce(g: Game, e: Event, now: number): Game {
       ...g,
       paused: false,
       deadline: now + g.remaining,
-      totalDeadline: now + g.totalRemaining,
       since: now,
     }
     return e.type === 'RESUME' ? resumed : reduce(resumed, e, now)
@@ -309,11 +284,10 @@ export function reduce(g: Game, e: Event, now: number): Game {
       ...g,
       paused: true,
       remaining: left(g, now),
-      totalRemaining: totalLeft(g, now),
       elapsed: duration(g, now),
     }
-  if (answering && now >= g.deadline)
-    return p === 'ANSWERING' ? failed('timeout', g.deadline) : reveal(null)
+  // A late pointer must not beat the timeout between two timer ticks.
+  if (answering && now >= g.deadline) return reveal(null)
   switch (e.type) {
     case 'SETUP':
       if (p === 'IDLE' && validSettings(e.config)) return { ...fresh(e.config), phase: 'PLAYER_SETUP' }
@@ -369,33 +343,24 @@ export function reduce(g: Game, e: Event, now: number): Game {
       if (p === 'QUESTION_INTRO' && q.type === 'audio')
         return { ...open(), audioFailed: e.type === 'AUDIO_FAIL' }
       break
-    case 'BUZZ':
-    case 'ASSIGN':
+    case 'ANSWER': {
       if (
-        p === 'BUZZER_OPEN' &&
-        (!c.manual || e.type === 'ASSIGN') &&
-        whole(e.n, c.players - 1) &&
-        !g.banned.includes(e.n)
+        !answering ||
+        e.questionId !== q.id ||
+        !whole(e.playerId, c.players - 1) ||
+        !Number.isInteger(e.pointerId) ||
+        !Number.isFinite(e.timestamp) ||
+        e.timestamp < g.deadline - c.seconds * 1000 ||
+        playerState(g, e.playerId) !== 'READY' ||
+        !q.options.some((o) => o.id === e.optionId)
       )
-        return {
-          ...g,
-          phase: 'ANSWERING',
-          active: e.n,
-          assigned: e.type === 'ASSIGN',
-          failure: null,
-          buzzRemaining: left(g, now),
-          deadline: Math.min(g.totalDeadline, now + c.answerSeconds * 1000),
-        }
-      break
-    case 'ANSWER':
-      if (p === 'ANSWERING' && g.active !== null && whole(e.n, q.options.length - 1)) {
-        if (q.options[e.n].id === q.correctOptionId) return reveal(g.active)
-        return failed('wrong', now)
-      }
-      break
+        return g
+      const answers = [...g.answers, { playerId: e.playerId, optionId: e.optionId }]
+      if (e.optionId === q.correctOptionId) return reveal(e.playerId, answers)
+      return answers.length === c.players ? reveal(null, answers) : { ...g, answers }
+    }
     case 'SKIP':
-      if (answering || p === 'QUESTION_INTRO')
-        return { ...advance(), active: null, winners: [...g.winners, 'skip'] }
+      if (answering || p === 'QUESTION_INTRO') return { ...advance(), winners: [...g.winners, 'skip'] }
       break
     case 'END':
       if (answering || p === 'QUESTION_INTRO') return reveal(null)

@@ -49,23 +49,12 @@ export function validGame(g: Game) {
     !Array.isArray(g.deck) ||
     !Array.isArray(g.winners) ||
     !Array.isArray(g.scores) ||
-    !Array.isArray(g.banned) ||
+    !Array.isArray(g.answers) ||
     typeof g.paused !== 'boolean' ||
-    typeof g.assigned !== 'boolean' ||
-    ![null, 'wrong', 'timeout'].includes(g.failure) ||
-    (g.failure !== null && g.banned.length === 0) ||
     !Array.isArray(g.ready) ||
     new Set(g.ready).size !== g.ready.length ||
     !g.ready.every((i) => whole(i, g.config.players - 1)) ||
-    ![
-      g.elapsed,
-      g.since,
-      g.deadline,
-      g.remaining,
-      g.totalRemaining,
-      g.totalDeadline,
-      g.buzzRemaining,
-    ].every((n) => Number.isFinite(n) && n >= 0)
+    ![g.elapsed, g.since, g.deadline, g.remaining].every((n) => Number.isFinite(n) && n >= 0)
   )
     return false
   if (['IDLE', 'PLAYER_SETUP', 'RULES'].includes(g.phase)) return !g.paused && g.deck.length === 0
@@ -77,14 +66,14 @@ export function validGame(g: Game) {
   )
     return false
   const { players, points, count } = g.config
+  const winner = g.winners[g.index]
+  const q = g.deck[g.index]
   return (
     typeof g.id === 'string' &&
     /^[0-9a-f-]{36}$/.test(g.id) &&
     g.deck.length === count &&
     g.deck.every(validQuestion) &&
     new Set(g.deck.map((q) => q.id)).size === count &&
-    new Set(g.banned).size === g.banned.length &&
-    (g.phase !== 'ANSWERING' || !g.banned.includes(g.active!)) &&
     whole(g.index, count - 1) &&
     g.scores.length === players &&
     (live(g)
@@ -92,8 +81,16 @@ export function validGame(g: Game) {
       : g.winners.length === g.index || g.winners.length === g.index + 1) &&
     g.winners.every((n) => n === null || n === 'skip' || whole(n, players - 1)) &&
     g.scores.every((n, i) => n === g.winners.filter((w) => w === i).length * points) &&
-    g.banned.every((v) => whole(v, players - 1)) &&
-    (g.active === null ? g.phase !== 'ANSWERING' : whole(g.active, players - 1))
+    (!['COUNTDOWN', 'QUESTION_INTRO'].includes(g.phase) || g.answers.length === 0) &&
+    (g.phase !== 'ANSWERING_OPEN' || g.answers.length < players) &&
+    g.answers.every((answer) => !!answer && whole(answer.playerId, players - 1)) &&
+    new Set(g.answers.map((a) => a.playerId)).size === g.answers.length &&
+    g.answers.every(
+      ({ playerId, optionId }) =>
+        (optionId === null || q.options.some((o) => o.id === optionId)) &&
+        (optionId === q.correctOptionId) === (playerId === winner),
+    ) &&
+    (typeof winner !== 'number' || g.answers.at(-1)?.playerId === winner)
   )
 }
 export interface Problem {
@@ -102,40 +99,49 @@ export interface Problem {
   local: boolean
 }
 // Upgrade in memory only. Existing v1 operational records and their keys are untouched.
-type LegacySettings = Omit<
-  Settings,
-  'answerSeconds' | 'totalSeconds' | 'countdown' | 'resultSeconds' | 'manual'
-> & { keys?: string[] }
-type LegacyRound = Omit<
-  Game,
-  'config' | 'totalRemaining' | 'totalDeadline' | 'buzzRemaining' | 'assigned' | 'failure' | 'ready'
-> & { config: LegacySettings }
+type LegacySettings = Omit<Settings, 'countdown' | 'resultSeconds'> & {
+  keys?: string[]
+  countdown?: number
+  resultSeconds?: number
+  manual?: boolean
+  answerSeconds?: number
+  totalSeconds?: number
+}
+type LegacyRound = Omit<Game, 'config' | 'phase' | 'answers' | 'ready'> & {
+  config: LegacySettings
+  phase: Exclude<Game['phase'], 'ANSWERING_OPEN'> | 'BUZZER_OPEN' | 'ANSWERING'
+  ready?: number[]
+  banned: number[]
+  active: number | null
+  assigned?: boolean
+  failure?: string | null
+  buzzRemaining?: number
+  totalRemaining?: number
+  totalDeadline?: number
+}
 export function migrateSettings(old: LegacySettings): Settings {
-  const { keys: _, ...rest } = old
-  return {
-    ...rest,
-    answerSeconds: defaults.answerSeconds,
-    totalSeconds: Math.max(defaults.totalSeconds, old.seconds),
-    countdown: defaults.countdown,
-    resultSeconds: defaults.resultSeconds,
-    manual: false,
-  }
+  const { keys, manual, answerSeconds, totalSeconds, ...settings } = old
+  return { countdown: defaults.countdown, resultSeconds: defaults.resultSeconds, ...settings }
 }
 export function migrateRound(old: LegacyRound): Game {
+  const { active, assigned, failure, banned, buzzRemaining, totalRemaining, totalDeadline, ...round } =
+    old
   const config = migrateSettings(old.config)
-  const running = old.phase === 'BUZZER_OPEN' || old.phase === 'ANSWERING'
-  const used = running ? Math.max(0, config.seconds * 1000 - old.remaining) : 0
+  const { phase, index, winners, deck } = old
+  const open = phase === 'BUZZER_OPEN' || phase === 'ANSWERING'
+  const answers: Game['answers'] = banned.map((playerId) => ({ playerId, optionId: null }))
+  const winner = winners[index]
+  if (typeof winner === 'number')
+    answers.push({ playerId: winner, optionId: deck[index].correctOptionId })
+  // Resume the shared budget only. No pending exclusive turn carries over.
+  const budget = phase === 'ANSWERING' ? (buzzRemaining ?? old.remaining) : old.remaining
   return {
-    ...old,
+    ...round,
     config,
-    ready: Array.from({ length: Math.min(4, config.players) }, (_, i) => i),
-    totalRemaining: config.totalSeconds * 1000 - used,
-    totalDeadline: 0,
-    buzzRemaining: old.remaining,
-    assigned: false,
-    failure: null,
-    remaining:
-      old.phase === 'ANSWERING' ? Math.min(old.remaining, config.answerSeconds * 1000) : old.remaining,
+    phase: open ? 'ANSWERING_OPEN' : phase,
+    ready: old.ready ?? Array.from({ length: Math.min(4, config.players) }, (_, i) => i),
+    answers,
+    remaining: open ? Math.min(budget, totalRemaining ?? budget, config.seconds * 1000) : old.remaining,
   }
 }
 function pack(data: unknown, version = 1) {
@@ -182,10 +188,10 @@ export class Records {
     try {
       const doc = JSON.parse(raw)
       const newer = key === sessionKey || key === configKey
-      if (doc?.version === 1 && newer) {
+      if (newer && (doc?.version === 1 || doc?.version === 2)) {
         const data = key === sessionKey ? migrateRound(doc.data) : migrateSettings(doc.data)
         if (validate(data as T)) return data as T
-      } else if (doc?.version === (newer ? 2 : 1) && validate(doc.data)) return doc.data
+      } else if (doc?.version === (newer ? 3 : 1) && validate(doc.data)) return doc.data
     } catch {
       /* leave the original bytes untouched */
     }
@@ -226,12 +232,12 @@ export class Records {
       return
     }
     const saved = reduce(g, { type: 'PAUSE' }, now)
-    sessionStorage.setItem(sessionKey, pack(saved, 2))
+    sessionStorage.setItem(sessionKey, pack(saved, 3))
   }
   settings(c: Settings) {
     if (!validSettings(c)) throw Error('请检查参数范围与题库类别')
     if (!this.master || this.problems.length) throw Error('请先处理损坏的数据')
-    localStorage.setItem(configKey, pack(c, 2))
+    localStorage.setItem(configKey, pack(c, 3))
     this.config = c
     this.notify()
   }

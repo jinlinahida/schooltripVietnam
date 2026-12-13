@@ -1,10 +1,12 @@
 // The origin stays fixed for the lifetime of a contact. Movement is diagnostic only.
-export type Zone = 'pad' | 'option' | 'outside' | 'ready'
+export type Zone = 'answer' | 'outside' | 'ready'
 export interface Contact {
   id: number
   kind: string
   zone: Zone
-  index: number
+  playerId: number
+  optionId: string
+  questionId: string
   x: number
   y: number
 }
@@ -14,33 +16,27 @@ export function contact(event: PointerEvent): Contact {
     id: event.pointerId,
     kind: event.pointerType,
     zone: (el?.dataset.zone as Zone) ?? 'outside',
-    index: Number(el?.dataset.slot ?? -1),
+    playerId: Number(el?.dataset.playerId ?? -1),
+    optionId: el?.dataset.optionId ?? '',
+    questionId: el?.dataset.questionId ?? '',
     x: Math.round(event.clientX),
     y: Math.round(event.clientY),
   }
 }
 export class TouchGate {
   readonly active = new Map<number, Contact>()
-  held(player: number) {
+  held(playerId: number, optionId?: string) {
     return Array.from(this.active.values()).some(
-      (p) => (p.zone === 'pad' || p.zone === 'ready') && p.index === player,
+      (p) =>
+        p.zone !== 'outside' &&
+        p.playerId === playerId &&
+        (optionId === undefined || p.optionId === optionId),
     )
   }
-  private optionHeld() {
-    return Array.from(this.active.values()).some((p) => p.zone === 'option')
-  }
-  canAnswer(player: number) {
-    return !this.held(player) && !this.optionHeld()
-  }
-  // Called in capture phase, before any React render. Never use isPrimary as a filter.
-  begin(p: Contact, player: number | null) {
+  // Keep even early or rejected contacts until their own up/cancel. Other consoles stay independent.
+  begin(p: Contact) {
     if (this.active.has(p.id)) return false
-    const eligible =
-      p.zone === 'pad'
-        ? !this.held(p.index)
-        : p.zone === 'option'
-          ? player !== null && this.canAnswer(player)
-          : p.zone === 'ready'
+    const eligible = p.zone !== 'outside' && !this.held(p.playerId)
     this.active.set(p.id, p)
     return eligible
   }

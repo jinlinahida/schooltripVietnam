@@ -116,7 +116,7 @@ export function ScoreStrip({ app }: Props) {
   return (
     <div className="score-strip">
       {g.scores.map((score, i) => (
-        <span key={i} style={playerStyle(i)} className={g.active === i ? 'leading' : ''}>
+        <span key={i} style={playerStyle(i)} className={g.winners[g.index] === i ? 'leading' : ''}>
           <b>{names[i]}</b>
           <strong>{score}</strong>
         </span>
@@ -143,9 +143,7 @@ export function Header({ app }: Props) {
       ) : (
         <Brand />
       )}
-      {['BUZZER_OPEN', 'ANSWERING', 'QUESTION_INTRO', 'ANSWER_REVEAL'].includes(p) && (
-        <ScoreStrip app={app} />
-      )}
+      {['ANSWERING_OPEN', 'QUESTION_INTRO', 'ANSWER_REVEAL'].includes(p) && <ScoreStrip app={app} />}
       <Controls app={app} />
     </header>
   )

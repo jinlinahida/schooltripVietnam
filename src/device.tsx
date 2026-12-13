@@ -1,9 +1,9 @@
+import { Check } from 'lucide-react'
 import { useState, useRef, useEffect, type PointerEvent as ReactPointer } from 'react'
 import { TouchGate, contact, capture, type Contact } from './touch'
 import { names, playerStyle, instantControl } from './ui'
 
-const source = (p: Contact) =>
-  p.zone === 'pad' ? names[p.index] : p.zone === 'option' ? '模拟答案' : '区外'
+const source = (p: Contact) => (p.zone === 'answer' ? names[p.playerId] + ' ' + p.optionId : '区外')
 const info = (p: Contact) => p.kind + ' #' + p.id + '　' + source(p) + '　(' + p.x + ', ' + p.y + ')'
 class Probe {
   gate = new TouchGate()
@@ -12,7 +12,8 @@ class Probe {
   events: string[] = []
   open = true
   winner: number | null = null
-  verdict = ''
+  answers = new Map<number, string>()
+  tested = new Set<string>()
   get touches() {
     return [...this.gate.active.values()].filter((p) => p.kind === 'touch').length
   }
@@ -20,28 +21,29 @@ class Probe {
     this.events = ['#' + ++this.sequence + '　' + e, ...this.events].slice(0, 60)
   }
   down(p: Contact) {
-    const eligible = this.gate.begin(p, this.winner)
+    const eligible = this.gate.begin(p)
     this.peak = Math.max(this.peak, this.touches)
     let result = '忽略'
-    if (p.zone === 'pad') {
+    if (p.zone === 'answer') {
+      this.tested.add(source(p))
       if (!this.open) result = '提前触摸'
-      else if (this.winner !== null) result = '已锁定'
+      else if (this.winner !== null || this.answers.size === names.length) result = '本题结束'
+      else if (this.answers.has(p.playerId)) result = '本题已答'
       else if (!eligible) result = '等待同区松手'
       else {
-        this.winner = p.index
-        result = '抢答成功'
+        this.answers.set(p.playerId, p.optionId)
+        if (p.optionId === 'D') {
+          this.winner = p.playerId
+          result = '最先答对'
+        } else result = '本题答错'
       }
-    }
-    if (p.zone === 'option') {
-      result = this.verdict === '已独立作答' ? '已锁定' : eligible ? '已独立作答' : '未提交'
-      if (result !== '已锁定') this.verdict = result
     }
     this.log('pointerdown　' + info(p) + '　' + result)
   }
   reopen(open: boolean) {
     this.open = open
     this.winner = null
-    this.verdict = ''
+    this.answers.clear()
     this.log(open ? '重新开放' : '暂不开放')
   }
 }
@@ -131,30 +133,37 @@ export function Device() {
       >
         <div className="lab-top">
           <strong>
-            {!lab.open ? '尚未开放' : lab.winner === null ? '等待抢答' : '已锁定 · ' + names[lab.winner]}
+            {!lab.open
+              ? '尚未开放'
+              : lab.winner !== null
+                ? names[lab.winner] + ' 最先答对'
+                : lab.answers.size === names.length
+                  ? '全员答错'
+                  : '测试题 · D 正确'}
           </strong>
           <span>区外滑入起点</span>
-          <button data-zone="option" data-slot="0">
-            模拟答案 {lab.verdict}
-          </button>
+          <b>已触及 {lab.tested.size} / 16 键</b>
         </div>
         <div className="lab-pads">
-          {names.map((n, i) => (
-            <button
-              key={i}
-              data-zone="pad"
-              data-slot={i}
-              style={playerStyle(i)}
-              className={lab.gate.held(i) ? 'contact' : ''}
-            >
-              <b>{n}</b>
-              <span>
-                {active
-                  .filter((p) => p.zone === 'pad' && p.index === i)
-                  .map((p) => '#' + p.id)
-                  .join(' ') || '触摸测试'}
-              </span>
-            </button>
+          {names.map((name, playerId) => (
+            <section key={name} style={playerStyle(playerId)}>
+              <b>
+                {name} · {lab.answers.get(playerId) ?? '待测'}
+              </b>
+              {Array.from('ABCD', (letter) => (
+                <button
+                  key={letter}
+                  data-zone="answer"
+                  data-player-id={playerId}
+                  data-option-id={letter}
+                  aria-label={name + ' ' + letter}
+                  className={lab.gate.held(playerId, letter) ? 'contact' : ''}
+                >
+                  {letter}
+                  {lab.tested.has(name + ' ' + letter) && <Check aria-label="已触及" />}
+                </button>
+              ))}
+            </section>
           ))}
         </div>
       </div>
@@ -180,8 +189,9 @@ export function Device() {
         </div>
       </div>
       <p>
-        只统计测试区内的接触，坐标单位为 CSS 像素。声明值不代表实机通过。请依次用 1～4
-        人、多指同区和快速连触测试，再试区外滑入、抢答滑向答案。按「暂不开放」后长按，再用另一指点「重新开放」，检查旧触点必须松开重按。故障时可在比赛设置启用人工指定。
+        测试题选 D 得分，其他键只用掉本人的机会。点「重新开放」再试一题。勾号仅表示按键收到触摸，
+        题目结束后也可检查全部 16 键。依次试 1～4 人、多指同区、连触、区外滑入和提前长按。
+        只统计测试区内的触点，坐标单位为 CSS 像素。浏览器声明值不代表实机通过。
       </p>
     </div>
   )

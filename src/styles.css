@@ -519,12 +519,12 @@ header > * {
   text-align: center;
 }
 .count .monkey {
-  width: 34%;
+  width: 19rem;
   animation: breathe 1s ease-in-out infinite;
 }
 .count strong {
   display: block;
-  font: 400 19rem/1.12 var(--display);
+  font: 400 10.6rem/1.12 var(--display);
   color: #ffc351;
   -webkit-text-stroke: 0.22rem #fff3bf;
   text-shadow:
@@ -536,7 +536,7 @@ header > * {
   font-size: 2rem;
 }
 .count h2 {
-  font-size: 1.9rem;
+  font-size: 1.38rem;
   background: var(--red);
   padding: 0.25em 1em;
   border: 0.12rem solid var(--paper);
@@ -544,12 +544,11 @@ header > * {
   box-shadow: 0 0.22rem #5c291c;
 }
 .hoian header {
-  top: 2.7%;
+  top: 1.8%;
 }
 .board {
   width: 79%;
   display: grid;
-  grid-template-rows: 44% 56%;
   color: var(--ink);
   padding: 1rem 1.8rem 1.5rem;
   animation: enter 0.25s;
@@ -611,56 +610,59 @@ header > * {
   background: #bd3326;
   animation: pulse 0.65s infinite alternate;
 }
+/* Options are part of the printed question. Only the consoles have raised keys. */
 .options {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 0.78rem 1.1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  list-style: none;
+  padding: 0;
+  margin: 0;
   min-height: 0;
-}
-.options.binary {
-  grid-template-rows: 1fr;
-  padding: 1.15rem 0;
-}
-.options button {
-  border: 0.13rem solid #235540;
-  border-radius: 0.52rem;
-  background: #fff9e6;
-  box-shadow: 0 0.23rem #285441;
-  font-size: 1.55rem;
-  line-height: 1.18;
-  padding: 0.32em 0.62em;
-  gap: 0.65em;
-  text-align: left;
+  border-top: 0.13rem double #ac854c;
   color: #163f32;
-  min-width: 0;
+  font-weight: 900;
 }
-.options button.long {
-  font-size: 1.22rem;
+.options li {
+  display: flex;
+  align-items: center;
+  gap: 0.73rem;
+  padding: 0 0.92rem;
+  line-height: 1.18;
+  font-size: 1.52rem;
 }
-.options button b {
-  background: #245640;
-  color: #fff2c7;
-  font: 400 1.55rem/1.86em var(--display);
-  min-width: 1.86em;
+.options li:nth-child(even) {
+  border-left: 0.1rem dashed #b6935e;
+}
+.options li:nth-child(n + 3) {
+  border-top: 0.08rem dashed #b6935e;
+}
+.options b {
+  color: #ab3423;
+  font: 400 1.6rem/1 var(--display);
+  min-width: 1.4em;
   text-align: center;
-  border-radius: 0.28em;
 }
 .options span {
   flex: 1;
+  padding-block: 0.16em;
   overflow-wrap: anywhere;
 }
-.options .solution {
-  background: #236749;
-  color: white;
-  box-shadow:
-    0 0.25rem #0b392b,
-    inset 0 0 0 0.12rem #fad150;
-  animation: bop 0.32s;
+.options .long {
+  font-size: 1.18rem;
 }
-.options button.solution b {
-  color: #234938;
-  background: #ffcd5e;
+.options .verylong {
+  font-size: 0.98rem;
+}
+.options .solution {
+  background: var(--pine) url(/grain.svg);
+  color: #fffae4;
+}
+.solution b,
+.solution svg {
+  color: #ffda72;
+  stroke-width: 3;
 }
 .certificate {
   padding: 1.65rem 2.75rem 1.45rem;
@@ -922,11 +924,6 @@ header > * {
     transform: scaleY(0.984) rotate(-0.8deg);
   }
 }
-@keyframes bop {
-  50% {
-    transform: scale(1.045);
-  }
-}
 @keyframes fall {
   to {
     transform: translate(4rem, 108vh) rotate(540deg);
@@ -940,15 +937,18 @@ header > * {
 }
 @keyframes points {
   0% {
-    opacity: 0;
+    transform: scale(0.92);
   }
   20% {
+    transform: scale(1.08);
+  }
+  80% {
     opacity: 1;
-    transform: translateY(-0.35rem) scale(1.1);
+    transform: scale(1);
   }
   100% {
     opacity: 0;
-    transform: translateY(-2rem);
+    transform: translateY(-0.3rem);
   }
 }
 @keyframes paper {
@@ -1036,13 +1036,6 @@ header > * {
   .issuer .monkey {
     width: 60%;
   }
-  .options {
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(4, 1fr);
-  }
-  .options.binary {
-    grid-template-rows: 1fr 1fr;
-  }
   .hoian header {
     top: 1%;
   }
@@ -1053,9 +1046,6 @@ header > * {
   *:after {
     animation: none !important;
     transition: none !important;
-  }
-  .station em {
-    display: none;
   }
 }
 @media (orientation: landscape) {
@@ -1096,9 +1086,6 @@ header > * {
     transform: scaleX(0);
   }
 }
-.options button.verylong {
-  font-size: 1rem;
-}
 .prompt h1.verylong {
   font-size: 1.16rem;
 }
@@ -1117,16 +1104,6 @@ header > * {
 }
 .count .monkey {
   filter: drop-shadow(0.15rem 0.36rem 0.12rem #082e3088);
-}
-.options span {
-  padding-block: 0.16em;
-}
-.options button {
-  padding-block: 0.17em;
-}
-.options button.long span,
-.options button.verylong span {
-  line-height: 1.22;
 }
 @media (orientation: landscape) {
   .identity {

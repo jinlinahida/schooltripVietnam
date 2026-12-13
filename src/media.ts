@@ -1,16 +1,5 @@
 import { validQuestion, type Question, type Settings } from './game'
-const cues = [
-  'count',
-  'open',
-  'buzz',
-  'right',
-  'wrong',
-  'tick',
-  'reveal',
-  'win',
-  'mission',
-  'stamp',
-] as const
+const cues = ['count', 'open', 'right', 'wrong', 'tick', 'reveal', 'win', 'mission', 'stamp'] as const
 type Cue = (typeof cues)[number]
 export class Media {
   private ctx = new AudioContext()

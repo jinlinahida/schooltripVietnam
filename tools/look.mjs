@@ -2,7 +2,10 @@ import { chromium } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 const out = process.env.SHOTS || 'test-results'
 mkdirSync(out, { recursive: true })
-const browser = await chromium.launch({ channel: 'chrome', timeout: 120000 })
+const browser = await chromium.launch({
+  channel: process.env.PLAYWRIGHT_BROWSERS_PATH ? undefined : 'chrome',
+  timeout: 120000,
+})
 try {
   const page = await browser.newPage({
     viewport: { width: 1280, height: 720 },
@@ -37,19 +40,22 @@ try {
   await shot('rules')
   await tap('准备开赛')
   await shot('count')
-  await page.locator('main.BUZZER_OPEN').waitFor({ timeout: 16000 })
+  await page.locator('main.ANSWERING_OPEN').waitFor({ timeout: 16000 })
   await shot('quiz')
   await tap('场控暂停')
   await shot('staff')
   await tap('继续比赛')
-  await page.locator('.station').nth(1).tap()
-  await shot('buzz')
   const index = await page.evaluate(() => {
     const { data: g } = JSON.parse(sessionStorage.getItem('vq:round'))
     const q = g.deck[g.index]
     return q.options.findIndex((o) => o.id === q.correctOptionId)
   })
-  await page.locator('.options button').nth(index).tap()
+  const keys = (i) => page.locator('.station').nth(i).locator('button')
+  await keys(0)
+    .nth(index === 0 ? 1 : 0)
+    .tap()
+  await shot('wrong')
+  await keys(1).nth(index).tap()
   await shot('reveal')
   await tap('场控暂停')
   await tap('提前结算')

@@ -1,17 +1,6 @@
 import { useMemo } from 'react'
-import {
-  Check,
-  Hand,
-  LockKeyhole,
-  Pointer,
-  Play,
-  ArrowRight,
-  AudioLines,
-  Flag,
-  Users,
-  Timer,
-} from 'lucide-react'
-import { left, readyToStart, totalLeft } from './game'
+import { Check, X, Play, ArrowRight, AudioLines, Flag, Users } from 'lucide-react'
+import { left, readyToStart, playerState } from './game'
 import { type Props, Mascot, names, playerStyle, Primary, Modal } from './ui'
 
 export const presets = [
@@ -31,53 +20,78 @@ export function Presets({ value, change }: { value: number; change: (v: number) 
   )
 }
 
-function stationState(app: Props['app'], i: number, setup: boolean) {
+const practiceKeys = Array.from('ABCD', (id) => ({ id }))
+
+function stationLabel(app: Props['app'], playerId: number) {
   const { game: g, gate } = app
-  if (setup)
-    return g.ready.includes(i)
-      ? { skin: 'ready', label: '已就绪', icon: Check }
-      : { skin: 'eligible', label: '触摸准备', icon: Pointer }
-  if (g.banned.includes(i)) return { skin: 'out', label: '本题禁答', icon: LockKeyhole }
-  if (g.active === i) {
-    if (g.phase === 'ANSWER_REVEAL') return { skin: 'winner', label: '回答正确', icon: Check }
-    return gate.canAnswer(i)
-      ? { skin: 'winner', label: '请作答', icon: Pointer }
-      : { skin: 'winner', label: '请松手', icon: Hand }
-  }
-  if (g.phase === 'ANSWER_REVEAL') return { skin: 'waiting', label: '本题结束', icon: Timer }
-  if (g.phase === 'ANSWERING') return { skin: 'waiting', label: '已锁定', icon: LockKeyhole }
-  if (gate.held(i)) return { skin: 'waiting', label: '先松手', icon: Hand }
-  if (g.phase === 'QUESTION_INTRO') return { skin: 'waiting', label: '请稍候', icon: Timer }
-  if (g.config.manual) return { skin: 'waiting', label: '等待指定', icon: Timer }
-  return { skin: 'eligible', label: '触摸抢答', icon: Pointer }
+  if (g.phase === 'PLAYER_SETUP') return g.ready.includes(playerId) ? '已就绪' : '按任意键准备'
+  const state = playerState(g, playerId)
+  if (state === 'INCORRECT') return '本题答错'
+  if (state === 'CORRECT') return '回答正确'
+  if (g.phase === 'ANSWER_REVEAL') return '本题结束'
+  if (gate.held(playerId)) return '请松手'
+  return state === 'READY' ? '请作答' : '请稍候'
 }
 
-function Stations({ app, setup = false }: { app: Props['app']; setup?: boolean }) {
-  const g = app.game
+export function Stations({ app }: Props) {
+  const { game: g, gate } = app
+  const setup = g.phase === 'PLAYER_SETUP'
+  const q = g.phase === 'COUNTDOWN' ? undefined : g.deck[g.index]
+  const options = q?.options ?? practiceKeys
   return (
-    <div className="stations" aria-label={setup ? '玩家站位' : '触摸抢答区'}>
-      {names.slice(0, g.config.players).map((name, i) => {
-        const { skin, label, icon: Symbol } = stationState(app, i, setup)
+    <div className="stations" aria-label={setup ? '玩家站位' : '独立答题控制台'}>
+      {names.slice(0, g.config.players).map((name, playerId) => {
+        const state = playerState(g, playerId)
+        const prepared = setup && g.ready.includes(playerId)
+        const held = gate.held(playerId)
+        const enabled = setup ? !prepared : state === 'READY' && !held
+        const choice = g.answers.find((a) => a.playerId === playerId)?.optionId
+        const won = state === 'CORRECT'
         return (
-          <button
-            key={i}
-            style={playerStyle(i)}
-            data-zone={setup ? 'ready' : 'pad'}
-            data-slot={i}
-            aria-label={name + ' ' + label}
-            aria-disabled={skin !== 'eligible'}
-            className={'station ' + skin + (app.gate.held(i) ? ' pressing' : '')}
+          <section
+            key={playerId}
+            style={playerStyle(playerId)}
+            aria-label={name + '控制台'}
+            data-state={state}
+            className={'station' + (won ? ' winner' : prepared ? ' prepared' : '')}
           >
-            <span className="station-head">
+            <div className="station-head">
               <b>{name}</b>
-              {setup ? <span>位置 0{i + 1}</span> : <span>{g.scores[i]} 分</span>}
-            </span>
-            <span className="strike">
-              <Symbol strokeWidth={2.4} />
-              {label}
-            </span>
-            {g.active === i && g.phase === 'ANSWER_REVEAL' && <em>+{g.config.points}</em>}
-          </button>
+              <span className="station-status">
+                {stationLabel(app, playerId)}
+                {won && <em>+{g.config.points}</em>}
+              </span>
+              {setup ? (
+                <span>{prepared ? <Check /> : '0' + (playerId + 1)}</span>
+              ) : (
+                <strong>{g.scores[playerId]} 分</strong>
+              )}
+            </div>
+            <div className="answer-keys">
+              {options.map(({ id }, i) => {
+                const letter = 'ABCD'[i]
+                const selected = id === choice
+                return (
+                  <button
+                    key={i}
+                    data-zone={setup ? 'ready' : 'answer'}
+                    data-player-id={playerId}
+                    data-option-id={id}
+                    data-question-id={q?.id}
+                    aria-label={name + ' ' + letter}
+                    aria-disabled={!enabled}
+                    className={
+                      (selected ? 'selected' : '') +
+                      ((setup || selected) && gate.held(playerId, id) ? ' pressing' : '')
+                    }
+                  >
+                    {letter}
+                    {selected && (won ? <Check /> : <X />)}
+                  </button>
+                )
+              })}
+            </div>
+          </section>
         )
       })}
     </div>
@@ -137,12 +151,12 @@ export function Setup({ app }: Props) {
           ? '正在检查本地题库与语音…'
           : ok
             ? '全员就绪，准备出发！'
-            : '请站在自己的颜色前，触摸下方区域准备'}
+            : '认准自己的颜色，轻触任意字母准备'}
         <span>
           {g.ready.length} / {c.players} 就绪
         </span>
       </div>
-      <Stations app={app} setup />
+      <Stations app={app} />
     </section>
   )
 }
@@ -150,21 +164,17 @@ export function Quiz({ app }: Props) {
   const g = app.game,
     c = g.config,
     p = g.phase,
-    q = g.deck[g.index],
-    active = g.active
+    q = g.deck[g.index]
   const intro = p === 'QUESTION_INTRO',
-    reveal = p === 'ANSWER_REVEAL',
-    busy = p === 'ANSWERING'
-  const released = active !== null && app.gate.canAnswer(active)
-  const now = performance.now(),
-    budget = busy ? c.answerSeconds : c.seconds
-  const delay = useMemo(() => left(g, performance.now()) - budget * 1000, [g.deadline, g.paused, budget])
-  const seconds = intro ? Math.min(c.totalSeconds, c.seconds) : Math.ceil(left(g, now) / 1000)
+    reveal = p === 'ANSWER_REVEAL'
+  const delay = useMemo(
+    () => left(g, performance.now()) - c.seconds * 1000,
+    [g.deadline, g.paused, c.seconds],
+  )
+  const seconds = intro ? c.seconds : Math.ceil(left(g, performance.now()) / 1000)
   const answer = q.options.findIndex((o) => o.id === q.correctOptionId)
-  const winner = active !== null ? names[active] : ''
-  const outcome = g.failure
-    ? names[g.banned.at(-1)!] + (g.failure === 'timeout' ? ' 作答超时' : ' 未答对')
-    : ''
+  const winnerId = g.winners[g.index]
+  const winner = typeof winnerId === 'number' ? names[winnerId] : ''
   const title = intro
     ? q.type === 'audio'
       ? '请听发音'
@@ -173,25 +183,16 @@ export function Quiz({ app }: Props) {
       ? winner
         ? winner + ' 答对了！'
         : '答案揭晓'
-      : busy
-        ? winner + (g.assigned ? ' 获得作答权' : ' 抢答成功！')
-        : outcome || (c.manual ? '工作人员指定抢答者' : '开放抢答')
+      : g.answers.length
+        ? '继续作答'
+        : '开始答题'
   const hint = intro
     ? '松开手指，等待开放'
-    : busy
-      ? released
-        ? '请' + winner + '触摸答案'
-        : '先松开手指，再轻触答案'
-      : c.manual
-        ? '点右上角「场控」选择玩家'
-        : outcome
-          ? '其他玩家请继续抢答'
-          : '轻触下方自己的抢答区'
+    : g.answers.length
+      ? '还有 ' + (c.players - g.answers.length) + ' 人可以作答，最先答对得分'
+      : '在自己的控制台直接选答案，每人一次，最先答对得分'
   return (
-    <section
-      className={'arena ' + (busy ? 'answering' : '')}
-      style={active === null ? undefined : playerStyle(active)}
-    >
+    <section className="arena">
       <div className="paper board" key={q.id}>
         <div className="question-copy">
           <div className="qid">
@@ -221,27 +222,33 @@ export function Quiz({ app }: Props) {
           </div>
         </div>
         <div className="dial">
-          <span>{reveal ? '正确答案' : busy ? '作答时间' : '抢答时间'}</span>
+          <span>{reveal ? '正确答案' : intro ? '准备答题' : '公共倒计时'}</span>
           <strong className={'clock ' + (!intro && !reveal && seconds <= 3 ? 'urgent' : '')}>
             {reveal ? 'ABCD'[answer] : intro && q.type === 'audio' ? <AudioLines /> : seconds}
           </strong>
-          <small>
-            {reveal
-              ? winner
-                ? '+' + c.points + ' 分'
-                : '本题结束'
-              : intro
-                ? '等待开放'
-                : '总剩余 ' + Math.ceil(totalLeft(g, now) / 1000) + ' 秒'}
-          </small>
         </div>
+        <ol className="options" aria-label="公共答案展示">
+          {q.options.map((o, i) => (
+            <li
+              key={o.id}
+              className={
+                (reveal && i === answer ? 'solution ' : '') +
+                (o.text.length > 20 ? 'verylong' : o.text.length > 11 ? 'long' : '')
+              }
+            >
+              <b>{'ABCD'[i]}</b>
+              <span>{o.text}</span>
+              {reveal && i === answer && <Check />}
+            </li>
+          ))}
+        </ol>
         {!reveal && !intro && (
           <div
             key={g.deadline}
             className="timebar drain"
             style={{
-              transform: 'scaleX(' + left(g, now) / (budget * 1000) + ')',
-              animationDuration: budget + 's',
+              transform: 'scaleX(' + left(g, performance.now()) / (c.seconds * 1000) + ')',
+              animationDuration: c.seconds + 's',
               animationDelay: delay + 'ms',
               animationPlayState: g.paused ? 'paused' : 'running',
             }}
@@ -249,7 +256,7 @@ export function Quiz({ app }: Props) {
         )}
       </div>
       <div className={'signal ' + (reveal ? 'summary-signal' : '')}>
-        <Mascot pose={reveal && winner ? 'right' : g.failure ? 'wrong' : 'host'} />
+        <Mascot pose={winner ? 'right' : g.answers.length ? 'wrong' : 'host'} />
         <div className="announce">
           <b>{title}</b>
           <span className={reveal && q.explanation.length > 40 ? 'verbose' : ''}>
@@ -280,24 +287,6 @@ export function Quiz({ app }: Props) {
           </div>
         )}
       </div>
-      <div className={'options ' + (q.options.length === 2 ? 'binary' : '')} aria-label="公共答案">
-        {q.options.map((o, i) => (
-          <button
-            key={o.id}
-            data-zone="option"
-            data-slot={i}
-            aria-disabled={!busy || !released}
-            className={
-              (reveal && i === answer ? 'solution ' : '') +
-              (o.text.length > 20 ? 'verylong' : o.text.length > 11 ? 'long' : '')
-            }
-          >
-            <b>{'ABCD'[i]}</b>
-            <span>{o.text}</span>
-            {reveal && i === answer && <Check />}
-          </button>
-        ))}
-      </div>
       <Stations app={app} />
     </section>
   )
@@ -305,8 +294,7 @@ export function Quiz({ app }: Props) {
 
 export function StaffPanel({ app }: Props) {
   const g = app.game,
-    canPick = g.phase === 'BUZZER_OPEN',
-    canEnd = ['QUESTION_INTRO', 'ANSWERING', 'BUZZER_OPEN'].includes(g.phase)
+    canEnd = ['QUESTION_INTRO', 'ANSWERING_OPEN'].includes(g.phase)
   if (app.finishing)
     return (
       <Modal>
@@ -328,23 +316,6 @@ export function StaffPanel({ app }: Props) {
       <small>VIETNAM QUEST　/　场控</small>
       <h2>比赛已暂停</h2>
       <p>{app.loaded ? '请所有人松开手指，等待工作人员继续。' : '正在检查本地题库与语音…'}</p>
-      {canPick && (
-        <div className="assign">
-          <b>手动指定抢答者</b>
-          <div>
-            {names.slice(0, g.config.players).map((name, i) => (
-              <button
-                key={name}
-                style={playerStyle(i)}
-                disabled={!app.loaded || g.banned.includes(i)}
-                onClick={() => app.send({ type: 'ASSIGN', n: i })}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
       <Primary disabled={!app.loaded} onClick={app.pause}>
         继续比赛
       </Primary>

@@ -6,7 +6,7 @@ export default defineConfig({
   timeout: 120000,
   expect: { timeout: 10000 },
   use: {
-    channel: 'chrome',
+    channel: process.env.PLAYWRIGHT_BROWSERS_PATH ? undefined : 'chrome',
     hasTouch: true,
     baseURL: 'http://127.0.0.1:18180',
     viewport: { width: 1280, height: 720 },

@@ -7,7 +7,12 @@ const button = (p: Page, name: string) => p.getByRole('button', { name, exact: t
 const tap = (p: Page, name: string) => button(p, name).tap()
 const phase = async (p: Page, stage: string) => expect(p.locator('main.' + stage)).toBeVisible()
 const station = (p: Page, n: number) => p.locator('.station').nth(n)
-const correct = (p: Page) => p.locator('.options button').filter({ hasText: /河内|东南亚/ })
+const key = (p: Page, player: number, index: number) => station(p, player).locator('button').nth(index)
+async function solution(p: Page) {
+  const g = await round(p)
+  const q = g.deck[g.index]
+  return q.options.findIndex((o: { id: string }) => o.id === q.correctOptionId) as number
+}
 const round = (p: Page) => p.evaluate(() => JSON.parse(sessionStorage.getItem('vq:round')!).data)
 const shot = async (p: Page, name: string) =>
   p.screenshot({ path: 'test-results/' + name + '.jpg', quality: 90 })
@@ -17,7 +22,7 @@ async function ready(p: Page, settings: Partial<Settings> = {}, ids = ['V101'], 
   await p.addInitScript(
     (cfg) => {
       if (!localStorage.getItem('vq:settings'))
-        localStorage.setItem('vq:settings', JSON.stringify({ version: 2, data: cfg }))
+        localStorage.setItem('vq:settings', JSON.stringify({ version: 3, data: cfg }))
     },
     {
       ...defaults,
@@ -41,7 +46,7 @@ async function ready(p: Page, settings: Partial<Settings> = {}, ids = ['V101'], 
 async function open(p: Page) {
   await p.clock.fastForward(1100)
   await p.clock.fastForward(710)
-  await phase(p, 'BUZZER_OPEN')
+  await phase(p, 'ANSWERING_OPEN')
 }
 type Point = [string, 'down' | 'up' | 'cancel' | 'move', number, boolean?]
 // Deliberately deliver a whole burst in the same JS task, including non-primary points.
@@ -65,129 +70,173 @@ async function batch(p: Page, ...events: Point[]) {
     }
   }, events)
 }
-const pad = (i: number) => '[data-zone=pad][data-slot="' + i + '"]'
-const answer = (i: number) => '[data-zone=option][data-slot="' + i + '"]'
+const target = (player: number, i: number) =>
+  '.station:nth-child(' + (player + 1) + ') button:nth-child(' + (i + 1) + ')'
 
-test('同帧四人多指、非主触点、滑动、提前长按、独立作答与单次音效', async ({ page: p }) => {
+test('公共选项只展示，个人按键按下即提交，按洗牌后的选项 ID 判分', async ({ page: p }) => {
+  await ready(p, { shuffle: true, points: 175 })
+  await open(p)
+  const g = await round(p)
+  await expect(p.locator('.options li')).toHaveCount(4)
+  await expect(
+    p.locator('.options button,.options [role=button],.options [data-zone],.options [tabindex]'),
+  ).toHaveCount(0)
+  for (const option of await p.locator('.options li span').all()) {
+    await option.tap()
+    await option.click()
+  }
+  await expect(p.locator('.options .solution')).toHaveCount(0)
+  expect((await round(p)).answers).toEqual([])
+  expect((await round(p)).scores).toEqual([0, 0, 0, 0])
+  expect((await round(p)).deadline).toBe(g.deadline)
+  await phase(p, 'ANSWERING_OPEN')
+  for (let i = 0; i < 4; i++) {
+    const option = g.deck[0].options[i]
+    await expect(p.locator('.options li span').nth(i)).toHaveText(option.text)
+    for (let j = 0; j < 4; j++) {
+      const k = key(p, j, i)
+      await expect(k).toHaveAttribute('data-player-id', String(j))
+      await expect(k).toHaveAttribute('data-question-id', g.deck[0].id)
+      await expect(k).toHaveAttribute('data-option-id', option.id)
+      await expect(k).toHaveText('ABCD'[i])
+    }
+  }
+  const idx = await solution(p)
+  await batch(p, [target(1, idx), 'down', 501])
+  await phase(p, 'ANSWER_REVEAL')
+  expect((await round(p)).scores).toEqual([0, 175, 0, 0])
+  await expect(p.locator('.options .solution span')).toHaveText(g.deck[0].options[idx].text)
+  await expect(p.locator('.station.winner .selected')).toHaveText('ABCD'[idx])
+  await expect(p.locator('.station button[aria-disabled=true]')).toHaveCount(16)
+  await expect(p.locator('.announce span')).toHaveText(g.deck[0].explanation)
+})
+
+test('同帧错误、同人多指与多人答对，按接收顺序只计一次且各播放一次反馈', async ({ page: p }) => {
   await p.addInitScript(() => {
-    // Observe Web Audio starts without changing any competition state.
     const start = AudioBufferSourceNode.prototype.start
     AudioBufferSourceNode.prototype.start = function (...args) {
-      if (this.buffer && Math.abs(this.buffer.duration - 0.645) < 0.001)
-        document.documentElement.dataset.buzz = String(
-          Number(document.documentElement.dataset.buzz || 0) + 1,
-        )
+      if (this.buffer) {
+        const ms = Math.round(this.buffer.duration * 1000)
+        if (ms === 860 || ms === 690)
+          document.documentElement.dataset.cues =
+            (document.documentElement.dataset.cues || '') + ms + ','
+      }
       return start.apply(this, args)
     }
   })
   await ready(p)
-  await batch(p, [pad(0), 'down', 101, true])
   await open(p)
   await batch(
     p,
-    [pad(0), 'down', 102],
-    [pad(0), 'up', 102],
-    ['.prompt', 'down', 103],
-    [pad(1), 'move', 103],
-    [pad(1), 'up', 103],
-  )
-  await phase(p, 'BUZZER_OPEN')
-  await batch(
-    p,
-    [pad(2), 'down', 104],
-    [pad(3), 'down', 105],
-    [pad(2), 'down', 106],
-    [pad(1), 'down', 107],
-    [pad(3), 'down', 108],
-    [pad(0), 'up', 101],
-  )
-  await phase(p, 'ANSWERING')
-  expect((await round(p)).active).toBe(2)
-  await expect(p.locator('.station.winner')).toHaveCount(1)
-  await expect(p.locator('html')).toHaveAttribute('data-buzz', '1')
-  await expect(correct(p)).toHaveAttribute('aria-disabled', 'true')
-  await batch(
-    p,
-    [answer(1), 'move', 104],
-    [answer(1), 'up', 104],
-    [answer(0), 'down', 112],
-    [answer(0), 'up', 112],
-  )
-  await phase(p, 'ANSWERING')
-  await batch(
-    p,
-    [pad(2), 'cancel', 106],
-    [pad(3), 'up', 105],
-    [pad(3), 'up', 108],
-    [pad(1), 'cancel', 107],
-  )
-  await expect(correct(p)).toHaveAttribute('aria-disabled', 'false')
-  const index = Number(await correct(p).getAttribute('data-slot'))
-  await batch(
-    p,
-    [answer(index), 'down', 119],
-    [answer(index), 'down', 120],
-    [answer(index), 'up', 119],
-    [answer(index), 'up', 120],
+    [target(0, 0), 'down', 101, true],
+    [target(0, 1), 'down', 102],
+    [target(0, 0), 'up', 101],
+    [target(0, 1), 'cancel', 102],
+    [target(0, 1), 'down', 103],
+    [target(1, 1), 'down', 104],
+    [target(3, 1), 'down', 105],
+    [target(2, 1), 'down', 106],
+    [target(1, 1), 'up', 104],
+    [target(1, 1), 'down', 107],
   )
   await phase(p, 'ANSWER_REVEAL')
-  expect((await round(p)).scores).toEqual([0, 0, 100, 0])
-  await expect(p.locator('html')).toHaveAttribute('data-buzz', '1')
+  const g = await round(p)
+  expect(g.answers).toEqual([
+    { playerId: 0, optionId: 'B' },
+    { playerId: 1, optionId: 'A' },
+  ])
+  expect(g.winners).toEqual([1])
+  expect(g.scores).toEqual([0, 100, 0, 0])
+  await expect(p.locator('.station.winner')).toHaveCount(1)
+  await expect(p.locator('html')).toHaveAttribute('data-cues', '690,860,')
 })
-test('答错、答题超时、换题及暂停恢复时，仍须释放原触点', async ({ page: p }) => {
-  await ready(p, { players: 3, answerSeconds: 3, totalSeconds: 20 }, ['V101', 'V102'])
+
+test('答错者不能穷举，其他玩家资格和时限不变，全员错误提前揭晓', async ({ page: p }) => {
+  await ready(p)
   await open(p)
-  await batch(p, [pad(0), 'down', 22], [pad(0), 'up', 22], [pad(1), 'down', 23])
-  const wrong = p
-    .locator('.options button')
-    .filter({ hasNotText: /河内|东南亚/ })
-    .first()
-  await wrong.tap()
-  await phase(p, 'BUZZER_OPEN')
-  await expect(station(p, 0)).toContainText('本题禁答')
-  await batch(p, [pad(1), 'down', 25], [pad(1), 'up', 25], [pad(0), 'down', 26], [pad(0), 'up', 26])
-  await phase(p, 'BUZZER_OPEN')
-  await batch(p, [pad(1), 'cancel', 23])
-  await station(p, 1).tap()
+  const start = await round(p)
+  await key(p, 0, 0).tap()
+  await phase(p, 'ANSWERING_OPEN')
+  await expect(station(p, 0)).toContainText('本题答错')
+  await expect(station(p, 0).locator('button[aria-disabled=true]')).toHaveCount(4)
+  await expect(p.locator('.stations button[aria-disabled=false]')).toHaveCount(12)
+  await expect(p.locator('.solution')).toHaveCount(0)
+  await expect(key(p, 0, 0)).toHaveClass(/selected/)
+  for (let i = 0; i < 4; i++) await batch(p, [target(0, i), 'down', 34], [target(0, i), 'up', 34])
+  await p.clock.fastForward(1000)
+  expect((await round(p)).deadline).toBe(start.deadline)
+  expect((await round(p)).answers).toHaveLength(1)
+  await key(p, 1, 2).tap()
+  await key(p, 2, 3).tap()
+  await phase(p, 'ANSWERING_OPEN')
+  await key(p, 3, 0).tap()
+  await phase(p, 'ANSWER_REVEAL')
+  await expect(p.locator('.solution')).toContainText('河内')
+  await expect(p.locator('.station .selected')).toHaveCount(4)
+  expect((await round(p)).scores).toEqual([0, 0, 0, 0])
+  expect((await round(p)).winners).toEqual([null])
+})
+
+test('提前长按、暂停、取消与跨题持有均不自动提交，下一题重新开放', async ({ page: p }) => {
+  await ready(p, { players: 3 }, ['V101', 'V102'])
+  await batch(p, [target(0, 1), 'down', 22])
+  await open(p)
+  const i = await solution(p)
+  await expect(station(p, 0)).toContainText('请松手')
+  await batch(p, [target(0, i), 'down', 23], [target(0, i), 'up', 23])
+  expect((await round(p)).answers).toEqual([])
+  await batch(p, [target(0, 1), 'cancel', 22])
+  await key(p, 0, i === 0 ? 1 : 0).tap()
   await tap(p, '场控暂停')
   const paused = await round(p)
   await p.clock.fastForward(70000)
   expect((await round(p)).remaining).toEqual(paused.remaining)
   await tap(p, '继续比赛')
-  await p.clock.fastForward(paused.remaining + 100)
-  await phase(p, 'BUZZER_OPEN')
-  await expect(p.locator('.announce')).toContainText('玩家二 作答超时')
-  await station(p, 2).tap()
-  await correct(p).tap()
+  await expect(station(p, 0)).toContainText('本题答错')
+  await batch(p, [target(2, i), 'down', 54])
   await phase(p, 'ANSWER_REVEAL')
-  await batch(p, [pad(2), 'down', 54])
+  await batch(p, [target(1, i), 'down', 55])
   await tap(p, '下一题')
   await p.clock.fastForward(750)
-  await phase(p, 'BUZZER_OPEN')
-  await expect(station(p, 2)).toContainText('先松手')
-  await batch(p, [pad(2), 'cancel', 54])
-  await station(p, 2).tap()
-  await correct(p).tap()
-  expect((await round(p)).scores).toEqual([0, 0, 200])
+  await phase(p, 'ANSWERING_OPEN')
+  await expect(station(p, 2)).toContainText('请松手')
+  await expect(station(p, 1)).toContainText('请松手')
+  const j = await solution(p)
+  await batch(p, [target(2, j), 'down', 54], [target(1, j), 'move', 55])
+  expect((await round(p)).answers).toEqual([])
+  await batch(p, [target(2, i), 'cancel', 54], [target(1, i), 'up', 55])
+  await expect(p.locator('.stations button[aria-disabled=false]')).toHaveCount(12)
+  await key(p, 0, j).tap()
+  expect((await round(p)).scores).toEqual([100, 0, 100])
 })
-test('场控可指定答题者、跳题和提前结算，未出题不进入正确率', async ({ page: p }) => {
-  await ready(p, { players: 3, manual: true }, ['V101', 'V102', 'V105'])
+
+test('判断题每人两键，答错同样只锁本人', async ({ page: p }) => {
+  await ready(p, {}, ['V107'])
+  await open(p)
+  await expect(p.locator('.options li span')).toHaveText(['正确', '错误'])
+  await expect(p.locator('.stations button')).toHaveCount(8)
+  for (const st of await p.locator('.station').all()) {
+    await expect(st.locator('button')).toHaveText(['A', 'B'])
+    expect((await st.locator('button').first().boundingBox())!.height).toBeGreaterThan(150)
+  }
+  await key(p, 2, 0).tap()
+  await expect(p.locator('.stations button[aria-disabled=false]')).toHaveCount(6)
+  await key(p, 3, 1).tap()
+  await phase(p, 'ANSWER_REVEAL')
+  expect((await round(p)).scores).toEqual([0, 0, 0, 100])
+})
+
+test('场控跳题和提前结算，未揭晓题不进入正确率', async ({ page: p }) => {
+  await ready(p, { players: 3 }, ['V101', 'V102', 'V105'])
   await open(p)
   await tap(p, '场控暂停')
   const deck = (await round(p)).deck
+  await shot(p, 'staff')
+  await expect(p.getByText(/指定|抢答者/)).toHaveCount(0)
   await tap(p, '跳过本题')
   await p.clock.fastForward(710)
-  await phase(p, 'BUZZER_OPEN')
-  await batch(p, [pad(1), 'down', 102], [pad(1), 'up', 102])
-  await phase(p, 'BUZZER_OPEN')
-  await tap(p, '场控暂停')
-  await shot(p, 'staff')
-  await tap(p, '玩家三')
-  await phase(p, 'ANSWERING')
-  await p
-    .locator('.options button')
-    .nth(deck[1].options.findIndex((o: { id: string }) => o.id === deck[1].correctOptionId))
-    .tap()
+  await phase(p, 'ANSWERING_OPEN')
+  await key(p, 2, await solution(p)).tap()
   await tap(p, '下一题')
   await p.clock.fastForward(740)
   await tap(p, '场控暂停')
@@ -212,10 +261,10 @@ test('场控可指定答题者、跳题和提前结算，未出题不进入正�
   expect(m.winners).toEqual([2])
   expect(m.questions).toEqual([deck[1].id])
 })
-test('单题上限先于作答倒计时，延长解析及手动下一题', async ({ page: p }) => {
-  await ready(p, { totalSeconds: 3, answerSeconds: 8, seconds: 10, auto: true })
+test('公共倒计时耗尽揭晓，延长解析及自动结算', async ({ page: p }) => {
+  await ready(p, { seconds: 3, auto: true })
   await open(p)
-  await station(p, 3).tap()
+  await expect(p.locator('.clock')).toHaveText('3')
   await p.clock.fastForward(3100)
   await phase(p, 'ANSWER_REVEAL')
   await tap(p, '延长展示')
@@ -237,7 +286,7 @@ async function point(el: Locator, id: number) {
     radiusY: 4,
   }
 }
-test('Chrome 触摸仿真，检测页区分声明与实测，取消、移动和松手后可重新锁定', async ({
+test('Chrome 触摸仿真，检测页区分声明与实测，检测 16 键、移动、取消与重新开放', async ({
   page: p,
   context,
 }) => {
@@ -252,21 +301,23 @@ test('Chrome 触摸仿真，检测页区分声明与实测，取消、移动和�
   await expect(peak).toHaveText('0')
   await expect(p.locator('.measures span').first()).toContainText('10')
   const zones = p.locator('.lab-pads button')
-  const fingers = await Promise.all([2, 0, 3, 1].map((i, id) => point(zones.nth(i), id + 1)))
+  await expect(zones).toHaveCount(16)
+  const fingers = await Promise.all([8, 1, 14, 4].map((i, id) => point(zones.nth(i), id + 1)))
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: fingers })
   await expect(current).toHaveText('4')
   await expect(peak).toHaveText('4')
   await expect(p.locator('.contact')).toHaveCount(4)
-  await expect(p.locator('.logs')).toContainText('抢答成功')
-  await expect(p.locator('.logs>div:last-child div').filter({ hasText: '抢答成功' })).toHaveCount(1)
+  await expect(p.locator('.logs')).toContainText('玩家一 B')
+  await expect(p.locator('.logs>div:last-child div').filter({ hasText: '本题答错' })).toHaveCount(4)
+  await expect(p.locator('.lab-top strong')).toHaveText('全员答错')
   await shot(p, 'device')
   const original = await p.locator('.lab-top strong').textContent()
-  const pos = await point(p.locator('.lab-top button'), 1)
+  const pos = await point(zones.nth(11), 1)
   await cdp.send('Input.dispatchTouchEvent', {
     type: 'touchMove',
     touchPoints: [pos, ...fingers.slice(1)],
   })
-  await expect(p.locator('.lab-top button')).not.toContainText('已独立作答')
+  await expect(p.locator('.lab-top b')).toHaveText('已触及 4 / 16 键')
   await expect(p.locator('.lab-top strong')).toHaveText(original!)
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] })
   await expect(current).toHaveText('0')
@@ -277,25 +328,29 @@ test('Chrome 触摸仿真，检测页区分声明与实测，取消、移动和�
   const reopen = await point(button(p, '重新开放'), 9)
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [fingers[0], reopen] })
 
-  await expect(p.locator('.lab-top strong')).toHaveText('等待抢答')
+  await expect(p.locator('.lab-top strong')).toHaveText('测试题 · D 正确')
   await expect(current).toHaveText('1')
   await cdp.send('Input.dispatchTouchEvent', {
     type: 'touchStart',
     touchPoints: [fingers[0], reopen, { ...fingers[0], x: fingers[0].x + 26, id: 7 }],
   })
   await expect(p.locator('.logs')).toContainText('等待同区松手')
-  await expect(p.locator('.lab-top strong')).toHaveText('等待抢答')
+  await expect(p.locator('.lab-top strong')).toHaveText('测试题 · D 正确')
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   await expect(current).toHaveText('0')
   await zones.first().tap()
-  await expect(p.locator('.lab-top strong')).toHaveText('已锁定 · 玩家一')
-  await tap(p, '模拟答案')
-  await expect(p.locator('.lab-top button')).toContainText('已独立作答')
+  await zones.nth(3).tap()
+  await expect(p.locator('.logs')).toContainText('本题已答')
+  await zones.nth(7).tap()
+  await expect(p.locator('.lab-top strong')).toHaveText('玩家二 最先答对')
+  for (const k of await zones.all()) await k.tap()
+  await expect(p.locator('.lab-top b')).toHaveText('已触及 16 / 16 键')
+  await expect(p.locator('.lab-top strong')).toHaveText('玩家二 最先答对')
   await expect(p.locator('.logs')).toContainText('pointerup')
   await tap(p, '重新检测')
   await expect(peak).toHaveText('0')
 })
-test('Chrome 触摸仿真，四人真实页面同批输入，最早派发的有效接触唯一获胜', async ({
+test('Chrome 触摸仿真，四人真实页面同批输入，最早派发的正确答案唯一获胜', async ({
   page: p,
   context,
 }) => {
@@ -303,12 +358,12 @@ test('Chrome 触摸仿真，四人真实页面同批输入，最早派发的有�
   await open(p)
   const cdp = await context.newCDPSession(p)
   await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 10 })
-  const pts = await Promise.all([1, 3, 2, 0].map((i, id) => point(station(p, i), id + 1)))
+  const pts = await Promise.all([1, 3, 2, 0].map((i, id) => point(key(p, i, 1), id + 1)))
   await p.evaluate(() => {
     const ids: number[] = []
     window.addEventListener('pointerdown', (e) => {
       if (e.target instanceof Element) {
-        const slot = e.target.closest<HTMLElement>('[data-zone=pad]')?.dataset.slot
+        const slot = e.target.closest<HTMLElement>('[data-zone=answer]')?.dataset.playerId
         if (slot !== undefined) {
           ids.push(Number(slot))
           document.documentElement.dataset.sent = ids.join(',')
@@ -320,10 +375,9 @@ test('Chrome 触摸仿真，四人真实页面同批输入，最早派发的有�
   const sent = (await p.locator('html').getAttribute('data-sent'))!.split(',').map(Number)
   expect(sent).toHaveLength(4)
   const g = await round(p)
-  expect(g.active).toBe(sent[0])
-  await expect(correct(p)).toHaveAttribute('aria-disabled', 'true')
+  expect(g.winners).toEqual([sent[0]])
+  expect(g.answers).toHaveLength(1)
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-  await correct(p).tap()
   await phase(p, 'ANSWER_REVEAL')
   const scores = [0, 0, 0, 0]
   scores[sent[0]] = 100
@@ -405,21 +459,21 @@ test('旧版已验库存与待发委托只迁移一次，数字盘、模式切�
 test('旧版暂停比赛在原标签刷新后沿用原题、原积分和剩余时间', async ({ page: p }) => {
   // A virtual performance object does not preserve Chrome's navigation timing entry on reload.
   await ready(p, { players: 2 }, ['V101', 'V102'], false)
-  await phase(p, 'BUZZER_OPEN')
-  await station(p, 0).tap()
-  await correct(p).tap()
+  await phase(p, 'ANSWERING_OPEN')
+  await key(p, 0, await solution(p)).tap()
   await tap(p, '下一题')
-  await phase(p, 'BUZZER_OPEN')
-  await station(p, 1).tap()
+  await phase(p, 'ANSWERING_OPEN')
   await tap(p, '场控暂停')
   const current = await round(p)
   await p.evaluate(() => {
     const doc = JSON.parse(sessionStorage.getItem('vq:round')!)
     doc.version = 1
-    for (const k of ['totalDeadline', 'totalRemaining', 'buzzRemaining', 'assigned', 'failure', 'ready'])
-      delete doc.data[k]
-    for (const k of ['answerSeconds', 'totalSeconds', 'countdown', 'manual', 'resultSeconds'])
-      delete doc.data.config[k]
+    doc.data.phase = 'ANSWERING'
+    doc.data.active = 1
+    doc.data.banned = []
+    delete doc.data.answers
+    delete doc.data.ready
+    for (const k of ['countdown', 'resultSeconds']) delete doc.data.config[k]
     doc.data.config.keys = ['H', 'E', 'L', 'P']
     sessionStorage.setItem('vq:round', JSON.stringify(doc))
   })
@@ -429,10 +483,12 @@ test('旧版暂停比赛在原标签刷新后沿用原题、原积分和剩余�
   expect(restored.id).toBe(current.id)
   expect(restored.deck).toEqual(current.deck)
   expect(restored.scores).toEqual([100, 0])
-  expect(restored.active).toBe(1)
+  expect(restored.phase).toBe('ANSWERING_OPEN')
+  expect(restored).not.toHaveProperty('active')
   expect(restored.remaining).toBe(current.remaining)
   await tap(p, '继续比赛')
-  await correct(p).tap()
+  await expect(p.locator('.station button[aria-disabled=false]')).toHaveCount(8)
+  await key(p, 1, await solution(p)).tap()
   await tap(p, '查看排名')
   await expect(p.getByText('并列冠军')).toBeVisible()
 })
@@ -456,40 +512,30 @@ test('后台触摸设置、快捷题量、无外网启动，断开所有请求�
   await expect(button(p, '每轮题数')).toHaveText('8')
   await tap(p, '默认人数减1')
   await tap(p, '开赛倒计时（秒）减1')
-  await tap(p, '作答秒数加1')
-  await tap(p, '单题上限（秒）加10')
-  await tap(p, '人工指定 · 未启用')
-  await tap(p, '人工指定 · 已启用')
+  await tap(p, '公共倒计时（秒）加1')
+  await expect(p.getByText(/人工指定|单题上限|抢答秒数|作答秒数/)).toHaveCount(0)
   const volume = p.locator('.volumes input').first()
   await volume.tap()
   await expect(volume).not.toHaveValue('25')
   await tap(p, '保存设置')
   const settings = await p.evaluate(() => JSON.parse(localStorage.getItem('vq:settings')!))
-  expect(settings.version).toBe(2)
+  expect(settings.version).toBe(3)
   expect(settings.data).toMatchObject({
     count: 8,
     players: 3,
-    answerSeconds: 6,
-    totalSeconds: 30,
+    seconds: 11,
     countdown: 2,
-    manual: false,
   })
   await tap(p, '开始竞赛')
   await tap(p, '快速 3 题')
-  for (let i = 0; i < 3; i++) await station(p, i).tap()
+  for (let i = 0; i < 3; i++) await key(p, i, 0).tap()
   await tap(p, '跳过规则，直接开赛')
   await p.clock.fastForward(2100)
   await context.setOffline(true)
   for (let i = 0; i < 3; i++) {
     await p.clock.fastForward(740)
-    if (await p.locator('main.QUESTION_INTRO').count()) await phase(p, 'BUZZER_OPEN')
-    await station(p, i).tap()
-    const g = await round(p)
-    const q = g.deck[i]
-    await p
-      .locator('.options button')
-      .nth(q.options.findIndex((o: { id: string }) => o.id === q.correctOptionId))
-      .tap()
+    if (await p.locator('main.QUESTION_INTRO').count()) await phase(p, 'ANSWERING_OPEN')
+    await key(p, i, await solution(p)).tap()
     await phase(p, 'ANSWER_REVEAL')
     await p.clock.fastForward(2100)
   }
@@ -502,8 +548,8 @@ test('后台触摸设置、快捷题量、无外网启动，断开所有请求�
   expect(external).toEqual([])
 })
 
-test('浏览器派发的滑入、抢答后拖向答案与普通 click 均不能越过触摸分段', async ({ page: p, context }) => {
-  await ready(p, { players: 2, seconds: 30, answerSeconds: 15, totalSeconds: 45 })
+test('浏览器滑入和普通 click 无效，跨区拖动只提交起点选项', async ({ page: p, context }) => {
+  await ready(p, { players: 2, seconds: 30 })
   await open(p)
   const cdp = await context.newCDPSession(p)
   await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 10 })
@@ -524,34 +570,111 @@ test('浏览器派发的滑入、抢答后拖向答案与普通 click 均不能�
       })
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   }
-  await station(p, 0).evaluate((e: HTMLButtonElement) => e.click())
-  await drag(p.locator('.prompt'), station(p, 0), 5)
-  await phase(p, 'BUZZER_OPEN')
-  await drag(station(p, 0), correct(p), 6)
-  await phase(p, 'ANSWERING')
-  await correct(p).evaluate((e: HTMLButtonElement) => e.click())
+  await key(p, 0, 1).evaluate((e: HTMLButtonElement) => e.click())
+  await drag(p.locator('.options li').first(), key(p, 0, 1), 5)
+  await phase(p, 'ANSWERING_OPEN')
+  expect((await round(p)).answers).toEqual([])
+  await drag(key(p, 0, 0), key(p, 1, 1), 6)
+  await phase(p, 'ANSWERING_OPEN')
+  await key(p, 1, 1).evaluate((e: HTMLButtonElement) => e.click())
+  expect((await round(p)).answers).toEqual([{ playerId: 0, optionId: 'B' }])
   expect((await round(p)).scores).toEqual([0, 0])
-  await correct(p).tap()
+  await key(p, 1, 1).tap()
   await phase(p, 'ANSWER_REVEAL')
-  expect((await round(p)).scores).toEqual([100, 0])
+  expect((await round(p)).scores).toEqual([0, 100])
 })
 
 test('学生长按时工作人员可用第二个触点暂停，取消接触后可恢复作答', async ({ page: p, context }) => {
-  await ready(p, { players: 2, answerSeconds: 12 })
+  await ready(p, { players: 2, seconds: 12 })
   await open(p)
   const cdp = await context.newCDPSession(p)
   await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 10 })
-  const held = await point(station(p, 0), 2)
+  const held = await point(key(p, 0, 0), 2)
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [held] })
-  await phase(p, 'ANSWERING')
+  await phase(p, 'ANSWERING_OPEN')
   const control = await point(button(p, '场控暂停'), 3)
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [held, control] })
   await expect(p.getByText('比赛已暂停')).toBeVisible()
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] })
   await p.clock.fastForward(35000)
   await tap(p, '继续比赛')
-  await expect(correct(p)).toHaveAttribute('aria-disabled', 'false')
-  await correct(p).tap()
+  await expect(key(p, 0, 1)).toHaveAttribute('aria-disabled', 'true')
+  await expect(key(p, 1, 1)).toHaveAttribute('aria-disabled', 'false')
+  await key(p, 1, 1).tap()
   await phase(p, 'ANSWER_REVEAL')
-  expect((await round(p)).scores).toEqual([100, 0])
+  expect((await round(p)).scores).toEqual([0, 100])
+})
+
+test('版本 2 暂停快照恢复后已用机会不补发，其余玩家共用剩余时间', async ({ page: p }) => {
+  await ready(p, {}, ['V101'], false)
+  await phase(p, 'ANSWERING_OPEN')
+  await tap(p, '场控暂停')
+  await p.evaluate(() => {
+    const { data } = JSON.parse(sessionStorage.getItem('vq:round')!)
+    delete data.answers
+    Object.assign(data, {
+      phase: 'ANSWERING',
+      active: 1,
+      banned: [0],
+      failure: null,
+      assigned: true,
+      remaining: 2400,
+      buzzRemaining: 7400,
+      totalRemaining: 9700,
+      totalDeadline: 20000,
+    })
+    Object.assign(data.config, { manual: true, answerSeconds: 5, totalSeconds: 20 })
+    localStorage.setItem('vq:settings', JSON.stringify({ version: 2, data: data.config }))
+    sessionStorage.setItem('vq:round', JSON.stringify({ version: 2, data }))
+  })
+  await p.reload({ waitUntil: 'networkidle' })
+  await expect(p.getByText('比赛已暂停')).toBeVisible()
+  const g = await round(p)
+  expect(g.remaining).toBe(7400)
+  expect(g.config).not.toHaveProperty('manual')
+  expect(g.config).not.toHaveProperty('answerSeconds')
+  expect(g.config).not.toHaveProperty('totalSeconds')
+  expect(g.answers).toEqual([{ playerId: 0, optionId: null }])
+  await tap(p, '继续比赛')
+  await expect(p.locator('.station button[aria-disabled=false]')).toHaveCount(12)
+  await expect(station(p, 0)).toContainText('本题答错')
+  await key(p, 3, 1).tap()
+  expect((await round(p)).scores).toEqual([0, 0, 0, 100])
+  await p.reload({ waitUntil: 'networkidle' })
+  await tap(p, '继续比赛')
+  await phase(p, 'ANSWER_REVEAL')
+  await expect(station(p, 3).locator('.selected')).toHaveText('B')
+  await tap(p, '查看排名')
+  await expect(p.locator('.champ b:last-child')).toHaveText('100 分')
+})
+
+test('检测页同一批 16 个合成触点均能记录，取消后清空且不写入成绩', async ({ page: p }) => {
+  await p.goto('/', { waitUntil: 'networkidle' })
+  await tap(p, '工作人员管理')
+  await tap(p, '设备检测')
+  const contacts = (action: 'down' | 'cancel') =>
+    Array.from({ length: 16 }, (_, i): Point => [
+      '.lab-pads section:nth-child(' +
+        (Math.floor(i / 4) + 1) +
+        ') button:nth-of-type(' +
+        ((i % 4) + 1) +
+        ')',
+      action,
+      i + 60,
+      i === 0,
+    ])
+  await batch(p, ...contacts('down'))
+  await expect(p.getByTestId('current')).toHaveText('16')
+  await expect(p.locator('.lab-pads button.contact')).toHaveCount(16)
+  await expect(p.locator('.lab-top b')).toHaveText('已触及 16 / 16 键')
+  await expect(p.locator('.lab-top strong')).toHaveText('全员答错')
+  await batch(p, ...contacts('cancel'))
+  await expect(p.getByTestId('current')).toHaveText('0')
+  await expect(p.getByTestId('peak')).toHaveText('16')
+  await expect(p.locator('.lab-pads button.contact')).toHaveCount(0)
+  expect(
+    await p.evaluate(() =>
+      Object.keys(localStorage).filter((k) => k.startsWith('vq:match:') || k === 'vq:stock'),
+    ),
+  ).toEqual([])
 })
