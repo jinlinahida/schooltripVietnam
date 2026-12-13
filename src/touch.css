@@ -1,0 +1,542 @@
+/* The setup desk and the stage share a baseline so that players keep their places. */
+main,
+main button,
+.touch-lab,
+.touch-lab button {
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.registration,
+.arena,
+.arming {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows:
+    [top] 12.5% [question] 25% [signal] 11%
+    [options] 14% [rollcall] 10% [gap] 3%
+    [pads] 22% [foot] 2.5%;
+  justify-items: center;
+}
+.registration-top {
+  grid-row: top / rollcall;
+  align-self: end;
+  width: min(97%, 68rem);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4.6rem;
+  animation: enter 0.28s;
+}
+.registration .register {
+  width: 42.6rem;
+  padding: 1.1rem 2.1rem 1.5rem;
+}
+.registration small {
+  color: var(--red);
+  letter-spacing: 0.16em;
+  font-size: 0.84rem;
+}
+.registration h1 {
+  font-size: 2.2rem;
+  color: var(--pine);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.55rem;
+}
+.registrar {
+  width: 19.5rem;
+  margin: 0 -1rem -1.5rem -1rem;
+  position: relative;
+  filter: drop-shadow(0.1rem 0.2rem 0.12rem #412f2155);
+}
+.pick,
+.pick > b,
+.presets {
+  display: flex;
+  align-items: center;
+}
+.pick {
+  margin: 0.72rem 0;
+  justify-content: space-between;
+}
+.pick > b {
+  gap: 0.45em;
+  font-size: 1.1rem;
+}
+.pick > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.68rem;
+  width: 76%;
+}
+.pick button {
+  min-height: 2.8rem;
+  padding: 0.42em 0.45em;
+}
+.presets {
+  gap: 0.65em;
+}
+.presets button {
+  border: 0.1rem solid #38604f;
+  color: var(--pine);
+  border-radius: 0.45rem;
+  font-size: 1.08rem;
+}
+.presets button[aria-pressed='true'] {
+  color: #fff5da;
+  background: var(--pine);
+  box-shadow: 0 0.14rem #122d25;
+}
+.registration .actions {
+  justify-content: space-between;
+  padding-top: 0.9rem;
+  margin-top: 1.05rem;
+  gap: 0.5rem;
+}
+.registration .link {
+  padding: 0.62em 0.65em;
+  border: 0.1rem solid var(--pine);
+  border-radius: 0.4rem;
+}
+.registration .primary {
+  font-size: 1.16rem;
+}
+.registration button:disabled {
+  opacity: 0.48;
+}
+.rollcall,
+.signal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #103f35 url(/grain.svg);
+  color: #fff6d8;
+  border: 0.105rem solid #f9ce77;
+  box-shadow: 0 0.14rem 0.2rem #2227;
+  border-radius: 0.5rem;
+  align-self: center;
+}
+.rollcall {
+  grid-row: rollcall / gap;
+  gap: 2rem;
+  padding: 0.46rem 1.95rem;
+  font-size: 1.24rem;
+}
+.rollcall span {
+  color: #ffdb8d;
+  border-left: 0.1rem dashed;
+  padding-left: 1.6rem;
+}
+.score-strip {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+}
+.score-strip span {
+  border: 0.09rem solid #fff1b6;
+  border-radius: 0.35rem;
+  background: var(--team) url(/grain.svg);
+  color: var(--on-team);
+  padding: 0.32rem 0.57rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  min-width: 6.45rem;
+  font-size: 0.9rem;
+  box-shadow: 0 0.14rem #192d25;
+}
+.score-strip strong {
+  font-size: 1.23rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.score-strip .leading {
+  box-shadow:
+    0 0 0 0.17rem #ffd057,
+    0 0 0.68rem #ffbf3c;
+}
+.staff {
+  border-radius: 0.52rem;
+  font-size: 1.03rem;
+  min-height: 2.74rem;
+  gap: 0.27em;
+}
+.arena .board {
+  grid-row: question / signal;
+  width: 78%;
+  padding: 0.78rem 1.5rem 0.98rem;
+  grid-template-columns: minmax(0, 1fr) 7.7rem;
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: 0.7rem;
+}
+.question-copy {
+  display: grid;
+  grid-template-rows: 1.6rem minmax(0, 1fr);
+  gap: 0.14rem;
+}
+.qid {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  color: #9a351f;
+  font-weight: 900;
+}
+.qid span {
+  color: var(--pine);
+  border-left: 0.09rem solid #b48c56;
+  padding-left: 1rem;
+}
+.qid i {
+  background: #d9c395;
+  flex: 1;
+  height: 0.38rem;
+  border-radius: 0.2rem;
+  overflow: hidden;
+}
+.qid u {
+  display: block;
+  height: 100%;
+  background: var(--pine);
+}
+.arena .timebar {
+  top: auto;
+  bottom: 0.48rem;
+  height: 0.29rem;
+}
+.arena .prompt {
+  padding: 0.14rem 0 0;
+}
+.arena .prompt h1 {
+  padding-block: 0.08em;
+}
+.arena .prompt img {
+  width: 24%;
+}
+.dial {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.15rem;
+  border-left: 0.11rem dashed #ad7948;
+  padding-left: 1rem;
+  font-weight: 900;
+  color: #254b37;
+}
+.dial small {
+  font-size: 0.77rem;
+  white-space: nowrap;
+  margin-top: 0.15rem;
+}
+.dial .clock {
+  font-size: 2rem;
+  width: 2.2em;
+  height: 2.2em;
+  padding-top: 0.13em;
+}
+.dial .clock svg {
+  margin-top: -0.16em;
+}
+.signal {
+  grid-row: signal / options;
+  position: relative;
+  width: 78%;
+  height: 82%;
+  padding: 0.1rem 0.7rem 0.1rem 2.8rem;
+  gap: 1rem;
+}
+.signal .monkey {
+  position: absolute;
+  left: -7.45rem;
+  bottom: 0;
+  width: 10.2rem;
+  filter: drop-shadow(0.1rem 0.16rem 0.08rem #10231781);
+}
+.announce {
+  display: flex;
+  align-items: center;
+  gap: 1.24rem;
+  line-height: 1.3;
+  padding-block: 0.12em;
+}
+.announce b {
+  font-size: 1.37rem;
+  color: #ffdb85;
+  white-space: nowrap;
+}
+.announce span {
+  font-size: 1.1rem;
+}
+.answering .signal {
+  background-color: var(--team);
+  color: var(--on-team);
+  border: 0.18rem solid #ffdf97;
+}
+.answering .announce b {
+  color: inherit;
+}
+.summary-signal {
+  gap: 0.65rem;
+  justify-content: space-between;
+}
+.summary-signal .announce {
+  gap: 0.8rem;
+}
+.summary-signal .announce b {
+  font-size: 1.12rem;
+}
+.summary-signal .announce span {
+  font-size: 0.95rem;
+}
+.summary-signal .announce .verbose {
+  font-size: 0.85rem;
+}
+.reveal-tools {
+  display: flex;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+.reveal-tools button {
+  border: 0.09rem solid #f6d484;
+  border-radius: 0.4rem;
+  padding: 0.45rem 0.66rem;
+  font-size: 0.91rem;
+  min-height: 2.48rem;
+}
+.reveal-tools button:last-child {
+  color: #16392f;
+  background: #ffdb85;
+}
+.arena .options {
+  grid-row: options / gap;
+  width: 86%;
+  gap: 0.65rem 1rem;
+}
+.arena .options.binary {
+  padding: 0.65rem 0;
+}
+.arena .options button {
+  padding: 0.16em 0.46em;
+  min-height: 0;
+  background-image: url(/grain.svg);
+  font-weight: 900;
+}
+.arena .options button[aria-disabled='true'],
+.station[aria-disabled='true'] {
+  cursor: default;
+}
+.arena .options button:hover,
+.stations .station:hover,
+.stations .station:active,
+.arena .options button[aria-disabled='true']:active {
+  transform: none;
+  filter: none;
+}
+.answering .options button {
+  border-color: var(--team);
+  box-shadow:
+    0 0.26rem var(--team),
+    inset 0 0 0 0.16rem #ffda87;
+}
+.answering .options button b {
+  background: var(--team);
+  color: var(--on-team);
+}
+.stations {
+  grid-row: pads / foot;
+  grid-template-rows: minmax(0, 1fr);
+  width: 95%;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.station {
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 32% minmax(0, 1fr);
+  gap: 0.36rem;
+  position: relative;
+  padding: 0.43rem 0.92rem 0.87rem;
+  background: var(--team) url(/grain.svg);
+  color: var(--on-team);
+  border: 0.16rem solid #213b34;
+  box-shadow:
+    0 0.28rem #142d25,
+    0 0.44rem 0.3rem #24190868,
+    inset 0 0 0 0.16rem #ffe3ab;
+  border-radius: 0.72rem;
+  line-height: 1.15;
+  animation: enter 0.25s;
+}
+.station-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 0.18rem;
+  font-size: 1.18rem;
+}
+.station-head b {
+  letter-spacing: 0.045em;
+}
+.station-head span {
+  font-size: 1.06rem;
+  font-weight: 900;
+}
+.strike {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55em;
+  width: 100%;
+  height: 100%;
+  border: 0.115rem solid #2e3527;
+  border-radius: 0.52rem;
+  box-shadow:
+    0 0.22rem #3328199c,
+    inset 0 0 0 0.1rem #fff9dc,
+    inset 0 0 0 0.17rem #c78f48;
+  background: #ffedbd url(/grain.svg);
+  color: #163d30;
+  font-size: 1.65rem;
+  letter-spacing: 0.066em;
+  font-weight: 900;
+}
+.strike svg {
+  width: 1.14em;
+  height: 1.14em;
+}
+.station.ready .strike,
+.station.winner .strike {
+  background: #fff7db;
+  color: #193c2c;
+}
+.station.winner,
+.station.ready {
+  box-shadow:
+    0 0 0 0.2rem #ffda77,
+    0 0 1.35rem #ffb62d,
+    inset 0 0 0 0.15rem #ffebbc;
+}
+.station.waiting .strike,
+.station.out .strike {
+  background: #153e35ba;
+  color: #fff2d0;
+  box-shadow: none;
+  border-color: #fce2ad80;
+  font-size: 1.42rem;
+}
+.station.out {
+  background-color: #434f47;
+  color: #f6efcf;
+}
+.station.out .strike {
+  background: repeating-linear-gradient(
+    135deg,
+    #24362f,
+    #24362f 0.54rem,
+    #303f37 0.54rem,
+    #303f37 1.04rem
+  );
+}
+.station.pressing .strike {
+  transform: translateY(0.14rem);
+  box-shadow: none;
+}
+.station em {
+  position: absolute;
+  right: 1.25rem;
+  top: -0.5rem;
+  font-size: 1.85rem;
+  color: #ffde60;
+  text-shadow:
+    0 0.16rem 0.12rem #242819,
+    0 0 0.22rem #442510;
+  animation: points 1.2s both;
+}
+.dialog .assign {
+  margin: 0.8rem auto 1.4rem;
+}
+.assign > div,
+.panel-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.dialog .assign button:not(.primary) {
+  background: var(--team);
+  color: var(--on-team);
+  border-color: #274b3a;
+}
+.dialog .assign button:disabled {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.panel-actions button:only-child {
+  grid-column: 1/-1;
+}
+.dialog button {
+  min-height: 2.55rem;
+}
+.dialog {
+  max-height: 96dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+@media (aspect-ratio<1.5) {
+  .arena .board,
+  .signal {
+    width: 85%;
+  }
+  .signal .monkey {
+    width: 8rem;
+    left: -5.2rem;
+  }
+  .arena .options {
+    width: 91%;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .adminTop,
+  .admin aside {
+    padding-block: 0.55em;
+  }
+  .admin aside h1 {
+    margin-bottom: 0.4em;
+  }
+}
+
+.arming {
+  pointer-events: none;
+}
+.arming .stations span {
+  pointer-events: auto;
+}
+.dialog button:disabled,
+.rules .primary:disabled {
+  opacity: 0.55;
+}
+
+.dialog:has(.panel-actions) {
+  padding-block: 1.65rem;
+}
+.panel-actions button:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+
+.assign > div:has(> button:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, 1fr);
+}
+.record-key {
+  overflow-wrap: anywhere;
+  padding-bottom: 0.6em;
+}

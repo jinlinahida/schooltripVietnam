@@ -1,0 +1,32 @@
+{
+  "name": "vietnam-quest",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run tests/core.test.ts",
+    "preview": "vite preview",
+    "e2e": "playwright test",
+    "pack:win": "python3 tools/package.py"
+  },
+  "dependencies": {
+    "@fontsource/alfa-slab-one": "^5.3.1",
+    "@fontsource/lobster": "^5.3.1",
+    "@fontsource/noto-sans-sc": "^5.3.2",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

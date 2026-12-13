@@ -1,0 +1,2410 @@
+[
+  {
+    "id": "V101",
+    "category": "地理与城市",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越南的首都是哪座城市？",
+    "options": [
+      {
+        "id": "B",
+        "text": "胡志明市"
+      },
+      {
+        "id": "A",
+        "text": "河内"
+      },
+      {
+        "id": "C",
+        "text": "岘港"
+      },
+      {
+        "id": "D",
+        "text": "顺化"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "越南首都是河内，越南语写作 Hà Nội。",
+    "image": null,
+    "audio": null,
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/vietnam",
+    "verified": true
+  },
+  {
+    "id": "V102",
+    "category": "地理与城市",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越南属于亚洲的哪个地理分区？",
+    "options": [
+      {
+        "id": "A",
+        "text": "东南亚"
+      },
+      {
+        "id": "B",
+        "text": "东亚"
+      },
+      {
+        "id": "C",
+        "text": "西亚"
+      },
+      {
+        "id": "D",
+        "text": "中亚"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "越南地处东南亚的中南半岛。",
+    "image": null,
+    "audio": null,
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Vietnam",
+    "verified": true
+  },
+  {
+    "id": "V103",
+    "category": "地理与城市",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越南狭长的国土轮廓像哪个英文字母？",
+    "options": [
+      {
+        "id": "D",
+        "text": "T"
+      },
+      {
+        "id": "B",
+        "text": "O"
+      },
+      {
+        "id": "C",
+        "text": "X"
+      },
+      {
+        "id": "A",
+        "text": "S"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "越南国土南北狭长，海岸蜿蜒，形似字母 S。",
+    "image": null,
+    "audio": null,
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/vietnam",
+    "verified": true
+  },
+  {
+    "id": "V104",
+    "category": "地理与城市",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "胡志明市的旧称是什么？",
+    "options": [
+      {
+        "id": "C",
+        "text": "金边"
+      },
+      {
+        "id": "B",
+        "text": "万象"
+      },
+      {
+        "id": "A",
+        "text": "西贡"
+      },
+      {
+        "id": "D",
+        "text": "曼谷"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "胡志明市曾名西贡，市内至今仍能见到 Saigon 这个名字。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/place-to-go/southeastern-vietnam/ho-chi-minh-city/",
+    "verified": true
+  },
+  {
+    "id": "V105",
+    "category": "地理与城市",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "下列哪一组国家都与越南陆地接壤？",
+    "options": [
+      {
+        "id": "B",
+        "text": "中国、泰国、缅甸"
+      },
+      {
+        "id": "A",
+        "text": "中国、老挝、柬埔寨"
+      },
+      {
+        "id": "C",
+        "text": "老挝、泰国、印度"
+      },
+      {
+        "id": "D",
+        "text": "柬埔寨、新加坡、缅甸"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "越南与中国、老挝和柬埔寨三国有陆地边界。",
+    "image": null,
+    "audio": null,
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Vietnam",
+    "verified": true
+  },
+  {
+    "id": "V106",
+    "category": "地理与城市",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越南位于哪个半岛的东部？",
+    "options": [
+      {
+        "id": "A",
+        "text": "中南半岛"
+      },
+      {
+        "id": "B",
+        "text": "朝鲜半岛"
+      },
+      {
+        "id": "C",
+        "text": "阿拉伯半岛"
+      },
+      {
+        "id": "D",
+        "text": "印度半岛"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "中南半岛又称印度支那半岛，越南位于其东部。",
+    "image": null,
+    "audio": null,
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Vietnam",
+    "verified": true
+  },
+  {
+    "id": "V107",
+    "category": "地理与城市",
+    "difficulty": "easy",
+    "type": "boolean",
+    "question": "越南是一个内陆国。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "越南有绵长的海岸线，北部湾就是沿岸海湾之一。",
+    "image": null,
+    "audio": null,
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Vietnam",
+    "verified": true
+  },
+  {
+    "id": "V108",
+    "category": "地理与城市",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "越南北部的主要三角洲是哪一个？",
+    "options": [
+      {
+        "id": "C",
+        "text": "湄公河三角洲"
+      },
+      {
+        "id": "B",
+        "text": "尼罗河三角洲"
+      },
+      {
+        "id": "A",
+        "text": "红河三角洲"
+      },
+      {
+        "id": "D",
+        "text": "恒河三角洲"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "红河三角洲在北部，湄公河三角洲在南部。",
+    "image": null,
+    "audio": null,
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Vietnam",
+    "verified": true
+  },
+  {
+    "id": "V109",
+    "category": "地理与城市",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "湄公河三角洲位于越南的哪个部分？",
+    "options": [
+      {
+        "id": "B",
+        "text": "北部"
+      },
+      {
+        "id": "A",
+        "text": "南部"
+      },
+      {
+        "id": "C",
+        "text": "中部"
+      },
+      {
+        "id": "D",
+        "text": "西北部"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "湄公河在越南南部形成广阔的三角洲。",
+    "image": null,
+    "audio": null,
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Vietnam",
+    "verified": true
+  },
+  {
+    "id": "V110",
+    "category": "地理与城市",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "到越南旅行，通常使用哪种当地货币？",
+    "options": [
+      {
+        "id": "A",
+        "text": "越南盾"
+      },
+      {
+        "id": "B",
+        "text": "泰铢"
+      },
+      {
+        "id": "C",
+        "text": "日元"
+      },
+      {
+        "id": "D",
+        "text": "韩元"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "越南货币单位是盾，越南语写作 đồng。",
+    "image": null,
+    "audio": null,
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/vietnam",
+    "verified": true
+  },
+  {
+    "id": "V111",
+    "category": "地理与城市",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越南的官方语言是哪一种？",
+    "options": [
+      {
+        "id": "D",
+        "text": "英语"
+      },
+      {
+        "id": "B",
+        "text": "法语"
+      },
+      {
+        "id": "C",
+        "text": "泰语"
+      },
+      {
+        "id": "A",
+        "text": "越南语"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "越南的官方语言为越南语。",
+    "image": null,
+    "audio": null,
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/vietnam",
+    "verified": true
+  },
+  {
+    "id": "V112",
+    "category": "地理与城市",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "下龙湾位于越南的哪个方位？",
+    "options": [
+      {
+        "id": "C",
+        "text": "最南端"
+      },
+      {
+        "id": "B",
+        "text": "西南部"
+      },
+      {
+        "id": "A",
+        "text": "东北部"
+      },
+      {
+        "id": "D",
+        "text": "中部内陆"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "下龙湾位于越南东北部，海上分布着众多岛屿。",
+    "image": null,
+    "audio": null,
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/vietnam",
+    "verified": true
+  },
+  {
+    "id": "V113",
+    "category": "地理与城市",
+    "difficulty": "easy",
+    "type": "boolean",
+    "question": "胡志明市是越南南部的一座大城市。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "胡志明市是越南南部的重要都市。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/place-to-go/southeastern-vietnam/ho-chi-minh-city/",
+    "verified": true
+  },
+  {
+    "id": "V114",
+    "category": "地理与城市",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "想逛丐冷水上市集，应把哪座城市作为目的地？",
+    "options": [
+      {
+        "id": "A",
+        "text": "芹苴"
+      },
+      {
+        "id": "B",
+        "text": "河内"
+      },
+      {
+        "id": "C",
+        "text": "顺化"
+      },
+      {
+        "id": "D",
+        "text": "海防"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "丐冷水上市集是芹苴的代表性景点。",
+    "image": null,
+    "audio": null,
+    "source": "https://zh.vietnamplus.vn/article-post129497.vnp",
+    "verified": true
+  },
+  {
+    "id": "V115",
+    "category": "地理与城市",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "越南阮朝曾定都在哪座城市？",
+    "options": [
+      {
+        "id": "D",
+        "text": "大叻"
+      },
+      {
+        "id": "B",
+        "text": "芽庄"
+      },
+      {
+        "id": "C",
+        "text": "会安"
+      },
+      {
+        "id": "A",
+        "text": "顺化"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "顺化保存有阮朝的皇城和皇陵。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/vietnam-virtual-tours/",
+    "verified": true
+  },
+  {
+    "id": "V116",
+    "category": "地理与城市",
+    "difficulty": "easy",
+    "type": "boolean",
+    "question": "会安古城过去曾是繁忙的国际贸易港。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "来自中国、日本和欧洲的商人都曾到会安贸易。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/vietnam-virtual-tours/",
+    "verified": true
+  },
+  {
+    "id": "V117",
+    "category": "地理与城市",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "下列哪条河流经越南？",
+    "options": [
+      {
+        "id": "B",
+        "text": "多瑙河"
+      },
+      {
+        "id": "A",
+        "text": "湄公河"
+      },
+      {
+        "id": "C",
+        "text": "亚马孙河"
+      },
+      {
+        "id": "D",
+        "text": "伏尔加河"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "湄公河和红河都是越南的重要河流。",
+    "image": null,
+    "audio": null,
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/vietnam",
+    "verified": true
+  },
+  {
+    "id": "V118",
+    "category": "地理与城市",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "越南的海岸线与以下哪一个海湾相接？",
+    "options": [
+      {
+        "id": "A",
+        "text": "北部湾"
+      },
+      {
+        "id": "B",
+        "text": "孟加拉湾"
+      },
+      {
+        "id": "C",
+        "text": "波斯湾"
+      },
+      {
+        "id": "D",
+        "text": "墨西哥湾"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "越南东北部沿海濒临北部湾。",
+    "image": null,
+    "audio": null,
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Vietnam",
+    "verified": true
+  },
+  {
+    "id": "V119",
+    "category": "地理与城市",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "会安古城依傍着哪条河？",
+    "options": [
+      {
+        "id": "D",
+        "text": "塞纳河"
+      },
+      {
+        "id": "B",
+        "text": "尼罗河"
+      },
+      {
+        "id": "C",
+        "text": "汉江（韩国）"
+      },
+      {
+        "id": "A",
+        "text": "秋盆河"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "流经会安的秋盆河，越南语写作 Thu Bồn。",
+    "image": null,
+    "audio": null,
+    "source": "https://zh.vietnamplus.vn/article-post185464.vnp",
+    "verified": true
+  },
+  {
+    "id": "V120",
+    "category": "地理与城市",
+    "difficulty": "easy",
+    "type": "image",
+    "question": "这幅插画最适合表现越南哪个地区的生活？",
+    "options": [
+      {
+        "id": "C",
+        "text": "中部高原"
+      },
+      {
+        "id": "B",
+        "text": "北部高山"
+      },
+      {
+        "id": "A",
+        "text": "湄公河三角洲"
+      },
+      {
+        "id": "D",
+        "text": "顺化皇城"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "纵横的水道与装满果蔬的船只，是湄公河三角洲的典型风景。",
+    "image": "/art/market.png",
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/dining-mekong-delta/",
+    "verified": true
+  },
+  {
+    "id": "V201",
+    "category": "饮食文化",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "菜单上的 Phở 通常指什么？",
+    "options": [
+      {
+        "id": "C",
+        "text": "咖啡"
+      },
+      {
+        "id": "B",
+        "text": "炸鸡"
+      },
+      {
+        "id": "A",
+        "text": "越南河粉"
+      },
+      {
+        "id": "D",
+        "text": "水果沙拉"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Phở 用扁平的米粉，经典搭配有牛肉和鸡肉。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+    "verified": true
+  },
+  {
+    "id": "V202",
+    "category": "饮食文化",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越式三明治 Bánh mì 通常用什么夹馅？",
+    "options": [
+      {
+        "id": "B",
+        "text": "糯米团"
+      },
+      {
+        "id": "A",
+        "text": "法棍面包"
+      },
+      {
+        "id": "C",
+        "text": "海苔"
+      },
+      {
+        "id": "D",
+        "text": "苏打饼干"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "酥脆的法棍里常夹着肉、腌菜、香菜和黄瓜。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+    "verified": true
+  },
+  {
+    "id": "V203",
+    "category": "饮食文化",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "越南碎米饭 Cơm tấm 的名字来自什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "破碎的米粒"
+      },
+      {
+        "id": "B",
+        "text": "切碎的香菜"
+      },
+      {
+        "id": "C",
+        "text": "磨碎的花生"
+      },
+      {
+        "id": "D",
+        "text": "切碎的面包"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "过去难以出售的碎米粒，如今成了广受欢迎的主食。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+    "verified": true
+  },
+  {
+    "id": "V204",
+    "category": "饮食文化",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "顺化牛肉粉的汤底中，哪种香草带来柑橘清香？",
+    "options": [
+      {
+        "id": "D",
+        "text": "罗勒"
+      },
+      {
+        "id": "B",
+        "text": "薄荷"
+      },
+      {
+        "id": "C",
+        "text": "紫苏"
+      },
+      {
+        "id": "A",
+        "text": "香茅"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "牛骨和香茅长时间熬煮，赋予汤底浓郁的香气。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+    "verified": true
+  },
+  {
+    "id": "V205",
+    "category": "饮食文化",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "高楼面 Cao lầu 是哪座古城的特色？",
+    "options": [
+      {
+        "id": "C",
+        "text": "河内"
+      },
+      {
+        "id": "B",
+        "text": "顺化"
+      },
+      {
+        "id": "A",
+        "text": "会安"
+      },
+      {
+        "id": "D",
+        "text": "海防"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "会安的高楼面以粗面条、叉烧肉和少量汤汁为特色。",
+    "image": null,
+    "audio": null,
+    "source": "https://zh.vietnamplus.vn/article-post186417.vnp",
+    "verified": true
+  },
+  {
+    "id": "V206",
+    "category": "饮食文化",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越南鲜春卷的半透明外皮通常是什么？",
+    "options": [
+      {
+        "id": "B",
+        "text": "海苔"
+      },
+      {
+        "id": "A",
+        "text": "米纸"
+      },
+      {
+        "id": "C",
+        "text": "蛋皮"
+      },
+      {
+        "id": "D",
+        "text": "油酥皮"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "米纸浸软后可以包入蔬菜、香草等馅料。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+    "verified": true
+  },
+  {
+    "id": "V207",
+    "category": "饮食文化",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "会安的鸡饭常用哪种香料让米饭呈金黄色？",
+    "options": [
+      {
+        "id": "A",
+        "text": "姜黄"
+      },
+      {
+        "id": "B",
+        "text": "胡椒"
+      },
+      {
+        "id": "C",
+        "text": "肉桂"
+      },
+      {
+        "id": "D",
+        "text": "八角"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "姜黄能给米饭染上明亮的金黄色。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+    "verified": true
+  },
+  {
+    "id": "V208",
+    "category": "饮食文化",
+    "difficulty": "easy",
+    "type": "boolean",
+    "question": "越南的 Xôi 是用糯米做的。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "糯米饭 Xôi 既有咸口，也有甜口。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+    "verified": true
+  },
+  {
+    "id": "V209",
+    "category": "饮食文化",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "河内的 Bún chả 通常将米粉和什么搭配？",
+    "options": [
+      {
+        "id": "C",
+        "text": "烤羊排"
+      },
+      {
+        "id": "B",
+        "text": "熏三文鱼"
+      },
+      {
+        "id": "A",
+        "text": "烤猪肉"
+      },
+      {
+        "id": "D",
+        "text": "奶酪"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "烤猪肉饼、米粉和新鲜香草是这道菜的常见组合。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+    "verified": true
+  },
+  {
+    "id": "V210",
+    "category": "饮食文化",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "越南蟹汤米粉 Bún riêu 中，常与螃蟹搭配的是？",
+    "options": [
+      {
+        "id": "B",
+        "text": "哈密瓜"
+      },
+      {
+        "id": "A",
+        "text": "番茄"
+      },
+      {
+        "id": "C",
+        "text": "可可"
+      },
+      {
+        "id": "D",
+        "text": "蓝莓"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "番茄为蟹汤带来清爽的酸味。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+    "verified": true
+  },
+  {
+    "id": "V211",
+    "category": "饮食文化",
+    "difficulty": "easy",
+    "type": "boolean",
+    "question": "越南煎饼 Bánh xèo 是一种甜奶油蛋糕。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "这是一种香脆的咸煎饼，常包有豆芽、虾和猪肉。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+    "verified": true
+  },
+  {
+    "id": "V212",
+    "category": "饮食文化",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "越南的 Nộm hoa chuối 沙拉里切丝的是哪种花？",
+    "options": [
+      {
+        "id": "D",
+        "text": "桂花"
+      },
+      {
+        "id": "B",
+        "text": "玫瑰花"
+      },
+      {
+        "id": "C",
+        "text": "茉莉花"
+      },
+      {
+        "id": "A",
+        "text": "香蕉花"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "香蕉花切成细丝后可做成清爽的凉拌菜。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+    "verified": true
+  },
+  {
+    "id": "V213",
+    "category": "饮食文化",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越南冰奶咖啡常用哪种乳制品增加甜味？",
+    "options": [
+      {
+        "id": "C",
+        "text": "黄油块"
+      },
+      {
+        "id": "B",
+        "text": "干酪"
+      },
+      {
+        "id": "A",
+        "text": "甜炼乳"
+      },
+      {
+        "id": "D",
+        "text": "奶粉片"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "滴滤咖啡加甜炼乳和冰块，就是常见的越南冰奶咖啡。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees/",
+    "verified": true
+  },
+  {
+    "id": "V214",
+    "category": "饮食文化",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "传统越式滴滤咖啡常用什么工具制作？",
+    "options": [
+      {
+        "id": "B",
+        "text": "竹蒸笼"
+      },
+      {
+        "id": "A",
+        "text": "金属滴滤壶"
+      },
+      {
+        "id": "C",
+        "text": "陶瓷砂锅"
+      },
+      {
+        "id": "D",
+        "text": "木制研钵"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "小巧的金属滤壶可以架在杯口，让咖啡缓缓滴下。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees/",
+    "verified": true
+  },
+  {
+    "id": "V215",
+    "category": "饮食文化",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "传统越南咖啡常用哪一类咖啡豆？",
+    "options": [
+      {
+        "id": "A",
+        "text": "罗布斯塔"
+      },
+      {
+        "id": "B",
+        "text": "阿拉比卡"
+      },
+      {
+        "id": "C",
+        "text": "利比里卡"
+      },
+      {
+        "id": "D",
+        "text": "埃克塞尔萨"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "罗布斯塔咖啡豆的味道浓烈，苦味明显。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees/",
+    "verified": true
+  },
+  {
+    "id": "V216",
+    "category": "饮食文化",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越南春节的传统米粽里常用哪组食材？",
+    "options": [
+      {
+        "id": "D",
+        "text": "土豆、奶酪、洋葱"
+      },
+      {
+        "id": "B",
+        "text": "面粉、鸡蛋、奶油"
+      },
+      {
+        "id": "C",
+        "text": "燕麦、酸奶、葡萄"
+      },
+      {
+        "id": "A",
+        "text": "糯米、绿豆、猪肉"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "春节米粽常包入绿豆和猪肉，再用叶子包裹煮熟。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/tet-tradition-reunion-taste/",
+    "verified": true
+  },
+  {
+    "id": "V301",
+    "category": "传统服饰与民俗",
+    "difficulty": "easy",
+    "type": "image",
+    "question": "图中向导戴的越南传统斗笠叫什么？",
+    "options": [
+      {
+        "id": "D",
+        "text": "Bánh mì"
+      },
+      {
+        "id": "B",
+        "text": "Áo dài"
+      },
+      {
+        "id": "C",
+        "text": "Phở"
+      },
+      {
+        "id": "A",
+        "text": "Nón lá"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Nón lá 意为叶帽，常见的样式是尖顶圆锥形。",
+    "image": "/art/wave.png",
+    "audio": null,
+    "source": "https://en.wikipedia.org/wiki/N%C3%B3n_l%C3%A1",
+    "verified": true
+  },
+  {
+    "id": "V302",
+    "category": "传统服饰与民俗",
+    "difficulty": "easy",
+    "type": "boolean",
+    "question": "越南斗笠既能遮阳，也能挡雨。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "宽阔的帽檐能替脸部遮挡阳光和雨水。",
+    "image": null,
+    "audio": null,
+    "source": "https://en.wikipedia.org/wiki/N%C3%B3n_l%C3%A1",
+    "verified": true
+  },
+  {
+    "id": "V303",
+    "category": "传统服饰与民俗",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越南传统长衫“奥黛”的越南语写法是？",
+    "options": [
+      {
+        "id": "B",
+        "text": "Nón lá"
+      },
+      {
+        "id": "A",
+        "text": "Áo dài"
+      },
+      {
+        "id": "C",
+        "text": "Tết"
+      },
+      {
+        "id": "D",
+        "text": "Chè"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Áo dài 是越南的代表性传统服饰。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/ao-dai-vietnam/",
+    "verified": true
+  },
+  {
+    "id": "V304",
+    "category": "传统服饰与民俗",
+    "difficulty": "easy",
+    "type": "boolean",
+    "question": "奥黛是只允许女性穿着的服装。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "奥黛有男款和女款，传统婚礼上新郎新娘都能穿。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/ao-dai-vietnam/",
+    "verified": true
+  },
+  {
+    "id": "V305",
+    "category": "传统服饰与民俗",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越南女高中生常穿哪种颜色的校服奥黛？",
+    "options": [
+      {
+        "id": "D",
+        "text": "紫色"
+      },
+      {
+        "id": "B",
+        "text": "黑色"
+      },
+      {
+        "id": "C",
+        "text": "金色"
+      },
+      {
+        "id": "A",
+        "text": "白色"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "白色奥黛常见于校园，象征纯洁与天真。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/ao-dai-vietnam/",
+    "verified": true
+  },
+  {
+    "id": "V306",
+    "category": "传统服饰与民俗",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "春节时，人们爱穿红色奥黛寄托什么愿望？",
+    "options": [
+      {
+        "id": "C",
+        "text": "迎接雨季"
+      },
+      {
+        "id": "B",
+        "text": "告别家乡"
+      },
+      {
+        "id": "A",
+        "text": "吉祥兴旺"
+      },
+      {
+        "id": "D",
+        "text": "祈求降温"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "红色奥黛寓意好运和兴旺，婚礼上也常见。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/ao-dai-vietnam/",
+    "verified": true
+  },
+  {
+    "id": "V307",
+    "category": "传统服饰与民俗",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越南的 Tết 通常指哪个节日？",
+    "options": [
+      {
+        "id": "B",
+        "text": "中秋节"
+      },
+      {
+        "id": "A",
+        "text": "农历新年"
+      },
+      {
+        "id": "C",
+        "text": "端午节"
+      },
+      {
+        "id": "D",
+        "text": "国庆节"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "说起 Tết，人们通常指合家团圆的农历新年。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/tet-tradition-reunion-taste/",
+    "verified": true
+  },
+  {
+    "id": "V308",
+    "category": "传统服饰与民俗",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "在越南，孩子们过年时常收到长辈送的什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "压岁钱"
+      },
+      {
+        "id": "B",
+        "text": "毕业证"
+      },
+      {
+        "id": "C",
+        "text": "火车票"
+      },
+      {
+        "id": "D",
+        "text": "课本"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "新年收到装有压岁钱的信封，代表长辈送出的祝福。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/tet-tradition-reunion-taste/",
+    "verified": true
+  },
+  {
+    "id": "V309",
+    "category": "传统服饰与民俗",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "越南春节传统中，正月初三常去拜访谁？",
+    "options": [
+      {
+        "id": "D",
+        "text": "理发师"
+      },
+      {
+        "id": "B",
+        "text": "船长"
+      },
+      {
+        "id": "C",
+        "text": "医生"
+      },
+      {
+        "id": "A",
+        "text": "老师"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "同学们会相约去给老师拜年，表达敬意。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/tet-tradition-reunion-taste/",
+    "verified": true
+  },
+  {
+    "id": "V310",
+    "category": "传统服饰与民俗",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "哪组植物常用来装点越南春节？",
+    "options": [
+      {
+        "id": "C",
+        "text": "松树和槲寄生"
+      },
+      {
+        "id": "B",
+        "text": "仙人掌和芦荟"
+      },
+      {
+        "id": "A",
+        "text": "桃花和金橘"
+      },
+      {
+        "id": "D",
+        "text": "薰衣草和迷迭香"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "盛开的桃花和挂满果实的金橘常出现在新春街头。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/tet-tradition-reunion-taste/",
+    "verified": true
+  },
+  {
+    "id": "V311",
+    "category": "传统服饰与民俗",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越南水上木偶戏把哪里当作舞台？",
+    "options": [
+      {
+        "id": "B",
+        "text": "沙丘"
+      },
+      {
+        "id": "A",
+        "text": "水面"
+      },
+      {
+        "id": "C",
+        "text": "树梢"
+      },
+      {
+        "id": "D",
+        "text": "冰面"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "早期表演会在收割后灌水的稻田里举行。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/vietnam-water-puppets/",
+    "verified": true
+  },
+  {
+    "id": "V312",
+    "category": "传统服饰与民俗",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "越南水上木偶戏的早期演出与哪里有关？",
+    "options": [
+      {
+        "id": "A",
+        "text": "红河三角洲"
+      },
+      {
+        "id": "B",
+        "text": "撒哈拉沙漠"
+      },
+      {
+        "id": "C",
+        "text": "青藏高原"
+      },
+      {
+        "id": "D",
+        "text": "巴厘岛"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "红河三角洲的农民在村庄节庆中表演水上木偶戏。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/vietnam-water-puppets/",
+    "verified": true
+  },
+  {
+    "id": "V313",
+    "category": "传统服饰与民俗",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越南国旗中央的图案是什么？",
+    "options": [
+      {
+        "id": "D",
+        "text": "绿色竹叶"
+      },
+      {
+        "id": "B",
+        "text": "白色圆月"
+      },
+      {
+        "id": "C",
+        "text": "金色莲花"
+      },
+      {
+        "id": "A",
+        "text": "黄色五角星"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "越南国旗是红底，中央有一颗黄色五角星。",
+    "image": null,
+    "audio": null,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Vietnam",
+    "verified": true
+  },
+  {
+    "id": "V314",
+    "category": "传统服饰与民俗",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "在越南，给长者递物品时怎样做更有礼貌？",
+    "options": [
+      {
+        "id": "C",
+        "text": "扔到对方手里"
+      },
+      {
+        "id": "B",
+        "text": "只用左手递"
+      },
+      {
+        "id": "A",
+        "text": "双手递上"
+      },
+      {
+        "id": "D",
+        "text": "背对着递"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "通常用双手或右手递物，表示尊重。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/vietnamese-etiquette-travellers/",
+    "verified": true
+  },
+  {
+    "id": "V315",
+    "category": "传统服饰与民俗",
+    "difficulty": "easy",
+    "type": "image",
+    "question": "图中小船聚在河面上买卖果蔬，是什么场景？",
+    "options": [
+      {
+        "id": "B",
+        "text": "龙舟比赛"
+      },
+      {
+        "id": "A",
+        "text": "水上市集"
+      },
+      {
+        "id": "C",
+        "text": "海港阅兵"
+      },
+      {
+        "id": "D",
+        "text": "水上木偶戏"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "在湄公河三角洲，人们会乘船到水上市集做买卖。",
+    "image": "/art/market.png",
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/dining-mekong-delta/",
+    "verified": true
+  },
+  {
+    "id": "V316",
+    "category": "传统服饰与民俗",
+    "difficulty": "easy",
+    "type": "boolean",
+    "question": "越南人通常会在农历新年来临前大扫除。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "人们打扫房屋、布置鲜花，迎接新的一年。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/tet-tradition-reunion-taste/",
+    "verified": true
+  },
+  {
+    "id": "V401",
+    "category": "越南语言",
+    "difficulty": "easy",
+    "type": "audio",
+    "question": "听一听，这句越南语是什么意思？",
+    "options": [
+      {
+        "id": "A",
+        "text": "你好"
+      },
+      {
+        "id": "B",
+        "text": "再见"
+      },
+      {
+        "id": "C",
+        "text": "谢谢"
+      },
+      {
+        "id": "D",
+        "text": "对不起"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Xin chào 是见面时说的“你好”。",
+    "image": null,
+    "audio": "/audio/vi1.wav",
+    "source": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+    "verified": true
+  },
+  {
+    "id": "V402",
+    "category": "越南语言",
+    "difficulty": "easy",
+    "type": "audio",
+    "question": "听录音，向导想表达什么？",
+    "options": [
+      {
+        "id": "D",
+        "text": "我不懂"
+      },
+      {
+        "id": "B",
+        "text": "再见"
+      },
+      {
+        "id": "C",
+        "text": "多少钱"
+      },
+      {
+        "id": "A",
+        "text": "谢谢"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Cảm ơn 意思是“谢谢”。",
+    "image": null,
+    "audio": "/audio/vi2.wav",
+    "source": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+    "verified": true
+  },
+  {
+    "id": "V403",
+    "category": "越南语言",
+    "difficulty": "easy",
+    "type": "audio",
+    "question": "听一听，这句越南语适合什么时候说？",
+    "options": [
+      {
+        "id": "C",
+        "text": "道歉时"
+      },
+      {
+        "id": "B",
+        "text": "初次问价时"
+      },
+      {
+        "id": "A",
+        "text": "告别时"
+      },
+      {
+        "id": "D",
+        "text": "介绍姓名时"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Tạm biệt 意思是“再见”。",
+    "image": null,
+    "audio": "/audio/vi3.wav",
+    "source": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+    "verified": true
+  },
+  {
+    "id": "V404",
+    "category": "越南语言",
+    "difficulty": "easy",
+    "type": "audio",
+    "question": "听录音，说话的人正在做什么？",
+    "options": [
+      {
+        "id": "B",
+        "text": "道谢"
+      },
+      {
+        "id": "A",
+        "text": "道歉"
+      },
+      {
+        "id": "C",
+        "text": "问价"
+      },
+      {
+        "id": "D",
+        "text": "问好"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Tôi xin lỗi 表示“对不起”。",
+    "image": null,
+    "audio": "/audio/vi4.wav",
+    "source": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+    "verified": true
+  },
+  {
+    "id": "V405",
+    "category": "越南语言",
+    "difficulty": "medium",
+    "type": "audio",
+    "question": "在市集听到这句话，顾客在问什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "多少钱"
+      },
+      {
+        "id": "B",
+        "text": "几点关门"
+      },
+      {
+        "id": "C",
+        "text": "路怎么走"
+      },
+      {
+        "id": "D",
+        "text": "你叫什么"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Bao nhiêu tiền 意思是“多少钱”。",
+    "image": null,
+    "audio": "/audio/vi5.wav",
+    "source": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+    "verified": true
+  },
+  {
+    "id": "V406",
+    "category": "越南语言",
+    "difficulty": "medium",
+    "type": "audio",
+    "question": "听录音，顾客觉得价格怎么样？",
+    "options": [
+      {
+        "id": "D",
+        "text": "免费"
+      },
+      {
+        "id": "B",
+        "text": "很便宜"
+      },
+      {
+        "id": "C",
+        "text": "正合适"
+      },
+      {
+        "id": "A",
+        "text": "太贵了"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Đắt quá 意思是“太贵了”。",
+    "image": null,
+    "audio": "/audio/vi6.wav",
+    "source": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+    "verified": true
+  },
+  {
+    "id": "V407",
+    "category": "越南语言",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "“Tôi không hiểu” 表达的意思是？",
+    "options": [
+      {
+        "id": "C",
+        "text": "我很高兴"
+      },
+      {
+        "id": "B",
+        "text": "我同意"
+      },
+      {
+        "id": "A",
+        "text": "我不明白"
+      },
+      {
+        "id": "D",
+        "text": "我要出发"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Tôi không hiểu 可以在没有听懂时使用，意思是“我不明白”。",
+    "image": null,
+    "audio": "/audio/vi7.wav",
+    "source": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+    "verified": true
+  },
+  {
+    "id": "V408",
+    "category": "越南语言",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "朋友问 “Khỏe không?”，他在说什么？",
+    "options": [
+      {
+        "id": "B",
+        "text": "几点了"
+      },
+      {
+        "id": "A",
+        "text": "你好吗"
+      },
+      {
+        "id": "C",
+        "text": "吃什么"
+      },
+      {
+        "id": "D",
+        "text": "住哪里"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Khỏe không 是询问近况的“你好吗”。",
+    "image": null,
+    "audio": "/audio/vi8.wav",
+    "source": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+    "verified": true
+  },
+  {
+    "id": "V409",
+    "category": "越南语言",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "“Tôi tên là …” 后面通常接什么？",
+    "options": [
+      {
+        "id": "A",
+        "text": "自己的名字"
+      },
+      {
+        "id": "B",
+        "text": "今天的日期"
+      },
+      {
+        "id": "C",
+        "text": "商品价格"
+      },
+      {
+        "id": "D",
+        "text": "天气预报"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Tôi tên là 意思是“我的名字是”。",
+    "image": null,
+    "audio": "/audio/vi9.wav",
+    "source": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+    "verified": true
+  },
+  {
+    "id": "V410",
+    "category": "越南语言",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "回答问题时，“Không” 表示什么？",
+    "options": [
+      {
+        "id": "D",
+        "text": "再见"
+      },
+      {
+        "id": "B",
+        "text": "非常好"
+      },
+      {
+        "id": "C",
+        "text": "谢谢"
+      },
+      {
+        "id": "A",
+        "text": "不"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Không 在这里是否定回答，相当于“不”。",
+    "image": null,
+    "audio": "/audio/vi10.wav",
+    "source": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+    "verified": true
+  },
+  {
+    "id": "V411",
+    "category": "越南语言",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "主持人说 “Đúng”，表示你的答案怎样？",
+    "options": [
+      {
+        "id": "C",
+        "text": "超时"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      },
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "D",
+        "text": "不完整"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Đúng 表示“对、正确”。",
+    "image": null,
+    "audio": "/audio/vi11.wav",
+    "source": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+    "verified": true
+  },
+  {
+    "id": "V412",
+    "category": "越南语言",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "越南语 “Rẻ” 在购物时是什么意思？",
+    "options": [
+      {
+        "id": "B",
+        "text": "太贵"
+      },
+      {
+        "id": "A",
+        "text": "便宜"
+      },
+      {
+        "id": "C",
+        "text": "售罄"
+      },
+      {
+        "id": "D",
+        "text": "全新"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Rẻ 表示“便宜”。",
+    "image": null,
+    "audio": "/audio/vi12.wav",
+    "source": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+    "verified": true
+  },
+  {
+    "id": "V501",
+    "category": "旅游景点",
+    "difficulty": "easy",
+    "type": "image",
+    "question": "彩灯映照着黄墙老屋，这是哪座古城？",
+    "options": [
+      {
+        "id": "B",
+        "text": "顺化"
+      },
+      {
+        "id": "A",
+        "text": "会安"
+      },
+      {
+        "id": "C",
+        "text": "河内"
+      },
+      {
+        "id": "D",
+        "text": "大叻"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "会安以黄墙老屋、丝绸灯笼和河边夜色闻名。",
+    "image": "/art/hoian.png",
+    "audio": null,
+    "source": "https://vietnam.travel/vietnam-virtual-tours/",
+    "verified": true
+  },
+  {
+    "id": "V502",
+    "category": "旅游景点",
+    "difficulty": "easy",
+    "type": "image",
+    "question": "哪处越南景观以海上成群的石灰岩岛峰闻名？",
+    "options": [
+      {
+        "id": "A",
+        "text": "下龙湾"
+      },
+      {
+        "id": "B",
+        "text": "顺化皇城"
+      },
+      {
+        "id": "C",
+        "text": "美山圣地"
+      },
+      {
+        "id": "D",
+        "text": "会安古城"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "插画描绘下龙湾，青翠的岛峰耸立在海面上。",
+    "image": "/art/bay.png",
+    "audio": null,
+    "source": "https://vietnam.travel/vietnam-virtual-tours/",
+    "verified": true
+  },
+  {
+    "id": "V503",
+    "category": "旅游景点",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "在会安古城可以参观以下哪座桥？",
+    "options": [
+      {
+        "id": "D",
+        "text": "赵州桥"
+      },
+      {
+        "id": "B",
+        "text": "金门大桥"
+      },
+      {
+        "id": "C",
+        "text": "伦敦塔桥"
+      },
+      {
+        "id": "A",
+        "text": "日本桥"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "日本桥是会安古城的特色建筑。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/vietnam-virtual-tours/",
+    "verified": true
+  },
+  {
+    "id": "V504",
+    "category": "旅游景点",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "哪一处越南景观常被称为“陆上下龙湾”？",
+    "options": [
+      {
+        "id": "C",
+        "text": "富国岛"
+      },
+      {
+        "id": "B",
+        "text": "西贡"
+      },
+      {
+        "id": "A",
+        "text": "宁平"
+      },
+      {
+        "id": "D",
+        "text": "芽庄"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "宁平的石灰岩山峰、河流与稻田构成了独特的风景。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/vietnam-virtual-tours/",
+    "verified": true
+  },
+  {
+    "id": "V505",
+    "category": "旅游景点",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "想参观阮朝皇城和皇陵，应去哪里？",
+    "options": [
+      {
+        "id": "B",
+        "text": "芹苴"
+      },
+      {
+        "id": "A",
+        "text": "顺化"
+      },
+      {
+        "id": "C",
+        "text": "会安"
+      },
+      {
+        "id": "D",
+        "text": "下龙湾"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "顺化古迹群保存着越南阮朝的皇家建筑。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/vietnam-virtual-tours/",
+    "verified": true
+  },
+  {
+    "id": "V506",
+    "category": "旅游景点",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "美山圣地的古老砖塔与哪个古代王国有关？",
+    "options": [
+      {
+        "id": "A",
+        "text": "占婆"
+      },
+      {
+        "id": "B",
+        "text": "古埃及"
+      },
+      {
+        "id": "C",
+        "text": "古罗马"
+      },
+      {
+        "id": "D",
+        "text": "印加"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "美山曾是占婆人的宗教中心，丛林中留有砖砌建筑。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/vietnam-virtual-tours/",
+    "verified": true
+  },
+  {
+    "id": "V507",
+    "category": "旅游景点",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "天堂洞的钟乳石属于哪类旅游景观？",
+    "options": [
+      {
+        "id": "D",
+        "text": "冰川峡谷"
+      },
+      {
+        "id": "B",
+        "text": "珊瑚海滩"
+      },
+      {
+        "id": "C",
+        "text": "火山熔岩湖"
+      },
+      {
+        "id": "A",
+        "text": "地下洞穴"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "在峰牙－己榜地区，可以走进天堂洞欣赏钟乳石。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/vietnam-virtual-tours/",
+    "verified": true
+  },
+  {
+    "id": "V508",
+    "category": "旅游景点",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "在越南芹苴坐船逛丐冷市集，最可能看到什么？",
+    "options": [
+      {
+        "id": "C",
+        "text": "沙漠驼队"
+      },
+      {
+        "id": "B",
+        "text": "山顶滑雪场"
+      },
+      {
+        "id": "A",
+        "text": "船上交易果蔬"
+      },
+      {
+        "id": "D",
+        "text": "冰雕展"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "丐冷是湄公河三角洲著名的水上市集。",
+    "image": null,
+    "audio": null,
+    "source": "https://zh.vietnamplus.vn/article-post134305.vnp",
+    "verified": true
+  },
+  {
+    "id": "V601",
+    "category": "自然生态与趣味知识",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "在越南北部山区，依山坡一层层开垦的稻田叫什么？",
+    "options": [
+      {
+        "id": "C",
+        "text": "草场"
+      },
+      {
+        "id": "B",
+        "text": "盐田"
+      },
+      {
+        "id": "A",
+        "text": "梯田"
+      },
+      {
+        "id": "D",
+        "text": "沙丘"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "北部山地的梯田随水稻生长变换颜色。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/7-amazing-national-parks-vietnam/",
+    "verified": true
+  },
+  {
+    "id": "V602",
+    "category": "自然生态与趣味知识",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "峰牙－己榜国家公园以什么自然奇观闻名？",
+    "options": [
+      {
+        "id": "B",
+        "text": "极地冰川"
+      },
+      {
+        "id": "A",
+        "text": "巨型洞穴"
+      },
+      {
+        "id": "C",
+        "text": "沙漠绿洲"
+      },
+      {
+        "id": "D",
+        "text": "活火山群"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "公园里有庞大的地下洞穴系统，地表则有河流与森林。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/7-amazing-national-parks-vietnam/",
+    "verified": true
+  },
+  {
+    "id": "V603",
+    "category": "自然生态与趣味知识",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "在吉婆岛生活的珍稀叶猴属于哪类动物？",
+    "options": [
+      {
+        "id": "A",
+        "text": "灵长类"
+      },
+      {
+        "id": "B",
+        "text": "爬行类"
+      },
+      {
+        "id": "C",
+        "text": "两栖类"
+      },
+      {
+        "id": "D",
+        "text": "鸟类"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "吉婆岛是濒危叶猴的栖息地，叶猴属于灵长类。",
+    "image": null,
+    "audio": null,
+    "source": "https://zh.vietnamplus.vn/article-post171871.vnp",
+    "verified": true
+  },
+  {
+    "id": "V604",
+    "category": "自然生态与趣味知识",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "菊芳国家公园的灵长类救护中心主要救护什么？",
+    "options": [
+      {
+        "id": "D",
+        "text": "猛禽"
+      },
+      {
+        "id": "B",
+        "text": "鲸和海豚"
+      },
+      {
+        "id": "C",
+        "text": "珊瑚"
+      },
+      {
+        "id": "A",
+        "text": "猴类等灵长动物"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "中心会救护被非法捕捉的灵长类动物。",
+    "image": null,
+    "audio": null,
+    "source": "https://zh.vietnamplus.vn/article-post243414.vnp",
+    "verified": true
+  },
+  {
+    "id": "V605",
+    "category": "自然生态与趣味知识",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "越南 Ba Bể 国家公园得名于哪一类水体？",
+    "options": [
+      {
+        "id": "C",
+        "text": "海峡"
+      },
+      {
+        "id": "B",
+        "text": "瀑布"
+      },
+      {
+        "id": "A",
+        "text": "湖泊"
+      },
+      {
+        "id": "D",
+        "text": "运河"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "公园因三海湖（Ba Bể）得名，周围还有森林和瀑布。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/7-amazing-national-parks-vietnam/",
+    "verified": true
+  },
+  {
+    "id": "V606",
+    "category": "自然生态与趣味知识",
+    "difficulty": "easy",
+    "type": "text",
+    "question": "湄公河三角洲肥沃的土壤适合种植什么？",
+    "options": [
+      {
+        "id": "B",
+        "text": "高山雪莲"
+      },
+      {
+        "id": "A",
+        "text": "水稻和水果"
+      },
+      {
+        "id": "C",
+        "text": "寒带地衣"
+      },
+      {
+        "id": "D",
+        "text": "沙漠梭梭"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "三角洲盛产稻米、水果和蔬菜，河道里还有鱼虾。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/dining-mekong-delta/",
+    "verified": true
+  },
+  {
+    "id": "V607",
+    "category": "自然生态与趣味知识",
+    "difficulty": "easy",
+    "type": "boolean",
+    "question": "稻米是越南的主要出口农产品之一。",
+    "options": [
+      {
+        "id": "A",
+        "text": "正确"
+      },
+      {
+        "id": "B",
+        "text": "错误"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "稻米既是当地重要的主食，也是出口商品。",
+    "image": null,
+    "audio": null,
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/vietnam",
+    "verified": true
+  },
+  {
+    "id": "V608",
+    "category": "自然生态与趣味知识",
+    "difficulty": "medium",
+    "type": "text",
+    "question": "吉婆岛（Cát Bà）位于哪片海域？",
+    "options": [
+      {
+        "id": "D",
+        "text": "红海"
+      },
+      {
+        "id": "B",
+        "text": "地中海"
+      },
+      {
+        "id": "C",
+        "text": "波罗的海"
+      },
+      {
+        "id": "A",
+        "text": "北部湾"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "吉婆岛位于北部湾，岛上既有沙滩，也有森林和山地。",
+    "image": null,
+    "audio": null,
+    "source": "https://vietnam.travel/things-to-do/7-amazing-national-parks-vietnam/",
+    "verified": true
+  }
+]

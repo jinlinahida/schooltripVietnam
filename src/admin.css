@@ -1,0 +1,535 @@
+.admin {
+  --ink: #223d32;
+  position: fixed;
+  inset: 0;
+  background: #f7edd8;
+  display: grid;
+  grid-template-columns: 21% 1fr;
+  font:
+    600 clamp(16px, 1.2vw, 24px)/1.45 Quest,
+    'Noto Sans SC',
+    sans-serif;
+  color: var(--ink);
+  user-select: text;
+}
+.admin aside {
+  background: #183f34 url(/grain.svg);
+  color: #fff1cd;
+  padding: 2.3em 1.35em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.56em;
+  overflow: auto;
+}
+.admin aside .brand {
+  font-size: 1em;
+  letter-spacing: 0.03em;
+}
+.admin aside h1 {
+  font-size: 1.52em;
+  margin: 0.3em 0 1.4em;
+}
+.admin button,
+.admin summary {
+  border: 0.08em solid #486555;
+  border-radius: 0.4em;
+  min-height: 2.65em;
+  line-height: 1.24;
+  cursor: pointer;
+  padding: 0.52em 1em;
+  font-size: 1em;
+}
+@media (hover: hover) {
+  .admin button:not(:disabled):hover {
+    background: #f9da95;
+    color: #193528;
+  }
+}
+.admin aside button {
+  justify-content: start;
+  color: inherit;
+  border-color: transparent;
+  gap: 0.85em;
+}
+.admin aside button[aria-pressed='true'] {
+  color: #183f34;
+  background: #f7d487;
+}
+.admin .role {
+  margin-top: auto;
+  padding-top: 1.25em;
+  border-top: 1px solid #ffc65080;
+  color: #f5d88e;
+}
+.admin > section {
+  overflow: auto;
+}
+.adminTop,
+.adminTop span,
+.row,
+.checks,
+.adminActions {
+  display: flex;
+  align-items: center;
+  gap: 0.68em;
+  flex-wrap: wrap;
+}
+.adminTop {
+  justify-content: space-between;
+  padding: 0.85em 2.3em;
+  border-bottom: 1px solid #c7b895;
+  background: #fff4da;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.admin article {
+  padding: 1.45em 2.3em 3em;
+}
+.admin h2 {
+  font-size: 1.65em;
+}
+.admin h3 {
+  font-size: 1.12em;
+  color: #9a3021;
+  letter-spacing: 0.05em;
+  margin: 1.23em 0 0.6em;
+}
+.admin p {
+  margin: 0.6em 0;
+  color: #496151;
+}
+.admin .warning {
+  color: #a12d1b;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65em 1.2em;
+}
+.admin label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55em;
+}
+.admin input {
+  width: 5em;
+  padding: 0.32em 0.4em;
+  border: 1px solid #8a8f76;
+  border-radius: 0.3em;
+  background: #fffaf0;
+  color: #1d4235;
+  accent-color: #205844;
+  text-align: center;
+}
+.admin input[type='range'] {
+  flex: 1;
+  cursor: pointer;
+}
+.checks {
+  gap: 0.85em 1.4em;
+  margin-top: 1em;
+}
+.checks label {
+  cursor: pointer;
+}
+.admin input[type='checkbox'] {
+  width: 1.3em;
+  height: 1.3em;
+  margin: 0;
+}
+.adminActions {
+  border-top: 1px solid #cca663;
+  margin-top: 1.5em;
+  padding: 1em 0;
+  position: sticky;
+  bottom: 0;
+  background: #f7edd8;
+}
+.adminActions .solid,
+.admin .right {
+  margin-left: auto;
+}
+.admin button.solid {
+  background: var(--pine);
+  color: #fff6d6;
+}
+.admin button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border: 1px solid #c3a873;
+  border-radius: 0.45em;
+  background: #fffae8;
+  margin: 1.2em 0 0.75em;
+  padding: 1em 0;
+}
+.summary div {
+  text-align: center;
+  border-right: 1px dashed #bc9764;
+}
+.summary div:last-child {
+  border: 0;
+}
+.summary strong {
+  display: block;
+  font-size: 1.8em;
+  color: var(--pine);
+}
+.summary div:nth-child(2) strong {
+  color: #b13c24;
+}
+.stats {
+  grid-template-columns: repeat(4, 1fr);
+}
+.admin progress {
+  width: 100%;
+  accent-color: #257051;
+}
+.admin fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.row {
+  margin: 0.78em 0;
+}
+.row h3 {
+  margin: 0.75em 0;
+}
+.order {
+  border-top: 1px dashed #b49660;
+  padding-top: 0.7em;
+}
+.order b {
+  min-width: 9em;
+}
+.adjust {
+  border-top: 1px solid #b49660;
+  margin-top: 1.6em;
+  padding-top: 1em;
+}
+.admin summary {
+  border: none;
+  padding-left: 0;
+  color: #a03220;
+  font-size: 1.1em;
+  font-weight: 900;
+}
+.adjust button {
+  margin-top: 1em;
+}
+.admin table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 1em;
+  text-align: left;
+}
+.admin td,
+.admin th {
+  border-bottom: 1px solid #c8b38a;
+  padding: 0.8em 0.65em;
+}
+.admin th {
+  background: #285642;
+  color: #fff2cf;
+}
+.admin tr:nth-child(even) {
+  background: #fffaea;
+}
+.admin .dialog button.solid {
+  color: #fff7d9;
+}
+@media (max-width: 1050px) {
+  .admin {
+    grid-template-columns: 12em 1fr;
+    font-size: 14px;
+  }
+  .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .admin article {
+    padding-inline: 1em;
+  }
+  .admin aside {
+    padding: 1.1em;
+  }
+}
+.admin .sample {
+  padding: 0.4em 0.72em;
+  margin-top: 0.3em;
+  min-height: 2.2em;
+  font-size: 0.94em;
+}
+
+/* Touch controls can scroll with the staff page. Only the sensor surface captures gestures. */
+.admin button,
+.admin summary,
+.admin label,
+.admin .sample {
+  min-height: max(44px, 2.8em);
+}
+.admin label {
+  min-width: 0;
+}
+.admin input[type='range'] {
+  height: max(44px, 2.6em);
+  min-width: 0;
+  touch-action: pan-y;
+}
+.admin aside,
+.admin > section,
+.logs > div {
+  overscroll-behavior: contain;
+}
+.admin > section {
+  min-width: 0;
+  scroll-padding: 6em 0;
+}
+.fields:not(.volumes) {
+  grid-template-columns: repeat(auto-fit, minmax(min(17.3em, 100%), 1fr));
+  gap: 0.95em 1.5em;
+}
+.numeric > b {
+  display: block;
+  margin-bottom: 0.4em;
+}
+.stepper,
+.keypad {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.55fr 1fr 1fr;
+  gap: 0.28em;
+}
+.stepper button,
+.admin .keypad button {
+  padding: 0.28em;
+  min-width: 0;
+  min-height: max(44px, 2.8em);
+  margin: 0;
+}
+.admin .stepper button {
+  background: #fff9ec;
+}
+.admin .stepper button.value {
+  background: #dce7c7;
+  font-size: 1.08em;
+  min-height: initial;
+  min-width: 3em;
+  color: #163d2c;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+.admin .amount .stepper {
+  width: 18em;
+}
+.admin .amount {
+  align-items: end;
+}
+
+.adjust .numeric button {
+  margin-top: 0;
+}
+.admin .dialog {
+  width: min(29em, 92vw);
+  padding: 1.6em;
+  font-size: 1.05em;
+}
+.admin .dialog h2 {
+  font-size: 1.4em;
+}
+.admin .dialog > button {
+  margin: 0.4em;
+  min-width: 6em;
+}
+.admin output {
+  background: #fff9e5;
+  display: block;
+  font-size: 1.7em;
+  font-weight: 900;
+  border: 0.08em solid #325f47;
+  border-radius: 0.28em;
+  margin: 0.55em 0;
+}
+.keypad {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.56em;
+  margin-bottom: 0.75em;
+}
+.admin .keypad button {
+  font-size: 1.15em;
+  background: #fffaef;
+}
+.admin .presets button[aria-pressed='true'] {
+  background: #1b523f;
+  color: #fff9d9;
+}
+.device .row {
+  margin-top: 0;
+}
+.measures {
+  display: flex;
+  justify-content: space-evenly;
+  background: #ffeaba;
+  border-block: 1px solid #b08a4b;
+  padding: 0.4em;
+}
+.measures b {
+  font-size: 1.63em;
+  color: #9c3523;
+  margin-left: 0.3em;
+}
+.touch-lab {
+  padding: 0.9em 1em 1em;
+  margin: 0.85em 0;
+  border-radius: 0.6em;
+  background: #123d34 url(/grain.svg);
+  color: #ffefc9;
+}
+.lab-top,
+.lab-pads {
+  display: grid;
+  align-items: stretch;
+  gap: 0.7em;
+}
+.lab-top {
+  grid-template-columns: 1fr 1fr 1fr;
+  margin-bottom: 0.75em;
+  align-items: center;
+  text-align: center;
+}
+.lab-top strong {
+  color: #ffdc7e;
+  font-size: 1.24em;
+}
+.lab-top button {
+  color: #183f34;
+  background: #fbe5ab;
+}
+.lab-top span {
+  border: 1px dashed #f1c47d;
+  padding: 0.55em;
+}
+.lab-pads {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.admin .lab-pads button {
+  background: var(--team);
+  color: var(--on-team);
+  border: 0.12em solid #f8deb1;
+  display: grid;
+  align-content: center;
+  gap: 0.5em;
+  min-height: 17dvh;
+  padding: 0.4em;
+  overflow-wrap: anywhere;
+  transform: none;
+}
+.lab-pads b {
+  font-size: 1.45em;
+}
+.lab-pads button.contact {
+  box-shadow:
+    inset 0 0 0 0.2em #ffdf79,
+    0 0 0.52em #ffc250;
+  filter: brightness(1.2);
+}
+.logs {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 0.85em;
+  user-select: text;
+}
+.logs > div {
+  height: 10em;
+  overflow: auto;
+  background: #fff9e9;
+  border: 1px solid #b5925e;
+  padding: 0 0.7em 0.5em;
+  font-size: 0.88em;
+  font-variant-numeric: tabular-nums;
+}
+.logs b {
+  display: block;
+  position: sticky;
+  top: 0;
+  padding: 0.4em 0;
+  border-bottom: 1px dashed #b29c71;
+  color: #9a3021;
+  background: #fff9e9;
+}
+.logs div div {
+  margin-top: 0.32em;
+}
+@media (max-width: 900px) {
+  .admin {
+    grid-template-columns: 10.7em 1fr;
+  }
+  .admin aside {
+    padding: 0.75em 0.4em;
+  }
+  .adminTop {
+    padding: 0.38em 0.65em;
+  }
+  .admin .fields.volumes {
+    grid-template-columns: 1fr;
+  }
+  .logs {
+    grid-template-columns: 1fr;
+  }
+  .admin .presets {
+    flex-wrap: wrap;
+  }
+}
+
+.stepper.compact {
+  grid-template-columns: 1fr 1.65fr 1fr;
+}
+.contact-ring {
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  font-size: 0.95em;
+  display: grid;
+  place-items: center;
+  height: 2.55em;
+  min-width: 2.55em;
+  padding: 0.1em;
+  border-radius: 100%;
+  color: #fffce4;
+  background: #153629df;
+  border: 0.19em solid #ffcb6a;
+  box-shadow:
+    0 0 0 0.13em #233622,
+    0 0.2em 0.45em #0005;
+  z-index: 4;
+}
+
+.admin button,
+.admin summary {
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.admin .transaction summary {
+  font: inherit;
+  color: var(--pine);
+  padding: 0.65em 0;
+}
+.transaction code {
+  display: block;
+  max-width: 23em;
+  overflow-wrap: anywhere;
+  color: #873525;
+}
+
+.admin .lab-pads button.contact {
+  align-content: space-between;
+  padding-block: 0.55em;
+}
+.admin .lab-pads button.contact b {
+  font-size: 1.21em;
+}

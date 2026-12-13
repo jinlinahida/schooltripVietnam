@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>越南奇旅 · 希沃触屏现场速查</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;color:#263b32;background:#f5ebd5;font:clamp(17px,1.42vw,22px)/1.6 "Microsoft YaHei",sans-serif}
+    header,footer{background:#174b3b;color:#fff2d3;border-bottom:4px solid #e4b65b}
+    main,.bar,footer>div{width:min(92%,1430px);margin:auto}
+    .bar,nav,footer>div{display:flex;align-items:center;gap:.4em 1.3em;flex-wrap:wrap}
+    .bar{padding:1em 0}.brand{font:bold 1.32em Georgia,serif;color:#ffd575}
+    h1,h2,p,figure{margin:0}h1{font-size:1.4em}a{color:#18513f;font-weight:bold;text-underline-offset:.3em}
+    a{display:inline-flex;align-items:center;min-height:48px}
+    .play{margin-left:auto;color:#1c4133;background:#ffd474;padding:.5em 1em;text-decoration:none;border-radius:.25em;box-shadow:0 3px #b87831}
+    nav{border-bottom:2px solid #315c46;padding:.4em 0;gap:.4em 1.6em}
+    section{padding:1.3em 0 1.6em;border-bottom:1px dashed #997e51}
+    h2{font-size:1.45em;color:#963626;margin-bottom:.6em;line-height:1.3}
+    h2 span{font:bold 1.2em Georgia,serif;color:#a47129;margin-right:.5em}
+    .spread{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:2em}
+    .spread>*,.checks>*{min-width:0}b{color:#943323}
+    ol,ul{padding-left:1.35em;margin:.3em 0}li{margin:.4em 0}li::marker{color:#993929;font-weight:bold}
+    figure a{display:block}
+    img{display:block;width:100%;border:4px solid #fff5d9;box-shadow:0 .2em .8em #55391c33}
+    figcaption{font-size:.87em;color:#415d52;margin-top:.5em}
+    aside{padding:.72em 1.1em;background:#fff9e6;border-left:5px solid #b43c32;margin-top:1em}
+    details{margin-top:1em;background:#fff9e6}
+    summary,label,a{touch-action:manipulation}
+    summary{cursor:pointer;background:#315c46;color:#fff5d9;font-weight:bold;padding:.65em 1em;min-height:48px}
+    output{display:inline-block;color:#ffdb8c;margin-left:1em}
+    .checks{display:grid;grid-template-columns:repeat(2,1fr);gap:0 1.4em;padding:.5em 1em}
+    label{cursor:pointer;display:flex;align-items:center;gap:.7em;padding:.7em 0;border-bottom:1px solid #ddcda9;min-height:55px}
+    input{flex:0 0 auto;width:1.35em;height:1.35em;font-size:inherit;accent-color:#315c46}
+    details p{padding:.5em 1em 1em;font-size:.92em}
+    footer>div{padding:1em 0;justify-content:space-between}footer a{color:#ffd575}
+    @media(max-width:840px){.spread,.checks{grid-template-columns:1fr;gap:.7em}nav{gap:.3em 1em}.play{margin-left:0}.bar{gap:.7em}h1{font-size:1.2em}}
+    @media print{body{font-size:11pt}nav,.play,footer{display:none}header,.brand{background:none;color:#263b32}section,details{break-inside:avoid}summary{background:none;color:#263b32}output{display:none}}
+  </style>
+</head>
+<body id="top">
+<header><div class="bar"><strong class="brand">VIETNAM QUEST</strong><h1>越南奇旅 · 希沃触屏速查</h1><a class="play" href="http://127.0.0.1:18180/">打开本机游戏 →</a></div></header>
+<main>
+  <nav aria-label="操作流程"><a href="#open">开场准备</a><a href="#device">设备检测</a><a href="#setup">站位登记</a><a href="#play">抢答与作答</a><a href="#staff">场控</a><a href="#task">任务卡</a><a href="#stock">实物登记</a><a href="#close">交班与故障</a></nav>
+  <section id="open">
+    <h2><span>01</span>先启动本机服务，再打开游戏</h2>
+    <div class="spread">
+      <figure><a href="screens/home.jpg"><img src="screens/home.jpg" alt="欢迎海报，右上角有管理、声音和全屏入口"></a><figcaption>点图可放大查看，浏览器返回即可继续阅读。各图为不同场次的演示。</figcaption></figure>
+      <div>
+        <p><b>学校允许启动程序的 Windows x64 设备</b>，把便携包复制到一体机，完整解压，双击 Start.cmd，保持服务窗口开启。</p>
+        <p><b>其他环境</b>请让设备管理员将静态包里的 dist 设为获准本机服务的根目录。不要直接双击游戏的 index.html。</p>
+        <ol>
+          <li>如未自动打开，点本页上方“打开本机游戏”。请沿用原浏览器配置和 127.0.0.1:18180 地址，保留一个比赛页。</li>
+          <li>点首页齿轮，核对完整题库 80 道，分别试听音乐、音效、语音，清点库存。全屏后检查屏幕下沿。</li>
+          <li>断开外网重启服务和彩排。完整彩排请用单独的浏览器配置，以免写进正式统计。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section id="device">
+    <h2><span>02</span>四人试按，核对触点和锁定顺序</h2>
+    <div class="spread">
+      <figure><a href="screens/device.jpg"><img src="screens/device.jpg" alt="设备检测的四个触区、触点、顺序和锁定反馈"></a><figcaption>图为 Chrome 触摸仿真，实际点数、延迟和驱动表现须在现场验证。</figcaption></figure>
+      <div>
+        <p>首页齿轮 → <b>设备检测</b>。全员松手后点“重新检测”。这里只测试输入，不会计分或分配任务。</p>
+        <ol>
+          <li>只在下方测试区按住，看“当前触摸点”“实测峰值”、触点编号和位置。浏览器声明上限不能代替实测。</li>
+          <li>对照日志序号与唯一锁定者。最新事件在前。每次试抢前点“重新开放”，仍按住的手指不会自动获胜。</li>
+          <li>如出现 pointercancel，检查对应触点已消失并能再次抢答。若没有出现，请记录为未观察到。</li>
+        </ol>
+      </div>
+    </div>
+    <details id="trial">
+      <summary>展开或收起十项实机检查表 <output aria-live="polite">已核对 0 / 10</output></summary>
+      <div class="checks">
+        <label><input type="checkbox">1　单人按下、移动、松开，点数从 0 到 1 再回 0，编号一致。</label>
+        <label><input type="checkbox">2　两人各按一区，同时看见 2 个编号，只有一人锁定。</label>
+        <label><input type="checkbox">3　三人各按一区，同时有 3 点，变换按下次序可更换首位。</label>
+        <label><input type="checkbox">4　四区同时按住有 4 点，锁定者与首个有效事件一致。</label>
+        <label><input type="checkbox">5　同一区用两指，只能抢到一次，松开一指仍有接触。</label>
+        <label><input type="checkbox">6　暂不开放时长按，再由另一人重新开放，原指需松开重按。</label>
+        <label><input type="checkbox">7　快速连续触摸其他区，已锁定玩家保持不变。</label>
+        <label><input type="checkbox">8　从“区外滑入起点”拖入抢答区，不能抢到。</label>
+        <label><input type="checkbox">9　抢到后滑向模拟答案不交卷。抢答指松开后，重新点答案才提交。</label>
+        <label><input type="checkbox">10　锁定后不松手，由另一人重新开放。其他空闲区可抢答，原指不自动锁定。</label>
+      </div>
+      <p>勾选仅供本页彩排参考，不写入游戏，也不自动判定硬件合格。请另行记录未通过的项目。</p>
+    </details>
+  </section>
+  <section id="setup">
+    <h2><span>03</span>登记人数，让每位玩家认准自己的位置</h2>
+    <div class="spread">
+      <figure><a href="screens/registration.jpg"><img src="screens/registration.jpg" alt="登记台选择人数、题量和触摸准备"></a></figure>
+      <div><ol>
+        <li>点“开始竞赛”，选择 2、3 或 4 人。由左到右站到相应编号前，人数改变要重新准备。</li>
+        <li>按队伍长度选快速 3 题、标准 5 题或加长 8 题。临时选择只影响本轮。</li>
+        <li>每人点一下自己底部的“触摸准备”，也可以由工作人员点“全员就绪”。看规则或直接开赛。</li>
+      </ol><aside>开赛前提醒大家先松手。看见“开放抢答”才碰自己的区域，抢到后要抬手再答。</aside></div>
+    </div>
+  </section>
+  <section id="play">
+    <h2><span>04</span>抢到后松手，再点一次公共答案</h2>
+    <div class="spread">
+      <figure><a href="screens/buzz.jpg"><img src="screens/buzz.jpg" alt="抢答成功后的玩家标记、作答倒计时和公共选项"></a></figure>
+      <div>
+        <p>听音题先听完。系统按浏览器收到有效触摸的顺序锁定一人。提前按住、从旁边拖入、抢到后滑向答案都无效。</p>
+        <ol>
+          <li>提醒大家松手。<b>只有屏幕点名的玩家</b>可以重新触摸上方答案，现场人员负责监督。</li>
+          <li>默认抢答共 10 秒，抢到时冻结剩余抢答时间，每次作答最多 5 秒，抢答和作答合计最多 20 秒。</li>
+          <li>答错或作答超时不扣分，该玩家本题禁答，其余人可用剩余时间继续抢。答对默认加 100 分，解析默认 2 秒。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section id="staff">
+    <h2><span>05</span>右上角“场控”随时暂停</h2>
+    <div class="spread">
+      <figure><a href="screens/staff.jpg"><img src="screens/staff.jpg" alt="暂停后的场控面板及指定玩家按钮"></a></figure>
+      <div><ul>
+        <li>切出画面会暂停。返回后请全员松手，再点“继续比赛”。</li>
+        <li>开放抢答时可手动指定有资格的玩家，随后由该玩家自行选答案。连续出现触摸问题时，在比赛设置启用“人工指定”并保存，下一轮改为举手。</li>
+        <li>“结束本题”公布答案并按无人答对记录。“跳过本题”直接换题，不计入正确率。解析时可延长展示或进入下一题。</li>
+        <li>“提前结算”只统计已揭晓题。“重置比赛”放弃本轮。两项都需要再次确认。</li>
+      </ul></div>
+    </div>
+  </section>
+  <section id="task">
+    <h2><span>06</span>公布排名，全员参加实体挑战</h2>
+    <div class="spread">
+      <figure><a href="screens/mission.jpg"><img src="screens/mission.jpg" alt="混合委托上的生产组、循环组和委托编号"></a><figcaption>混合货运示例。按当场委托编号和分组交接。</figcaption></figure>
+      <div>
+        <p>同分并列，全员零分时不设冠军。点“领取货运任务”或等待自动发放。带大家读清委托编号和分组。</p>
+        <ul>
+          <li>生产组戴斗笠、打气球，由工作人员检查并封口。循环组领取预先充气的游戏道具。</li>
+          <li>全体用竹篮或托盘运输，归还循环道具，再到西贡纪念邮局盖章。交代清楚后点“下一批游客”。</li>
+        </ul>
+        <aside><b>发任务只增加待验数。</b> 实物验收和实体挑战完成各自单独登记。</aside>
+      </div>
+    </div>
+  </section>
+  <section id="stock">
+    <h2><span>07</span>按委托号登记实际验收</h2>
+    <div class="spread">
+      <figure><a href="screens/stock.jpg"><img src="screens/stock.jpg" alt="气球库存六项数量、运营模式与事务操作"></a></figure>
+      <div><ol>
+        <li>点齿轮 → 气球库存。初始备货或手动修正时，填调整后的实际数。用加减键，或点数值打开内置数字盘。</li>
+        <li>选“本次数量”，找到对应委托。实物合格才验收。未用的点“取消释放”，损坏的按所在库存项点“破损”。</li>
+        <li>实物送走后点“送往市集”。参加运输并完成的人数另点“确认实体完成”。每次登记都要核对数量再确认。</li>
+        <li>最近一笔误操作可撤销一次。暂停备货请切换到循环货运，已有的待验收单仍需处理。</li>
+      </ol></div>
+    </div>
+  </section>
+  <section id="close">
+    <h2><span>08</span>交班与故障</h2>
+    <ul>
+      <li><b>交班前</b>到活动统计导出 JSON，确认本机已保存。交接待验委托、实物数和运营模式。收场时先关闭游戏页，再关闭服务窗口。</li>
+      <li><b>多开页面</b>请回到原比赛页，原页已关才点“重新进入”。刷新原页可恢复最近的快照，关闭标签则无法保证恢复。</li>
+      <li><b>旧库存看似丢失</b>先核对浏览器及配置、地址和端口。异常数据先导出再处理。不要清除站点数据或用默认数覆盖实物账。</li>
+      <li><b>画面或发音缺失</b>检查题库和音量，确认资源完整解压。设备或服务异常时联系学校管理员。</li>
+    </ul>
+  </section>
+</main>
+<footer><div><strong>高一18班　·　LỚP 10A18　·　触屏版 1.1.0</strong><a href="#top">回到页首 ↑</a></div></footer>
+<script>
+  const checklist = document.querySelector('.checks')
+  function updateCount() {
+    const count = checklist.querySelectorAll('input:checked').length
+    document.querySelector('output').textContent = '已核对 ' + count + ' / ' + checklist.querySelectorAll('input').length
+  }
+  checklist.addEventListener('change', updateCount)
+  window.addEventListener('pageshow', updateCount)
+</script>
+</body>
+</html>
