@@ -1,3 +1,4 @@
+import { openAdmin } from '../tests/staff.ts'
 import { chromium } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 const out = process.env.SHOTS || 'test-results'
@@ -25,7 +26,7 @@ try {
   await page.goto(process.env.URL || 'http://127.0.0.1:18180/', { waitUntil: 'networkidle' })
   await page.evaluate(() => document.fonts.ready)
   await shot('home')
-  await tap('工作人员管理')
+  await openAdmin(page)
   await shot('admin')
   await tap('设备检测')
   await shot('device')

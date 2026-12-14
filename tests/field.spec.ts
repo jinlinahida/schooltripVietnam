@@ -1,3 +1,4 @@
+import { openAdmin } from './staff'
 import { readFileSync } from 'node:fs'
 import { test, expect, type Page, type Locator } from '@playwright/test'
 import bank from '../public/questions.json' with { type: 'json' }
@@ -151,7 +152,7 @@ test('图题、触摸准备、暂停、排名、混合委托与重载', async ({
   await p.reload({ waitUntil: 'networkidle' })
   await expect(p.getByText('混合货运', { exact: true })).toBeVisible()
   expect((await stock(p)).log).toHaveLength(1)
-  await btn(p, '工作人员管理').tap()
+  await openAdmin(p)
   await shot(p, 'admin')
   await btn(p, '气球库存').tap()
   await shot(p, 'stock')
@@ -213,7 +214,7 @@ test('正式全题库资源、设置、全程无外部访问', async ({ page: p 
     if (!r.url().startsWith('http://127.0.0.1:18180/')) outside.push(r.url())
   })
   await visit(p)
-  await btn(p, '工作人员管理').tap()
+  await openAdmin(p)
   await expect(p.getByText(/检查通过 80 道，排除 0 道。本地资源无缺失/)).toBeVisible()
   await shot(p, 'defaults')
   await btn(p, '试听音乐').tap()
@@ -285,7 +286,7 @@ test('缺失的听力和插画自动排除，坏题不能开赛', async ({ page:
   await p.route('**/audio/vi1.wav', (r) => r.abort())
   await p.route('**/art/hoian.png', (r) => r.abort())
   await visit(p, ['V401', 'V501', 'V101'])
-  await btn(p, '工作人员管理').tap()
+  await openAdmin(p)
   await expect(p.getByText(/检查通过 1 道，排除 2 道/)).toBeVisible()
   await expect(p.getByText(/可用题量不足/)).toBeVisible()
   await btn(p, '关闭管理').tap()
@@ -360,7 +361,7 @@ test('四种大屏尺寸、普通题与选项触摸', async ({ page: p }) => {
 test('待机唤醒、规则延后生效、并列冠军与手动重置', async ({ page: p }) => {
   await p.clock.install()
   await visit(p, ['V101', 'V102'], 2)
-  await btn(p, '工作人员管理').tap()
+  await openAdmin(p)
   await setNumber(p, '待机秒数（0 关闭）', 2)
   await btn(p, '保存设置').tap()
   await p.clock.fastForward(9000)
@@ -372,7 +373,7 @@ test('待机唤醒、规则延后生效、并列冠军与手动重置', async ({
   await p.clock.fastForward(710)
   await phase(p, 'ANSWERING_OPEN')
   await btn(p, '场控暂停').tap()
-  await btn(p, '工作人员管理').tap()
+  await openAdmin(p)
   await setNumber(p, '答对得分', 200)
   await btn(p, '保存设置').tap()
   await btn(p, '继续比赛').tap()

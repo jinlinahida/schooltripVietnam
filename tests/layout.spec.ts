@@ -1,3 +1,4 @@
+import { openAdmin } from './staff'
 import { test, expect, type Page } from '@playwright/test'
 import { defaults } from '../src/game'
 import bank from '../public/questions.json' with { type: 'json' }
@@ -213,7 +214,7 @@ test.describe('系统缩放与极端排版', () => {
           el.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })),
         ),
     ).toBe(false)
-    await tap(p, '工作人员管理')
+    await openAdmin(p)
     const area = p.locator('.admin>section')
     expect(await area.evaluate((el) => getComputedStyle(el).touchAction)).toBe('auto')
     const cdp = await context.newCDPSession(p)
@@ -230,7 +231,7 @@ test.describe('系统缩放与极端排版', () => {
     await expect.poll(() => area.evaluate((el) => el.scrollTop)).toBeGreaterThan(50)
     await p.locator('.volumes input').last().tap()
     await tap(p, '保存设置')
-    await tap(p, '工作人员管理')
+    await openAdmin(p)
     await tap(p, '设备检测')
     await expect(p.locator('.lab-pads button')).toHaveCount(16)
     expect(await p.locator('.touch-lab').evaluate((el) => getComputedStyle(el).touchAction)).toBe('none')

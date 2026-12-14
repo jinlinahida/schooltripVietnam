@@ -1,3 +1,4 @@
+import { openAdmin } from './staff'
 import { test, expect } from '@playwright/test'
 
 // Advance the browser clock only. Use normal rendered controls and the production question bank.
@@ -5,7 +6,7 @@ test('100 轮浏览器连续运营与自动耗尽库存', async ({ page }) => {
   test.setTimeout(900000)
   await page.clock.install()
   await page.goto('/', { waitUntil: 'networkidle' })
-  await page.getByRole('button', { name: '工作人员管理' }).tap()
+  await openAdmin(page)
   await expect(page.getByText(/检查通过 80 道/)).toBeVisible()
   await page
     .locator('.volumes input')

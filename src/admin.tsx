@@ -11,8 +11,10 @@ import {
   Volume2,
   Check,
   ScanLine,
+  KeyRound,
 } from 'lucide-react'
 import { categories, defaults, ranges, validSettings } from './game'
+import { PasswordDialog } from './PasswordDialog'
 import { Device } from './device'
 import { Presets } from './arena'
 import { Brand, Modal, type Props } from './ui'
@@ -593,46 +595,71 @@ function Stats({ app }: Props) {
     </>
   )
 }
+// This component is unmounted on every exit. Never restore access from a snapshot.
 export function Admin({ app }: Props) {
+  const [verified, setVerified] = useState(false)
+  if (!verified) return <PasswordDialog cancel={app.manage} success={() => setVerified(true)} />
+  return <Dashboard app={app} />
+}
+
+function Dashboard({ app }: Props) {
+  const [changing, setChanging] = useState(false)
   const [tab, change] = useState(0)
   const Page = [Settings, Inventory, Log, Stats, Device][tab]
   return (
-    <div className="admin">
-      <aside>
-        <Brand />
-        <h1>工作人员管理</h1>
-        {['比赛设置', '气球库存', '库存流水', '活动统计', '设备检测'].map((name, i) => {
-          const Icon = [SlidersHorizontal, Package, History, ChartColumn, ScanLine][i]
-          return (
-            <button
-              key={name}
-              aria-pressed={i === tab}
-              onClick={() => {
-                app.audio.stop()
-                change(i)
-              }}
-            >
-              <Icon />
-              {name}
-            </button>
-          )
-        })}
-        <div className="role">希沃同屏 · 本机存储</div>
-      </aside>
-      <section key={tab}>
-        <div className="adminTop">
-          <span>
-            <Volume2 /> {app.muted ? '本窗口音乐和音效已静音' : '越南奇旅 · 高一18班'}
-          </span>
-          <button className="close" onClick={app.manage}>
-            <X />
-            关闭管理
-          </button>
-        </div>
-        <article>
-          <Page app={app} />
-        </article>
-      </section>
-    </div>
+    <>
+      <div className="admin" inert={changing}>
+        <aside>
+          <Brand />
+          <h1>工作人员管理</h1>
+          {['比赛设置', '气球库存', '库存流水', '活动统计', '设备检测'].map((name, i) => {
+            const Icon = [SlidersHorizontal, Package, History, ChartColumn, ScanLine][i]
+            return (
+              <button
+                key={name}
+                aria-pressed={i === tab}
+                onClick={() => {
+                  app.audio.stop()
+                  change(i)
+                }}
+              >
+                <Icon />
+                {name}
+              </button>
+            )
+          })}
+          <div className="role">希沃同屏 · 本机存储</div>
+        </aside>
+        <section key={tab}>
+          <div className="adminTop">
+            <span>
+              <Volume2 /> {app.muted ? '本窗口音乐和音效已静音' : '越南奇旅 · 高一18班'}
+            </span>
+            <div className="row">
+              <button onClick={() => setChanging(true)}>
+                <KeyRound /> 修改密码
+              </button>
+              <button className="close" onClick={app.manage}>
+                <X />
+                关闭管理
+              </button>
+            </div>
+          </div>
+          <article>
+            <Page app={app} />
+          </article>
+        </section>
+      </div>
+      {changing && (
+        <PasswordDialog
+          changing
+          cancel={() => setChanging(false)}
+          success={() => {
+            setChanging(false)
+            app.toast('管理密码已修改')
+          }}
+        />
+      )}
+    </>
   )
 }

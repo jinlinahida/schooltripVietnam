@@ -1,3 +1,4 @@
+import { openAdmin } from './staff'
 import { expect, test, type Page, type Locator } from '@playwright/test'
 import bank from '../public/questions.json' with { type: 'json' }
 import { defaults, type Settings } from '../src/game'
@@ -248,7 +249,7 @@ test('场控跳题和提前结算，未揭晓题不进入正确率', async ({ pa
   await expect(p.locator('.champ b:last-child')).toHaveText('100 分')
   await tap(p, '领取货运任务')
   await phase(p, 'MISSION_CARD')
-  await tap(p, '工作人员管理')
+  await openAdmin(p)
   await tap(p, '活动统计')
   await expect(p.locator('.admin tbody tr')).toHaveCount(1)
   const m = await p.evaluate(
@@ -293,7 +294,7 @@ test('Chrome 触摸仿真，检测页区分声明与实测，检测 16 键、移
   const cdp = await context.newCDPSession(p)
   await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 10 })
   await p.goto('/', { waitUntil: 'networkidle' })
-  await tap(p, '工作人员管理')
+  await openAdmin(p)
   await tap(p, '设备检测')
   const current = p.getByTestId('current'),
     peak = p.getByTestId('peak')
@@ -407,14 +408,14 @@ test('旧版已验库存与待发委托只迁移一次，数字盘、模式切�
     { ledger, id },
   )
   await p.goto('/', { waitUntil: 'networkidle' })
-  await tap(p, '工作人员管理')
+  await openAdmin(p)
   await tap(p, '气球库存')
   const read = () => p.evaluate(() => JSON.parse(localStorage.getItem('vq:stock')!).data)
   expect((await read()).balance.ready).toBe(1)
   expect((await read()).balance.tickets[id].pending).toBe(2)
   expect((await read()).log).toHaveLength(3)
   await p.reload({ waitUntil: 'networkidle' })
-  await tap(p, '工作人员管理')
+  await openAdmin(p)
   await tap(p, '气球库存')
   expect((await read()).log).toHaveLength(3)
   await tap(p, '循环货运')
@@ -505,7 +506,7 @@ test('后台触摸设置、快捷题量、无外网启动，断开所有请求�
   })
   await p.clock.install()
   await p.goto('/', { waitUntil: 'networkidle' })
-  await tap(p, '工作人员管理')
+  await openAdmin(p)
   await expect(p.getByText(/检查通过 80 道/)).toBeVisible()
   await expect(p.locator('.admin input:not([type=range],[type=checkbox])')).toHaveCount(0)
   await tap(p, '加长 8 题')
@@ -650,7 +651,7 @@ test('版本 2 暂停快照恢复后已用机会不补发，其余玩家共用�
 
 test('检测页同一批 16 个合成触点均能记录，取消后清空且不写入成绩', async ({ page: p }) => {
   await p.goto('/', { waitUntil: 'networkidle' })
-  await tap(p, '工作人员管理')
+  await openAdmin(p)
   await tap(p, '设备检测')
   const contacts = (action: 'down' | 'cancel') =>
     Array.from({ length: 16 }, (_, i): Point => [

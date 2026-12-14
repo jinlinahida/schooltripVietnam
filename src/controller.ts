@@ -1,5 +1,6 @@
 import { draw, fresh, readyToStart, left, live, reduce, type Event, type Question } from './game'
 import { TouchGate, contact, capture } from './touch'
+import { staffKey } from './staffPin'
 import { Records } from './storage'
 import { Media } from './media'
 export class Controller {
@@ -56,7 +57,14 @@ export class Controller {
     })
     window.addEventListener('blur', this.blur)
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) this.blur()
+      if (document.hidden) {
+        this.closeManagement()
+        this.blur()
+      }
+    })
+    window.addEventListener('pagehide', this.closeManagement)
+    window.addEventListener('storage', (event) => {
+      if (event.key === staffKey || event.key === null) this.closeManagement()
     })
     window.addEventListener('focus', () => {
       this.visible = true
@@ -139,6 +147,11 @@ export class Controller {
       this.notice = ''
       this.update()
     }
+    if (this.admin && now - this.lastAction >= 120_000) {
+      this.closeManagement()
+      this.toast('长时间未操作，已退出管理')
+      return
+    }
     if (!this.records.master || this.error || this.admin || g.paused || this.records.problems.length)
       return
     if (g.phase === 'IDLE') {
@@ -210,7 +223,11 @@ export class Controller {
     this.audio.fx('open')
     this.update()
   }
+  private closeManagement = () => {
+    if (this.admin) this.manage()
+  }
   manage = () => {
+    this.lastAction = performance.now()
     this.audio.stop()
     if (!this.admin) {
       this.configAtOpen = this.records.config
