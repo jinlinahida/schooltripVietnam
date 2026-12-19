@@ -9,6 +9,12 @@ const tap = (p: Page, name: string) => button(p, name).tap()
 const phase = async (p: Page, stage: string) => expect(p.locator('main.' + stage)).toBeVisible()
 const station = (p: Page, n: number) => p.locator('.station').nth(n)
 const key = (p: Page, player: number, index: number) => station(p, player).locator('button').nth(index)
+// The final key unmounts on pointerdown. Do not retry against the next screen's console.
+async function preparePlayer(p: Page, player: number, letter: number) {
+  const box = await key(p, player, letter).boundingBox()
+  if (!box) throw Error('未找到登记控制台')
+  await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2)
+}
 async function solution(p: Page) {
   const g = await round(p)
   const q = g.deck[g.index]
@@ -529,8 +535,10 @@ test('后台触摸设置、快捷题量、无外网启动，断开所有请求�
   })
   await tap(p, '开始竞赛')
   await tap(p, '快速 3 题')
-  for (let i = 0; i < 3; i++) await key(p, i, 0).tap()
-  await tap(p, '跳过规则，直接开赛')
+  for (let i = 0; i < 3; i++) await preparePlayer(p, i, 0)
+  await phase(p, 'RULES')
+  await p.clock.fastForward(3100)
+  await phase(p, 'COUNTDOWN')
   await p.clock.fastForward(2100)
   await context.setOffline(true)
   for (let i = 0; i < 3; i++) {
@@ -678,4 +686,28 @@ test('检测页同一批 16 个合成触点均能记录，取消后清空且不�
       Object.keys(localStorage).filter((k) => k.startsWith('vq:match:') || k === 'vq:stock'),
     ),
   ).toEqual([])
+})
+
+test('双人自动规则页返回后不会开赛，重新登记后自动倒计时', async ({ page: p }) => {
+  await p.clock.install()
+  await p.goto('/', { waitUntil: 'networkidle' })
+  await tap(p, '开始竞赛')
+  await tap(p, '2 人竞赛')
+  await preparePlayer(p, 0, 0)
+  await preparePlayer(p, 0, 1)
+  await p.clock.fastForward(4000)
+  await phase(p, 'PLAYER_SETUP')
+  await preparePlayer(p, 1, 1)
+  await phase(p, 'RULES')
+  await tap(p, '返回设置')
+  await p.clock.fastForward(4000)
+  await phase(p, 'PLAYER_SETUP')
+  await tap(p, '3 人竞赛')
+  await tap(p, '2 人竞赛')
+  await key(p, 1, 2).tap()
+  await preparePlayer(p, 0, 0)
+  await p.clock.fastForward(2000)
+  await phase(p, 'RULES')
+  await p.clock.fastForward(1100)
+  await phase(p, 'COUNTDOWN')
 })

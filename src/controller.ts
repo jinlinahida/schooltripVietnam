@@ -164,7 +164,11 @@ export class Controller {
       }
       return
     }
-    if (!live(g) && g.phase !== 'FINAL_RESULT') return
+    if (g.phase === 'RULES' && g.deadline && this.visible && this.loaded && now >= g.deadline) {
+      this.start()
+      return
+    }
+    if (!live(g) && g.phase !== 'FINAL_RESULT' && !(g.phase === 'RULES' && g.deadline)) return
     if (now >= g.deadline) this.send({ type: 'TICK' })
     if (g !== this.game) return
     const second = Math.ceil(left(g, now) / 1000)
@@ -267,6 +271,7 @@ export class Controller {
       this.records.matches.slice(0, 30).flatMap((m) => m.questions),
     )
     if (deck.length < s.count) {
+      this.send({ type: 'BACK' })
       this.toast('当前类别仅有 ' + deck.length + ' 道可用题，请调整题量或类别')
       return
     }
@@ -318,7 +323,7 @@ export class Controller {
           if (this.game === g) this.send({ type: ok ? 'AUDIO_END' : 'AUDIO_FAIL' })
         })
       }
-      if (g.ready.length > old.ready.length && g.phase === 'PLAYER_SETUP') this.audio.fx('open')
+      if (g.ready.length > old.ready.length && old.phase === 'PLAYER_SETUP') this.audio.fx('open')
       if (g.answers.length > old.answers.length && g.winners[g.index] == null) {
         this.audio.fx('wrong')
       }

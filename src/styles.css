@@ -466,6 +466,14 @@ header > * {
   font-size: 1rem;
   padding: 0.65em 0.25em;
 }
+.auto-start {
+  color: var(--red);
+  font-size: 1.5rem;
+  font-weight: 900;
+  text-align: center;
+  line-height: 2.25;
+  font-variant-numeric: tabular-nums;
+}
 .rulelist {
   text-align: left;
   margin-bottom: 1rem;

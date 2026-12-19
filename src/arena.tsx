@@ -151,7 +151,7 @@ export function Setup({ app }: Props) {
           ? '正在检查本地题库与语音…'
           : ok
             ? '全员就绪，准备出发！'
-            : '认准自己的颜色，轻触任意字母准备'}
+            : '各按自己的字母键，全员就绪后自动开赛'}
         <span>
           {g.ready.length} / {c.players} 就绪
         </span>

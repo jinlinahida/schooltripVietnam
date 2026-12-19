@@ -289,6 +289,19 @@ describe('大屏触控', () => {
     gate.clear()
     expect(gate.active.size).toBe(0)
   })
+  it.each([2, 3, 4])('%i 人逐个确认后自动展示规则三秒，返回或失焦取消自动开赛', (players) => {
+    let g = reduce(fresh(), { type: 'SETUP', config: { ...defaults, players } }, 0)
+    for (let i = 0; i < players; i++) {
+      expect(g.phase).toBe('PLAYER_SETUP')
+      g = step(g, 'READY', 100, i)
+      expect(step(g, 'READY', 200, i)).toBe(g)
+    }
+    expect(g.phase).toBe('RULES')
+    expect(left(g, 3099)).toBe(1)
+    expect(left(g, 3100)).toBe(0)
+    expect(step(g, 'BACK').deadline).toBe(0)
+    expect(step(g, 'PAUSE').deadline).toBe(0)
+  })
   it('未准备不能开赛，改人数重置准备，预设不改变默认题数', () => {
     let g = step(reduce(fresh(), { type: 'SETUP', config: defaults }, 0), 'READY', 1, 0)
     expect(step(g, 'RULES')).toBe(g)

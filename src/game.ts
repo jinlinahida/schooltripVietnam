@@ -279,6 +279,8 @@ export function reduce(g: Game, e: Event, now: number): Game {
     }
     return e.type === 'RESUME' ? resumed : reduce(resumed, e, now)
   }
+  // Leaving automatic rules hands control back to the host.
+  if (e.type === 'PAUSE' && p === 'RULES' && g.deadline) return { ...g, deadline: 0 }
   if (e.type === 'PAUSE' && (live(g) || p === 'FINAL_RESULT'))
     return {
       ...g,
@@ -297,8 +299,10 @@ export function reduce(g: Game, e: Event, now: number): Game {
         return { ...g, ready: e.n === c.players ? g.ready : [], config: { ...c, players: e.n } }
       break
     case 'READY':
-      if (p === 'PLAYER_SETUP' && whole(e.n, c.players - 1) && !g.ready.includes(e.n))
-        return { ...g, ready: [...g.ready, e.n] }
+      if (p === 'PLAYER_SETUP' && whole(e.n, c.players - 1) && !g.ready.includes(e.n)) {
+        const next = { ...g, ready: [...g.ready, e.n] }
+        return readyToStart(next) ? { ...next, phase: 'RULES', deadline: now + 3000 } : next
+      }
       break
     case 'READY_ALL':
       if (p === 'PLAYER_SETUP') return { ...g, ready: Array.from({ length: c.players }, (_, i) => i) }
@@ -310,7 +314,7 @@ export function reduce(g: Game, e: Event, now: number): Game {
       if (p === 'PLAYER_SETUP' && readyToStart(g)) return { ...g, phase: 'RULES' }
       break
     case 'BACK':
-      if (p === 'RULES') return { ...g, phase: 'PLAYER_SETUP' }
+      if (p === 'RULES') return { ...g, phase: 'PLAYER_SETUP', deadline: 0 }
       break
     case 'START':
       if (

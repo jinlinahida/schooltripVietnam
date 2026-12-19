@@ -117,6 +117,7 @@ export function Home({ app }: Props) {
 }
 export function Rules({ app }: Props) {
   const c = app.game.config
+  const seconds = Math.ceil(left(app.game, performance.now()) / 1000)
   return (
     <section className="stage rules">
       <div className="paper register">
@@ -149,9 +150,15 @@ export function Rules({ app }: Props) {
             )
           })}
         </div>
-        <Primary disabled={!app.loaded} onClick={app.start}>
-          {app.loaded ? '准备开赛' : '正在检查本地资源…'}
-        </Primary>
+        {app.game.deadline ? (
+          <div className="auto-start" role="status">
+            {seconds ? seconds + ' 秒后自动开赛' : '正在准备题目…'}
+          </div>
+        ) : (
+          <Primary disabled={!app.loaded} onClick={app.start}>
+            {app.loaded ? '准备开赛' : '正在检查本地资源…'}
+          </Primary>
+        )}
       </div>
       <Mascot pose="host" className="side" />
     </section>

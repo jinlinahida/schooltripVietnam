@@ -11,6 +11,12 @@ const phase = async (p: Page, name: string) =>
   expect(p.locator('main')).toHaveClass(new RegExp('\\b' + name + '\\b'))
 const pad = (p: Page, n: number) => p.locator('.station').nth(n)
 const key = (p: Page, player: number, n: number) => pad(p, player).locator('button').nth(n)
+// The final key unmounts on pointerdown. Do not retry against the next screen's console.
+async function preparePlayer(p: Page, player: number, letter: number) {
+  const box = await key(p, player, letter).boundingBox()
+  if (!box) throw Error('未找到登记控制台')
+  await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2)
+}
 const pointer = async (el: Locator, type: string, pointerId: number, primary = false) =>
   el.dispatchEvent(type, {
     pointerId,
@@ -114,12 +120,13 @@ test('图题、触摸准备、暂停、排名、混合委托与重载', async ({
   await btn(p, '开始竞赛').tap()
   await expect(btn(p, '查看规则')).toBeDisabled()
   await shot(p, 'registration')
-  for (let i = 0; i < 4; i++) await key(p, i, i).tap()
-  await expect(p.getByText('已就绪')).toHaveCount(4)
+  for (let i = 0; i < 3; i++) await key(p, i, i).tap()
+  await expect(p.getByText('已就绪')).toHaveCount(3)
   await shot(p, 'setup')
-  await btn(p, '查看规则').tap()
+  await preparePlayer(p, 3, 3)
+  await phase(p, 'RULES')
   await shot(p, 'rules')
-  await btn(p, '准备开赛').tap()
+  await phase(p, 'COUNTDOWN')
   await pointer(key(p, 0, 1), 'pointerdown', 6, true)
   await shot(p, 'count')
   await phase(p, 'ANSWERING_OPEN')
