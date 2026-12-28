@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   X,
   SlidersHorizontal,
@@ -12,6 +12,7 @@ import {
   Check,
   ScanLine,
   KeyRound,
+  Upload,
 } from 'lucide-react'
 import { categories, defaults, ranges, validSettings } from './game'
 import { PasswordDialog } from './PasswordDialog'
@@ -96,6 +97,75 @@ function Numeric({
             确定
           </button>
         </Modal>
+      )}
+    </div>
+  )
+}
+function MusicFile({ app }: Props) {
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+  const pending = useRef<AbortController | null>(null)
+  useEffect(() => () => pending.current?.abort(), [])
+
+  const run = async (action: (signal: AbortSignal) => Promise<void>, success: string) => {
+    if (pending.current) return
+    const operation = new AbortController()
+    pending.current = operation
+    setBusy(true)
+    setError('')
+    setMessage('')
+    try {
+      await action(operation.signal)
+      if (!operation.signal.aborted) setMessage(success)
+    } catch (e) {
+      if (!operation.signal.aborted) setError(e instanceof Error ? e.message : '音乐操作失败，请重试')
+    } finally {
+      if (!operation.signal.aborted) {
+        pending.current = null
+        setBusy(false)
+      }
+    }
+  }
+  const unavailable = busy || app.audio.musicLoading
+  return (
+    <div className="music-file">
+      <p className="music-current">
+        当前音乐：<b title={app.audio.musicName || '默认配乐'}>{app.audio.musicName || '默认配乐'}</b>
+        {app.audio.musicLoading && '（读取中…）'}
+      </p>
+      <div className="music-file-actions">
+        <label className={'music-upload' + (unavailable ? ' disabled' : '')}>
+          <Upload />
+          导入背景音乐
+          <input
+            type="file"
+            accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac"
+            aria-label="导入背景音乐"
+            disabled={unavailable}
+            onChange={(e) => {
+              const file = e.currentTarget.files?.[0]
+              e.currentTarget.value = ''
+              if (file)
+                void run((signal) => app.audio.importMusic(file, signal), '音乐已导入，可点击试听音乐')
+            }}
+          />
+        </label>
+        <button
+          disabled={unavailable || (!app.audio.hasStoredMusic && !app.audio.musicWarning)}
+          onClick={() => void run((signal) => app.audio.resetMusic(signal), '已恢复默认音乐')}
+        >
+          恢复默认音乐
+        </button>
+      </div>
+      <p>支持浏览器可解码的 MP3、WAV、M4A、OGG 等音频，最大 20 MB、最长 10 分钟。</p>
+      <p>导入后立即生效并保存在本机浏览器；开启背景音乐后自动循环。可用下方按钮试听。</p>
+      {busy && <p role="status">正在处理音乐…</p>}
+      {message && <p role="status">{message}</p>}
+      {(error || app.audio.musicWarning) && (
+        <p className="warning" role="alert">
+          {error || app.audio.musicWarning}
+        </p>
       )}
     </div>
   )
@@ -193,6 +263,8 @@ function Settings({ app }: Props) {
             ? '异常资源 ' + app.failed.join('、')
             : '本地资源无缺失。'}
       </p>
+      <h3>背景音乐</h3>
+      <MusicFile app={app} />
       <h3>独立音量</h3>
       <div className="fields volumes">
         {(

@@ -15,7 +15,7 @@ test('100 轮浏览器连续运营与自动耗尽库存', async ({ page }) => {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, '0')
       input.dispatchEvent(new Event('input', { bubbles: true }))
     })
-  await page.getByLabel('背景音乐').uncheck()
+  await page.getByRole('checkbox', { name: '背景音乐', exact: true }).uncheck()
   await page.getByLabel('游戏音效').uncheck()
   await page.getByRole('button', { name: '保存设置' }).click()
   await page.getByRole('button', { name: '开始竞赛' }).click()

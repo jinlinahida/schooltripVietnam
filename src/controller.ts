@@ -19,7 +19,7 @@ export class Controller {
   }
   records = new Records(this.update)
   game = this.records.restore() ?? fresh(this.records.config)
-  audio = new Media(this.records.config)
+  audio = new Media(this.records.config, this.update)
   bank: Question[] = []
   failed: string[] = []
   skipped = 0

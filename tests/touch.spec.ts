@@ -514,7 +514,7 @@ test('后台触摸设置、快捷题量、无外网启动，断开所有请求�
   await p.goto('/', { waitUntil: 'networkidle' })
   await openAdmin(p)
   await expect(p.getByText(/检查通过 80 道/)).toBeVisible()
-  await expect(p.locator('.admin input:not([type=range],[type=checkbox])')).toHaveCount(0)
+  await expect(p.locator('.admin input:not([type=range],[type=checkbox],[type=file])')).toHaveCount(0)
   await tap(p, '加长 8 题')
   await expect(button(p, '每轮题数')).toHaveText('8')
   await tap(p, '默认人数减1')

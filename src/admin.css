@@ -612,3 +612,52 @@
   opacity: 0.55;
   box-shadow: none;
 }
+
+.music-file {
+  padding: 0.9em 1em;
+  border: 1px solid #c3a873;
+  border-radius: 0.45em;
+  background: #fff9e9;
+}
+.music-file .music-current {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+.music-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65em;
+}
+.admin .music-upload {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  border: 0.08em solid #486555;
+  border-radius: 0.4em;
+  padding: 0.52em 1em;
+  background: #fffaf0;
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1.24;
+}
+.music-upload svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.admin .music-upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.music-upload:focus-within {
+  outline: 2px solid #205844;
+  outline-offset: 2px;
+}
+.music-upload.disabled {
+  opacity: 0.5;
+  cursor: default;
+}

@@ -1,6 +1,9 @@
 import { validQuestion, type Question, type Settings } from './game'
+import { deleteMusic, readMusic, saveMusic } from './musicStore'
 const cues = ['count', 'open', 'right', 'wrong', 'tick', 'reveal', 'win', 'mission', 'stamp'] as const
 type Cue = (typeof cues)[number]
+const maxMusicBytes = 20 * 1024 * 1024
+const maxMusicSeconds = 10 * 60
 export class Media {
   private ctx = new AudioContext()
   private buffers = new Map<string, AudioBuffer>()
@@ -12,9 +15,18 @@ export class Media {
   private settings: Settings
   private enabled = false
   private home = false
-  constructor(cfg: Settings) {
+  private customMusic?: AudioBuffer
+  musicName = ''
+  musicLoading = true
+  musicWarning = ''
+  hasStoredMusic = false
+  constructor(
+    cfg: Settings,
+    private onMusicChange: () => void = () => {},
+  ) {
     this.settings = cfg
     this.bg.connect(this.ctx.destination)
+    void this.restoreMusic()
   }
   unlock() {
     if (this.unlocked && this.ctx.state === 'running') return
@@ -28,10 +40,18 @@ export class Media {
     this.home = home
     this.volume()
   }
+  private currentMusic() {
+    return this.customMusic ?? this.buffers.get('/audio/river.wav')
+  }
   private volume() {
     const s = this.settings,
-      track = this.buffers.get('/audio/river.wav')
+      track = this.currentMusic()
     const play = this.enabled && s.music && this.unlocked
+    if (this.music && this.music.buffer !== track) {
+      this.music.stop()
+      this.music.disconnect()
+      this.music = undefined
+    }
     if (play && track && !this.music) {
       this.music = this.ctx.createBufferSource()
       this.music.buffer = track
@@ -44,6 +64,68 @@ export class Media {
       this.ctx.currentTime,
       0.06,
     )
+  }
+  private async decodeMusic(file: Blob) {
+    if (!file.size || file.size > maxMusicBytes) throw Error('请选择不超过 20 MB 的非空音频文件')
+    let buffer: AudioBuffer
+    try {
+      buffer = await this.ctx.decodeAudioData(await file.arrayBuffer())
+    } catch {
+      throw Error('无法解码该文件，请选择浏览器支持的音频格式')
+    }
+    if (!Number.isFinite(buffer.duration) || buffer.duration <= 0 || buffer.duration > maxMusicSeconds)
+      throw Error('背景音乐长度须在 10 分钟以内')
+    return buffer
+  }
+  private async restoreMusic() {
+    try {
+      const stored = await readMusic()
+      if (stored !== undefined) {
+        this.hasStoredMusic = true
+        if (!stored || typeof stored.name !== 'string' || !(stored.file instanceof Blob))
+          throw Error('无效的音乐记录')
+        this.customMusic = await this.decodeMusic(stored.file)
+        this.musicName = stored.name
+      }
+    } catch {
+      this.musicWarning = '已保存的音乐无法读取，正在使用默认音乐。请检查本机存储或重新导入。'
+    } finally {
+      this.musicLoading = false
+      this.volume()
+      this.onMusicChange()
+    }
+  }
+  async importMusic(file: File, signal: AbortSignal) {
+    const buffer = await this.decodeMusic(file)
+    if (signal.aborted) throw new DOMException('操作已取消', 'AbortError')
+    try {
+      await saveMusic({ name: file.name || '已导入音乐', file }, signal)
+    } catch (e) {
+      if (signal.aborted) throw e
+      throw Error('音乐保存失败，请检查浏览器站点存储和剩余空间')
+    }
+    this.stop()
+    this.customMusic = buffer
+    this.musicName = file.name || '已导入音乐'
+    this.hasStoredMusic = true
+    this.musicWarning = ''
+    this.volume()
+    this.onMusicChange()
+  }
+  async resetMusic(signal: AbortSignal) {
+    try {
+      await deleteMusic(signal)
+    } catch (e) {
+      if (signal.aborted) throw e
+      throw Error('无法恢复默认音乐，请检查浏览器站点存储')
+    }
+    this.stop()
+    this.customMusic = undefined
+    this.musicName = ''
+    this.hasStoredMusic = false
+    this.musicWarning = ''
+    this.volume()
+    this.onMusicChange()
   }
   private async load(path: string) {
     const bytes = await fetch(path, { signal: AbortSignal.timeout(8000) }).then((r) => r.arrayBuffer())
@@ -86,8 +168,7 @@ export class Media {
     )
     return { usable, failed: [...failed], skipped: bank.length - usable.length }
   }
-  private play(path: string, vol: number) {
-    const b = this.buffers.get(path)
+  private playBuffer(b: AudioBuffer | undefined, vol: number) {
     if (!b || !vol || this.ctx.state !== 'running') return
     const source = this.ctx.createBufferSource(),
       gain = this.ctx.createGain()
@@ -98,13 +179,19 @@ export class Media {
     source.start()
     return source
   }
+  private play(path: string, vol: number) {
+    return this.playBuffer(this.buffers.get(path), vol)
+  }
   fx(name: Cue) {
     if (this.settings.sound && this.enabled) this.play('/audio/' + name + '.wav', this.settings.fxVol)
   }
   preview(track: 'musicVol' | 'fxVol' | 'voiceVol', level: number) {
     this.stop()
-    const path = { musicVol: 'river', fxVol: 'right', voiceVol: 'vi1' }[track]
-    const node = this.play('/audio/' + path + '.wav', level)
+    const buffer =
+      track === 'musicVol'
+        ? this.currentMusic()
+        : this.buffers.get('/audio/' + (track === 'fxVol' ? 'right' : 'vi1') + '.wav')
+    const node = this.playBuffer(buffer, level)
     if (!node) return false
     this.sample = node
     node.stop(this.ctx.currentTime + 3)
