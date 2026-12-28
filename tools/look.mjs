@@ -30,7 +30,7 @@ try {
   await shot('admin')
   await tap('设备检测')
   await shot('device')
-  await tap('气球库存')
+  await tap('历史气球库存')
   await shot('inventory')
   await tap('关闭管理')
   await tap('开始竞赛')
@@ -62,7 +62,7 @@ try {
   await tap('提前结算')
   await tap('确认结算')
   await shot('result')
-  await tap('领取货运任务')
+  await tap('领取捕鱼任务')
   await shot('mission')
 } finally {
   await browser.close()

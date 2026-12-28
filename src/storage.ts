@@ -243,6 +243,7 @@ export class Records {
   }
   save(g: Game) {
     if (!this.master || this.problems.length || !g.id) return
+    // Fishing missions do not issue stock. Preserve older ledgers and request markers as-is.
     const key = matchKey + g.id
     if (localStorage.getItem(key) === null) {
       const played = g.winners.flatMap((winner, i) =>
@@ -260,22 +261,6 @@ export class Records {
       if (!validMatch(m)) throw Error('比赛记录不完整')
       localStorage.setItem(key, pack(m))
       this.matches = [m, ...this.matches]
-    }
-    if (g.phase === 'MISSION_CARD' && !this.ledger.balance.tickets[g.id]) {
-      this.commit({ type: 'issue', order: g.id, players: g.config.players }, 'order-' + g.id)
-    }
-  }
-  // Older installations may have stopped between producing the result and allocating the ticket.
-  // Only settle a v1 request backed by a validated local result. Do not create new queue entries.
-  private recoverTickets() {
-    if (!this.master || this.problems.length) return
-    for (const match of this.matches.slice().reverse()) {
-      const key = prefix + 'request:' + match.id
-      if (localStorage.getItem(key) !== '1') continue
-      if (!Object.hasOwn(this.ledger.balance.tickets, match.id)) {
-        this.commit({ type: 'issue', order: match.id, players: match.players }, 'order-' + match.id)
-      }
-      localStorage.removeItem(key)
     }
   }
   claim() {
@@ -299,7 +284,6 @@ export class Records {
         this.claiming = false
         try {
           this.reload()
-          this.recoverTickets()
           this.onAcquired()
         } catch (e) {
           this.onError(e)

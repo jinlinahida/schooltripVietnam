@@ -253,7 +253,7 @@ test('场控跳题和提前结算，未揭晓题不进入正确率', async ({ pa
   await tap(p, '确认结算')
   await phase(p, 'FINAL_RESULT')
   await expect(p.locator('.champ b:last-child')).toHaveText('100 分')
-  await tap(p, '领取货运任务')
+  await tap(p, '领取捕鱼任务')
   await phase(p, 'MISSION_CARD')
   await openAdmin(p)
   await tap(p, '活动统计')
@@ -390,7 +390,7 @@ test('Chrome 触摸仿真，四人真实页面同批输入，最早派发的正�
   scores[sent[0]] = 100
   expect((await round(p)).scores).toEqual(scores)
 })
-test('旧版已验库存与待发委托只迁移一次，数字盘、模式切换与库存操作纯触摸可用', async ({ page: p }) => {
+test('旧版库存和待发请求保留，启动与刷新不会分配新气球', async ({ page: p }) => {
   const prior = transact(initial(), { type: 'issue', order: 'ticket00', players: 4 }, 'legacy-1')
   const ledger = transact(prior, { type: 'accept', n: 1, order: 'ticket00' }, 'legacy-2')
   const id = 'a56ec2b2-0ac8-4aa6-84d0-85a24a548729'
@@ -415,20 +415,16 @@ test('旧版已验库存与待发委托只迁移一次，数字盘、模式切�
   )
   await p.goto('/', { waitUntil: 'networkidle' })
   await openAdmin(p)
-  await tap(p, '气球库存')
+  await tap(p, '历史气球库存')
   const read = () => p.evaluate(() => JSON.parse(localStorage.getItem('vq:stock')!).data)
   expect((await read()).balance.ready).toBe(1)
-  expect((await read()).balance.tickets[id].pending).toBe(2)
-  expect((await read()).log).toHaveLength(3)
+  expect((await read()).balance.tickets[id]).toBeUndefined()
+  expect((await read()).log).toHaveLength(2)
+  expect(await p.evaluate((id) => localStorage.getItem('vq:request:' + id), id)).toBe('1')
   await p.reload({ waitUntil: 'networkidle' })
   await openAdmin(p)
-  await tap(p, '气球库存')
-  expect((await read()).log).toHaveLength(3)
-  await tap(p, '循环货运')
-  await tap(p, '取消')
-  expect((await read()).balance.mode).toBe('自动')
-  await tap(p, '循环货运')
-  await tap(p, '确认操作')
+  await tap(p, '历史气球库存')
+  expect((await read()).log).toHaveLength(2)
   await tap(p, '本次数量')
   await tap(p, '4')
   await tap(p, '退格')
@@ -454,10 +450,10 @@ test('旧版已验库存与待发委托只迁移一次，数字盘、模式切�
     total: 110,
     ready: 1,
     broken: 1,
-    mode: '循环货运',
+    mode: '自动',
   })
-  await tap(p, '库存流水')
-  await expect(p.locator('.admin tbody tr')).toHaveCount(7)
+  await tap(p, '历史库存流水')
+  await expect(p.locator('.admin tbody tr')).toHaveCount(5)
   await p.locator('.transaction summary').first().tap()
   await expect(p.locator('.transaction code').first()).toHaveText((await read()).log.at(-1).id)
   await tap(p, '活动统计')
@@ -550,7 +546,7 @@ test('后台触摸设置、快捷题量、无外网启动，断开所有请求�
   }
   await phase(p, 'FINAL_RESULT')
   await expect(p.locator('.ranks .champ')).toHaveCount(3)
-  await tap(p, '领取货运任务')
+  await tap(p, '领取捕鱼任务')
   await phase(p, 'MISSION_CARD')
   await tap(p, '下一批游客')
   await expect(button(p, '加长 8 题')).toHaveAttribute('aria-pressed', 'true')

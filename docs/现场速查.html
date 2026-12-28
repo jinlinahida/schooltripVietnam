@@ -41,7 +41,7 @@
 <body id="top">
 <header><div class="bar"><strong class="brand">VIETNAM QUEST</strong><h1>越南奇旅 · 希沃触屏速查</h1><a class="play" href="http://127.0.0.1:18180/">打开本机游戏 →</a></div></header>
 <main>
-  <nav aria-label="操作流程"><a href="#open">开场准备</a><a href="#device">设备检测</a><a href="#setup">站位登记</a><a href="#play">直接答题</a><a href="#staff">场控</a><a href="#task">任务卡</a><a href="#stock">实物登记</a><a href="#close">交班与故障</a></nav>
+  <nav aria-label="操作流程"><a href="#open">开场准备</a><a href="#device">设备检测</a><a href="#setup">站位登记</a><a href="#play">直接答题</a><a href="#staff">场控</a><a href="#task">任务卡</a><a href="#stock">下一批</a><a href="#close">交班与故障</a></nav>
   <section id="open">
     <h2><span>01</span>先启动本机服务，再打开游戏</h2>
     <div class="spread">
@@ -52,7 +52,7 @@
         <ol>
           <li>如未自动打开，点本页上方“打开本机游戏”。请沿用原浏览器配置和 127.0.0.1:18180 地址，保留一个比赛页。</li>
           <li><b>学生到场前</b>由负责人点首页齿轮，首次设置并确认 6 位数字密码。以后输入密码，点<a href="screens/staff-pin.jpg">进入管理</a>。连续输错 5 次需等 30 秒。</li>
-          <li>核对完整题库 80 道，分别试听音乐、音效、语音，清点库存。全屏后检查屏幕下沿。</li>
+          <li>核对完整题库 80 道，分别试听音乐、音效、语音，准备斗笠、捕鱼道具和印章。全屏后检查屏幕下沿。</li>
           <li>断开外网重启服务和彩排。完整彩排请用单独的浏览器配置，以免写进正式统计。</li>
         </ol>
       </div>
@@ -127,35 +127,34 @@
     </div>
   </section>
   <section id="task">
-    <h2><span>06</span>公布排名，全员参加实体挑战</h2>
+    <h2><span>06</span>公布排名，前往湄公河捕鱼</h2>
     <div class="spread">
-      <figure><a href="screens/mission.jpg"><img src="screens/mission.jpg" alt="混合委托上的生产组、循环组和委托编号"></a><figcaption>混合货运示例。按当场委托编号和分组交接。</figcaption></figure>
+      <figure><a href="screens/mission.jpg"><img src="screens/mission.jpg" alt="湄公河捕鱼挑战任务卡"></a><figcaption>全体玩家前往“湄公河”，投掷斗笠捕鱼，完成后盖章。</figcaption></figure>
       <div>
-        <p>同分并列，全员零分时不设冠军。点“领取货运任务”或等待自动发放。带大家读清委托编号和分组。</p>
+        <p>同分并列，全员零分时不设冠军。点“领取捕鱼任务”或等待自动显示。</p>
         <ul>
-          <li>生产组戴斗笠、打气球，由工作人员检查并封口。循环组领取预先充气的游戏道具。</li>
-          <li>全体用竹篮或托盘运输，归还循环道具，再到西贡纪念邮局盖章。交代清楚后点“下一批游客”。</li>
+          <li>带全体玩家前往“湄公河”挑战区，按现场指引投掷斗笠捕鱼。</li>
+          <li>完成捕鱼后盖章。交代清楚后点“下一批游客”，也可返回首页。</li>
         </ul>
-        <aside><b>发任务只增加待验数。</b> 实物验收和实体挑战完成各自单独登记。</aside>
+        <aside>网站只显示任务提示。投掷斗笠捕鱼是同一个现场环节，完成后在现场盖章。</aside>
       </div>
     </div>
   </section>
   <section id="stock">
-    <h2><span>07</span>按委托号登记实际验收</h2>
+    <h2><span>07</span>交代任务，准备下一批</h2>
     <div class="spread">
-      <figure><a href="screens/stock.jpg"><img src="screens/stock.jpg" alt="气球库存六项数量、运营模式与事务操作"></a></figure>
+      <figure><a href="screens/result.jpg"><img src="screens/result.jpg" alt="竞赛排名和领取捕鱼任务按钮"></a></figure>
       <div><ol>
-        <li>点齿轮，验证密码后进入气球库存。初始备货或手动修正时，填调整后的实际数。用加减键，或点数值打开内置数字盘。</li>
-        <li>选“本次数量”，找到对应委托。实物合格才验收。未用的点“取消释放”，损坏的按所在库存项点“破损”。</li>
-        <li>实物送走后点“送往市集”。参加运输并完成的人数另点“确认实体完成”。每次登记都要核对数量再确认。</li>
-        <li>最近一笔误操作可撤销一次。暂停备货请切换到循环货运，已有的待验收单仍需处理。</li>
+        <li>答题结束后，排名页可以点“领取捕鱼任务”，也可以等待自动显示。</li>
+        <li>向玩家说明：前往现场的“湄公河”，通过投掷斗笠捕鱼，完成后盖章。</li>
+        <li>交代清楚后点“下一批游客”准备下一轮，或点“返回首页”。</li>
       </ol></div>
     </div>
   </section>
   <section id="close">
     <h2><span>08</span>交班与故障</h2>
     <ul>
-      <li><b>交班前</b>到活动统计导出 JSON，确认本机已保存。交接待验委托、实物数和运营模式。收场时先关闭游戏页，再关闭服务窗口。</li>
+      <li><b>交班前</b>到活动统计导出 JSON，确认本机已保存。交接捕鱼道具和印章。收场时先关闭游戏页，再关闭服务窗口。</li>
       <li><b>多开页面</b>请回到原比赛页，原页已关才点“重新进入”。刷新原页可恢复最近的快照，关闭标签则无法保证恢复。</li>
       <li><b>旧库存看似丢失</b>先核对浏览器及配置、地址和端口。异常数据先导出再处理。不要清除站点数据或用默认数覆盖实物账。</li>
       <li><b>画面或发音缺失</b>检查题库和音量，确认资源完整解压。设备或服务异常时联系学校管理员。</li>

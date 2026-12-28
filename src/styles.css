@@ -432,8 +432,8 @@ header > * {
 .ranks > div,
 .reward,
 .route,
-.post,
-.billtitle {
+.travel-label,
+.journey-title {
   display: flex;
   align-items: center;
 }
@@ -733,7 +733,7 @@ header > * {
 .mission {
   padding-top: 4vh;
 }
-.waybill {
+.journey-card {
   width: 65%;
   padding: 1.6rem 2.25rem 1.9rem;
   border-radius: 0.2rem;
@@ -751,35 +751,35 @@ header > * {
   box-shadow: 0 0.4rem 0.85rem #35190866;
   animation: paper 0.52s;
 }
-.waybill:before {
+.journey-card:before {
   content: '';
   position: absolute;
   inset: 0;
   background: url(/grain.svg);
   pointer-events: none;
 }
-.post {
+.travel-label {
   color: var(--red);
   gap: 0.4rem;
   border-bottom: 0.16rem double;
   padding-bottom: 0.52rem;
   font: 400 1.2rem var(--display);
 }
-.post b {
+.travel-label b {
   margin-left: auto;
   font: inherit;
   font-size: 0.9rem;
   letter-spacing: 0.08em;
 }
-.billtitle {
+.journey-title {
   justify-content: space-between;
   margin: 0.7rem 0;
 }
-.billtitle h1 {
+.journey-title h1 {
   margin: 0 0 0.22rem;
   font-size: 2.22rem;
 }
-.billtitle small {
+.journey-title small {
   font-size: 0.88rem;
 }
 .seal {
@@ -818,25 +818,28 @@ header > * {
   flex: 1;
   border-top: 0.13rem dashed;
 }
-.waybill p {
+.journey-card p {
   margin-top: 0.9rem;
 }
-.waybill b:not(.post b) {
-  color: var(--red);
+.journey-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28%;
+  align-items: center;
+  gap: 1rem;
 }
-.waybill ol {
+.journey-card ol {
   padding: 0;
   margin: 0.75rem 0;
   counter-reset: steps;
   list-style: none;
   font-size: 1.04rem;
 }
-.waybill li {
+.journey-card li {
   padding: 0.45rem 0 0.45rem 2.15rem;
   position: relative;
   border-top: 0.08rem dashed #987543;
 }
-.waybill li:before {
+.journey-card li:before {
   counter-increment: steps;
   content: counter(steps);
   font: 400 0.88rem/1.45rem var(--display);
@@ -847,6 +850,13 @@ header > * {
   left: 0;
   text-align: center;
   width: 1.45rem;
+}
+.fishing-art {
+  width: 100%;
+  height: auto;
+  border: 0.12rem solid #8ba997;
+  border-radius: 0.5rem;
+  transform: rotate(3deg);
 }
 .reward {
   background: var(--pine);
@@ -1104,10 +1114,10 @@ header > * {
   color: #fff6cc;
   filter: drop-shadow(0 0 0.15em #102f26);
 }
-.mission .waybill {
+.mission .journey-card {
   padding-block: 1.25rem 1.4rem;
 }
-.mission .waybill li {
+.mission .journey-card li {
   padding-block: 0.35rem;
 }
 .count .monkey {

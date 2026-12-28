@@ -114,7 +114,7 @@ async function start(p: Page) {
   await btn(p, '跳过规则，直接开赛').tap()
   await phase(p, 'COUNTDOWN')
 }
-test('图题、触摸准备、暂停、排名、混合委托与重载', async ({ page: p }) => {
+test('图题、触摸准备、暂停、排名、捕鱼任务与重载', async ({ page: p }) => {
   await visit(p, ['V501'], 4, 2)
   await shot(p, 'home')
   await btn(p, '开始竞赛').tap()
@@ -153,27 +153,51 @@ test('图题、触摸准备、暂停、排名、混合委托与重载', async ({
   await btn(p, '查看排名').tap()
   await phase(p, 'FINAL_RESULT')
   await shot(p, 'result')
-  await btn(p, '领取货运任务').tap()
-  await expect(p.getByText('混合货运', { exact: true })).toBeVisible()
+  await btn(p, '领取捕鱼任务').tap()
+  await expect(p.getByRole('heading', { name: '湄公河捕鱼挑战' })).toBeVisible()
+  await expect(p.locator('.journey-card ol li')).toHaveText([
+    '全体玩家前往现场的“湄公河”。',
+    '投掷斗笠捕鱼，完成这项现场挑战。',
+    '完成捕鱼后盖章，留下旅行纪念。',
+  ])
+  await expect(p.locator('main')).not.toContainText(/气球|货运|打气/)
   await shot(p, 'mission')
+  for (const [width, height] of [
+    [960, 540],
+    [1024, 768],
+    [1280, 720],
+  ]) {
+    await p.setViewportSize({ width, height })
+    const clipped = await p.evaluate(() =>
+      Array.from(
+        document.querySelectorAll<HTMLElement>(
+          '.journey-card, .journey-title, .journey-intro, .route, .journey-card li, .fishing-art, .reward, .issuer button',
+        ),
+        (el) => {
+          const box = el.getBoundingClientRect()
+          const isText = el.matches('.journey-intro, .route, .journey-card li, .reward, .issuer button')
+          return box.left < 0 ||
+            box.top < 0 ||
+            box.right > innerWidth + 1 ||
+            box.bottom > innerHeight + 1 ||
+            (isText && (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2))
+            ? el.className || el.tagName
+            : null
+        },
+      ).filter(Boolean),
+    )
+    expect(clipped, `${width} × ${height}`).toEqual([])
+  }
   await p.reload({ waitUntil: 'networkidle' })
-  await expect(p.getByText('混合货运', { exact: true })).toBeVisible()
-  expect((await stock(p)).log).toHaveLength(1)
+  await expect(p.getByRole('heading', { name: '湄公河捕鱼挑战' })).toBeVisible()
+  expect((await stock(p)).log).toHaveLength(0)
+  expect((await stock(p)).balance.tickets).toEqual({})
   await openAdmin(p)
   await shot(p, 'admin')
-  await btn(p, '气球库存').tap()
+  await btn(p, '历史气球库存').tap()
   await shot(p, 'stock')
-  await btn(p, '全部验收（2）').tap()
-  await btn(p, '确认操作').tap()
-  expect((await stock(p)).balance.ready).toBe(2)
-  await btn(p, '送往市集').tap()
-  await btn(p, '确认操作').tap()
-  expect((await stock(p)).balance.sent).toBe(1)
-  await btn(p, '撤销最近操作').tap()
-  await btn(p, '确认操作').tap()
-  expect((await stock(p)).balance.sent).toBe(0)
-  await btn(p, '确认实体完成').tap()
-  await btn(p, '确认操作').tap()
+  await expect(p.getByText('新的捕鱼任务不会分配气球。', { exact: false })).toBeVisible()
+  await expect(p.getByRole('button', { name: '登记捕鱼完成' })).toHaveCount(0)
   await btn(p, '活动统计').tap()
   await shot(p, 'stats')
   const exportEvent = p.waitForEvent('download')
@@ -185,17 +209,17 @@ test('图题、触摸准备、暂停、排名、混合委托与重载', async ({
     场次: 1,
     参赛人次: 4,
     答对次数: 1,
-    实体完成人数: 1,
-    已验收: 2,
+    实体完成人数: 0,
+    已验收: 0,
     已送市集: 0,
   })
   expect(exported.entries[0].percent).toBe('100.0%')
-  expect(exported.ledger.log).toHaveLength(5)
+  expect(exported.ledger.log).toHaveLength(0)
   await btn(p, '关闭管理').tap()
   await btn(p, '下一批游客').tap()
   await phase(p, 'PLAYER_SETUP')
 })
-test('两人听力、禁答、无人得分、循环货运', async ({ page: p }) => {
+test('两人听力、禁答、无人得分后仍可领取捕鱼任务', async ({ page: p }) => {
   await visit(p, ['V401'], 2, 0)
   await start(p)
   await phase(p, 'QUESTION_INTRO')
@@ -211,9 +235,9 @@ test('两人听力、禁答、无人得分、循环货运', async ({ page: p }) 
   await phase(p, 'ANSWER_REVEAL')
   await btn(p, '查看排名').tap()
   await expect(p.getByText('全员完成探索')).toBeVisible()
-  await btn(p, '领取货运任务').tap()
-  await expect(p.getByText('循环货运', { exact: true })).toBeVisible()
-  await shot(p, 'loop')
+  await btn(p, '领取捕鱼任务').tap()
+  await expect(p.getByRole('heading', { name: '湄公河捕鱼挑战' })).toBeVisible()
+  expect((await stock(p)).log).toHaveLength(0)
 })
 test('正式全题库资源、设置、全程无外部访问', async ({ page: p }) => {
   const outside: string[] = []
@@ -236,8 +260,8 @@ test('正式全题库资源、设置、全程无外部访问', async ({ page: p 
   await btn(p, '场控暂停').tap()
   await btn(p, '结束本题').tap()
   await btn(p, '查看排名').tap()
-  await btn(p, '领取货运任务').tap()
-  await expect(p.getByText('生产货运', { exact: true })).toBeVisible()
+  await btn(p, '领取捕鱼任务').tap()
+  await expect(p.getByRole('heading', { name: '湄公河捕鱼挑战' })).toBeVisible()
   expect(outside).toEqual([])
 })
 test('意外多开时只保留一个可操作页面，关闭后可重新进入，失焦清除触点', async ({ page: p, context }) => {
@@ -263,9 +287,9 @@ test('意外多开时只保留一个可操作页面，关闭后可重新进入�
   await key(b, 0, 1).tap()
   await phase(b, 'ANSWER_REVEAL')
   await btn(b, '查看排名').tap()
-  await btn(b, '领取货运任务').tap()
-  await expect(b.getByText('生产货运', { exact: true })).toBeVisible()
-  expect((await stock(b)).log).toHaveLength(1)
+  await btn(b, '领取捕鱼任务').tap()
+  await expect(b.getByRole('heading', { name: '湄公河捕鱼挑战' })).toBeVisible()
+  expect((await stock(b)).log).toHaveLength(0)
   await b.close()
 })
 test('异常存档仅在确认后隔离，合法数据不被覆盖', async ({ page: p }) => {
@@ -314,7 +338,7 @@ async function fit(p: Page, screen: string) {
     const errors = await p.evaluate(() => {
       const results: string[] = []
       const items = document.querySelectorAll<HTMLElement>(
-        'main button,main .paper,main .station,main .answer-keys,main .dial,main .question-copy,main .score-strip,main .announce,main .signal,main .prompt h1,main .options span,main .waybill li,main .qid,main .ranks>div,main .class,main .identity',
+        'main button,main .paper,main .station,main .answer-keys,main .dial,main .question-copy,main .score-strip,main .announce,main .signal,main .prompt h1,main .options span,main .journey-card li,main .qid,main .ranks>div,main .class,main .identity',
       )
       for (const el of items) {
         const b = el.getBoundingClientRect()
@@ -362,7 +386,7 @@ test('四种大屏尺寸、普通题与选项触摸', async ({ page: p }) => {
   await fit(p, 'answer')
   await btn(p, '查看排名').tap()
   await fit(p, 'ranks')
-  await btn(p, '领取货运任务').tap()
+  await btn(p, '领取捕鱼任务').tap()
   await fit(p, 'bill')
 })
 test('待机唤醒、规则延后生效、并列冠军与手动重置', async ({ page: p }) => {
@@ -394,7 +418,7 @@ test('待机唤醒、规则延后生效、并列冠军与手动重置', async ({
   await phase(p, 'FINAL_RESULT')
   await expect(p.getByText('并列冠军')).toBeVisible()
   await expect(p.locator('.champ b:last-child')).toHaveText(['100 分', '100 分'])
-  await btn(p, '领取货运任务').tap()
+  await btn(p, '领取捕鱼任务').tap()
   await btn(p, '下一批游客').tap()
   await btn(p, '全员就绪').tap()
   await btn(p, '查看规则').tap()
@@ -436,7 +460,7 @@ test('常规动效与触摸屏可在动画结束前操作', async ({ browser }) 
   })
   expect(clearScore).toBe(true)
   await btn(p, '查看排名').tap()
-  await btn(p, '领取货运任务').tap()
+  await btn(p, '领取捕鱼任务').tap()
   await phase(p, 'MISSION_CARD')
   await c.close()
 })

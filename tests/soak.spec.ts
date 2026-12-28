@@ -2,7 +2,7 @@ import { openAdmin } from './staff'
 import { test, expect } from '@playwright/test'
 
 // Advance the browser clock only. Use normal rendered controls and the production question bank.
-test('100 轮浏览器连续运营与自动耗尽库存', async ({ page }) => {
+test('100 轮浏览器连续运营，捕鱼任务不分配气球', async ({ page }) => {
   test.setTimeout(900000)
   await page.clock.install()
   await page.goto('/', { waitUntil: 'networkidle' })
@@ -48,14 +48,13 @@ test('100 轮浏览器连续运营与自动耗尽库存', async ({ page }) => {
     await expect(page.locator('main')).toHaveClass(/FINAL_RESULT/)
     await expect(page.locator('.ranks .champ b:last-child')).toHaveText('100 分')
     await tick(12100)
-    await expect(page.locator('.waybill p b')).toHaveText(
-      i < 23 ? '生产货运' : i === 23 ? '混合货运' : '循环货运',
-    )
+    await expect(page.getByRole('heading', { name: '湄公河捕鱼挑战' })).toBeVisible()
     await fire('.issuer .primary')
     if ((i + 1) % 20 === 0) console.log('已验证 ' + (i + 1) + ' 轮')
   }
   const result = await page.evaluate(() => {
-    const ledger = JSON.parse(localStorage.getItem('vq:stock')!).data
+    const rawLedger = localStorage.getItem('vq:stock')
+    const ledger = rawLedger ? JSON.parse(rawLedger).data : null
     const ms = Object.keys(localStorage)
       .filter((k) => k.startsWith('vq:match:'))
       .map((k) => JSON.parse(localStorage.getItem(k)!).data)
@@ -63,11 +62,14 @@ test('100 轮浏览器连续运营与自动耗尽库存', async ({ page }) => {
       ms.length,
       ms.reduce((n, m) => n + m.players, 0),
       ms.reduce((n, m) => n + m.questions.length, 0),
-      ledger.log.length,
-      Object.values<{ pending: number }>(ledger.balance.tickets).reduce((a, t) => a + t.pending, 0),
-      ledger.balance.ready,
-      ledger.balance.finished,
+      ledger?.log.length ?? 0,
+      Object.values<{ pending: number }>(ledger?.balance.tickets ?? {}).reduce(
+        (a, t) => a + t.pending,
+        0,
+      ),
+      ledger?.balance.ready ?? 0,
+      ledger?.balance.finished ?? 0,
     ]
   })
-  expect(result).toEqual([100, 400, 500, 100, 95, 0, 0])
+  expect(result).toEqual([100, 400, 500, 0, 0, 0, 0])
 })
